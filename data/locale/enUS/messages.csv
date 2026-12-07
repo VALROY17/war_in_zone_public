@@ -77,10 +77,6 @@
 [Form_Spy].Text5;Selected soldier:
 [Form_Spy].Text6;Yes
 [Form_Spy].Text7;No
-[Form_Spy].FT_1;The scout successfully completed the mission! The scout reports that the following soldiers are in the area:
-[Form_Spy].LT_1;The scout successfully completed the mission. The following troops were detected on %s territory...
-[Form_Spy].FT_2;The scout failed the mission! You can try again.
-[Form_Spy].LT_2;The scout failed to complete the task in the %s location %s
 [Form_Spy].FT_3;The soldier has not been selected!
 [Form_Spy].LHint_1;The number of soldiers of rank %s in this territory.
 [Form_ArmyMove].TitleText;Movement of soldiers between territories

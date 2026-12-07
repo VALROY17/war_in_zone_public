@@ -77,12 +77,8 @@
 [Form_Spy].Text5;Выбранный боец:
 [Form_Spy].Text6;Да
 [Form_Spy].Text7;Нет
-[Form_Spy].FT_1;Разведчик успешно справился с задачей! Разведчик сообщает, что на территории находятся следующие бойцы:
-[Form_Spy].LT_1;Разведчик успешно справился с задачей. На территории %s обнаружены следующие войска...
-[Form_Spy].FT_2;Разведчик не смог справиться с задачей! Вы можете попробовать еще раз
-[Form_Spy].LT_2;Разведчик не смог справиться с задачей на территории %s локации %s
-[Form_Spy].FT_3;Боец не выбран!
-[Form_Spy].LHint_1;Численность бойцов ранга %s на данной территории.
+[Form_Spy].LHint_1;Численность внедрённых агентов ранга %s.
+[Form_Spy].LHint_Used;Численность задействованных в операции агентов ранга %s.
 [Form_ArmyMove].TitleText;Перемещение бойцов между территориями
 [Form_ArmyMove].Text1;Откуда:
 [Form_ArmyMove].Text2;Куда:
@@ -363,7 +359,6 @@
 [Form_ZonaMenu].LHint1;Данная территория из-за выбранного правила управления группировкой имеет следующие ограничения: %s. Часть из этих ограничений можно снять, сменив правило управления!
 [Form_ZonaMenu].ZonaTypeLandHint0;Тип местности: %s
 [Form_ZonaMenu].ZonaTypeLandHint1;Число мест под строительство: %d
-[Form_ZonaMenu].ZonaTypeLandHint2;Бонус вражеским разведчикам: %d%%
 [Form_ZonaMenu].ZonaTypeLandHint3;Бонус поиска артефактов: %d%%
 [Form_ZonaMenu].ZonaTypeLandHint4;Бонус PVP урона нападающим: %d%%
 [Form_ZonaMenu].ZonaTypeLandHint5;Бонус PVP урона обороняющим: %d%%
@@ -611,7 +606,6 @@
 [Common_Strings].True;Да
 [Common_Strings].False;Нет
 [Common_Strings].StatsHint0;Лидер группировки: %s
-[Common_Strings].StatsHint1;Бонус разведки: %d%%
 [Common_Strings].StatsHint2;Бонус вражеской разведке: %d%%
 [Common_Strings].StatsHint3;Бонус поиска артефактов: %d%%
 [Common_Strings].StatsHint4;Бонус PVP урона при нападении: %d%%
@@ -632,7 +626,6 @@
 [Common_Strings].StatsHint19;Бонус к лимиту КР: %d
 [Common_Strings].StatsHint20;Бонус к трофеям от мутантов: %d
 [Common_Strings].StatsHint21;Бонус к трофейным деньгам: %d
-[Common_Strings].StatsHint22;Увеличение цены в КР для отправки разведчика: %d
 [Common_Strings].StatsHint23;Цена в КР для назначения заместителя: %d
 [Common_Strings].StatsHint24;Идеология: %s
 [Common_Strings].StatsHint25;Ежеходный рост идеологии персонажа: %d%%
