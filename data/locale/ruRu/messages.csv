@@ -79,6 +79,7 @@
 [Form_Spy].Text7;Нет
 [Form_Spy].LHint_1;Численность внедрённых агентов ранга %s.
 [Form_Spy].LHint_Used;Численность задействованных в операции агентов ранга %s.
+[Form_Spy].FHint_1;Требуемое число агентов для выполнения операции
 [Form_ArmyMove].TitleText;Перемещение бойцов между территориями
 [Form_ArmyMove].Text1;Откуда:
 [Form_ArmyMove].Text2;Куда:
