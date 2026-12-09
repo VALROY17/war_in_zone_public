@@ -79,6 +79,7 @@
 [Form_Spy].Text7;No
 [Form_Spy].FT_3;The soldier has not been selected!
 [Form_Spy].LHint_1;The number of soldiers of rank %s in this territory.
+[Form_Spy].FT_1;This operation requires the successful completion of the "Gathering information" operation.
 [Form_ArmyMove].TitleText;Movement of soldiers between territories
 [Form_ArmyMove].Text1;From:
 [Form_ArmyMove].Text2;To:
@@ -367,7 +368,7 @@
 [Form_ZonaMenu].ZonaTypeLandHint7;PVM damage bonus to defenders: %d%%
 [Form_ZonaMenu].ZonaTypeLandHint8;Range bonus for attackers: %d%%
 [Form_ZonaMenu].ZonaTypeLandHint9;Range bonus for defenders: %d%%
-[Form_ZonaMenu].BTNHint1;Send recons to find out the number of soldiers in the area
+[Form_ZonaMenu].BTNHint1;Send agents to carry out espionage operations
 [Form_ZonaMenu].BTNHint2;Conduct diplomatic negotiations with the group
 [Form_ZonaMenu].BTNHint3;Sell or buy ammunition, resources and other goods
 [Form_ZonaMenu].BTNHint4;Send soldiers to search for artifacts on the territory
@@ -705,7 +706,7 @@
 [GameLog].FT_5;a rearmament of one of the soldier ranks took place
 [Buttons].BTN_On.Text;Turn on
 [Buttons].BTN_Off.Text;Turn off
-[Buttons].BTN_Spy.Text;Recon
+[Buttons].BTN_Spy.Text;Espionage
 [Buttons].BTN_Accept.Text;Accept
 [Buttons].BTN_Reject.Text;Decline
 [Buttons].BTN_Send.Text;Send
@@ -769,6 +770,15 @@
 [Buttons].BTN_ResetSettings.Text;Reset all
 [Buttons].BTN_Reset.Text;Reset
 [Buttons].BTN_Delete.Text;Delete
+[Buttons].BTN_AgentInfiltration;Agent Infiltration
+[Buttons].BTN_TakeMap;Steal a map
+[Buttons].BTN_TakeFullInfo;Gathering information
+[Buttons].BTN_Sabotage;Sabotage
+[Buttons].BTN_Diversion;Destroy the warehouse
+[Buttons].BTN_Foray;Raid
+[Buttons].BTN_Propaganda;Propaganda
+[Buttons].BTN_KillAdvisor;Eliminate Deputy
+[Buttons].BTN_KillLeader;Eliminate Leader
 [Other].Exception_1;This battle type is not supported!
 [Other].Exception_2;An error occurred while processing the parameters for achievement #%s! An unknown achievement type was specified.
 [Other].Exception_3;Burst parameter error. 0 specified in BurstEverySteps
@@ -1487,6 +1497,24 @@
 [SpecialEvents.PartAutoSearchArts].Name;Results of some searches
 [SpecialEvents.PartAutoSearchArts].Desc-Yes;Our soldiers found a number of artifacts, as it is a rule that soldiers can sometimes search for artifacts on their own and without orders.
 [SpecialEvents.PartAutoSearchArts].Desc-No;Our soldiers were unable to find the artifacts during their independent search. This suggests that we either don't have any areas containing artifacts, or the areas were empty during the search.
+[SpecialEvents.AgentInfiltration].Desc-Yes;Operation successful! The number of our agents within this faction has increased. Current number of agents: %s
+[SpecialEvents.AgentInfiltration].Desc-No;Operation failed! The agent was unable to infiltrate the target faction. Current number of our agents in this faction: %s
+[SpecialEvents.TakeMap].Desc-Yes;Operation successful! We have gained more knowledge about the target faction's territories. We now know which territories contain recruits and artifacts. Use the "Recruits" and "Artifacts" map filters to view them.
+[SpecialEvents.TakeMap].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.TakeFullInfo].Desc-Yes;Operation successful! We now know almost everything about the state of affairs within the target faction. The faction information window has been updated (accessible via a button in the "Faction Rankings" window and the "About Faction" button in the "About Territory" window). Furthermore, we now know the locations and troop counts for all of this faction's territories, along with a wealth of other territorial data.
+[SpecialEvents.TakeFullInfo].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.Sabotage].Desc-Yes;Operation successful! The structure %s has been destroyed in territory %s, located in %s.
+[SpecialEvents.Sabotage].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.Diversion].Desc-Yes;Operation successful! The faction's storage facility has sustained significant damage. The faction has lost approximately %s%% of each resource! We do not have exact figures, as our agents are keeping their distance from the warehouse to avoid arousing suspicion.
+[SpecialEvents.Diversion].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.Foray].Desc-Yes;Operation successful! In the %s area of ​​the %s location, the following were neutralized: %Rank_Name %Number_of_fighters, %Rank_Name %Number_of_fighters, %Rank_Name %Number_of_fighters, and %Rank_Name %Number_of_fighters.
+[SpecialEvents.Foray].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.Propaganda].Desc-Yes;Operation successful! We have managed to increase the number of supporters of our ideology within this faction. Approximately %s members now support %Our_Ideology_Name.
+[SpecialEvents.Propaganda].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.KillAdvisor].Desc-Yes;Operation successful! An assassination attempt was made on the faction's deputy leader; they survived but sustained serious injuries. They will be unable to exert any influence over the faction for the next %s turns.
+[SpecialEvents.KillAdvisor].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.KillLeader].Desc-Yes;Operation successful! An assassination attempt was made on the faction leader; they survived but sustained serious injuries. They will be unable to exert any influence over the faction for the next %s turns.
+[SpecialEvents.KillLeader].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
 [RandomEvents.event1].Name;Reducing mutant activity in the area
 [RandomEvents.event1].Desc-Yes;Lately, mutants are becoming less common, apparently the percentage of mutant activity has decreased slightly
 [RandomEvents.event1].Desc-No;Lately, mutants are becoming less common, apparently the percentage of mutant activity has decreased slightly

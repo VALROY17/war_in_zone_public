@@ -368,7 +368,7 @@
 [Form_ZonaMenu].ZonaTypeLandHint7;Бонус PVM урона обороняющим: %d%%
 [Form_ZonaMenu].ZonaTypeLandHint8;Бонус дальности нападающим: %d%%
 [Form_ZonaMenu].ZonaTypeLandHint9;Бонус дальности обороняющим: %d%%
-[Form_ZonaMenu].BTNHint1;Отправить агентов выполнять шпионские операции
+[Form_ZonaMenu].BTNHint1;Отправьте агентов для проведения шпионских операций
 [Form_ZonaMenu].BTNHint2;Провести дипломатические переговоры с группировкой
 [Form_ZonaMenu].BTNHint3;Продать или купить амуницию, ресурсы и другие товары
 [Form_ZonaMenu].BTNHint4;Отправить бойцов на поиск артефактов на территории
@@ -704,7 +704,7 @@
 [GameLog].FT_5;произошло перевооружение одного из ранга бойцов
 [Buttons].BTN_On.Text;Включить
 [Buttons].BTN_Off.Text;Выключить
-[Buttons].BTN_Spy.Text;Разведка
+[Buttons].BTN_Spy.Text;Шпионаж
 [Buttons].BTN_Accept.Text;Принять
 [Buttons].BTN_Reject.Text;Отклонить
 [Buttons].BTN_Send.Text;Отправить
