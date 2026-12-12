@@ -770,11 +770,11 @@
 [Buttons].BTN_ResetSettings.Text;Reset all
 [Buttons].BTN_Reset.Text;Reset
 [Buttons].BTN_Delete.Text;Delete
-[Buttons].BTN_AgentInfiltration;Agent Infiltration
+[Buttons].BTN_AgentInfiltration;Infiltration
 [Buttons].BTN_TakeMap;Steal a map
-[Buttons].BTN_TakeFullInfo;Gathering information
+[Buttons].BTN_TakeFullInfo;Information
 [Buttons].BTN_Sabotage;Sabotage
-[Buttons].BTN_Diversion;Destroy the warehouse
+[Buttons].BTN_Diversion;Diversion
 [Buttons].BTN_Foray;Raid
 [Buttons].BTN_Propaganda;Propaganda
 [Buttons].BTN_KillAdvisor;Eliminate Deputy
@@ -1497,22 +1497,31 @@
 [SpecialEvents.PartAutoSearchArts].Name;Results of some searches
 [SpecialEvents.PartAutoSearchArts].Desc-Yes;Our soldiers found a number of artifacts, as it is a rule that soldiers can sometimes search for artifacts on their own and without orders.
 [SpecialEvents.PartAutoSearchArts].Desc-No;Our soldiers were unable to find the artifacts during their independent search. This suggests that we either don't have any areas containing artifacts, or the areas were empty during the search.
+[SpecialEvents.AgentInfiltration].Name;Infiltration
 [SpecialEvents.AgentInfiltration].Desc-Yes;Operation successful! The number of our agents within this faction has increased. Current number of agents: %s
 [SpecialEvents.AgentInfiltration].Desc-No;Operation failed! The agent was unable to infiltrate the target faction. Current number of our agents in this faction: %s
+[SpecialEvents.TakeMap].Name;Steal a map
 [SpecialEvents.TakeMap].Desc-Yes;Operation successful! We have gained more knowledge about the target faction's territories. We now know which territories contain recruits and artifacts. Use the "Recruits" and "Artifacts" map filters to view them.
 [SpecialEvents.TakeMap].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.TakeFullInfo].Name;Information
 [SpecialEvents.TakeFullInfo].Desc-Yes;Operation successful! We now know almost everything about the state of affairs within the target faction. The faction information window has been updated (accessible via a button in the "Faction Rankings" window and the "About Faction" button in the "About Territory" window). Furthermore, we now know the locations and troop counts for all of this faction's territories, along with a wealth of other territorial data.
 [SpecialEvents.TakeFullInfo].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.Sabotage].Name;Sabotage
 [SpecialEvents.Sabotage].Desc-Yes;Operation successful! The structure %s has been destroyed in territory %s, located in %s.
 [SpecialEvents.Sabotage].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.Diversion].Name;Destroy the warehouse
 [SpecialEvents.Diversion].Desc-Yes;Operation successful! The faction's storage facility has sustained significant damage. The faction has lost approximately %s%% of each resource! We do not have exact figures, as our agents are keeping their distance from the warehouse to avoid arousing suspicion.
 [SpecialEvents.Diversion].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.Foray].Name;Raid
 [SpecialEvents.Foray].Desc-Yes;Operation successful! In the %s area of ​​the %s location, the following were neutralized: %Rank_Name %Number_of_fighters, %Rank_Name %Number_of_fighters, %Rank_Name %Number_of_fighters, and %Rank_Name %Number_of_fighters.
 [SpecialEvents.Foray].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.Propaganda].Name;Propaganda
 [SpecialEvents.Propaganda].Desc-Yes;Operation successful! We have managed to increase the number of supporters of our ideology within this faction. Approximately %s members now support %Our_Ideology_Name.
 [SpecialEvents.Propaganda].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.KillAdvisor].Name;Eliminate Deputy
 [SpecialEvents.KillAdvisor].Desc-Yes;Operation successful! An assassination attempt was made on the faction's deputy leader; they survived but sustained serious injuries. They will be unable to exert any influence over the faction for the next %s turns.
 [SpecialEvents.KillAdvisor].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
+[SpecialEvents.KillLeader].Name;Eliminate Leader
 [SpecialEvents.KillLeader].Desc-Yes;Operation successful! An assassination attempt was made on the faction leader; they survived but sustained serious injuries. They will be unable to exert any influence over the faction for the next %s turns.
 [SpecialEvents.KillLeader].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
 [RandomEvents.event1].Name;Reducing mutant activity in the area
