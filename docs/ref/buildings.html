@@ -39,6 +39,8 @@
                     <thead><tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr></thead>
                     <tbody>
                         <tr><td><code>CanBeDestroyed</code></td><td>@@BOOL</td><td>Разрешён ли снос постройки (<code>True</code> или <code>False</code>). По умолчанию <code>True</code></td></tr>
+                        <tr><td><code>ViewEnemyNeighbours</code></td><td>@@BOOL</td><td>Даёт ли построенное здание владельцу возможность видеть данные врагов на соседних территориях (<code>True</code> или <code>False</code>). По умолчанию <code>False</code></td></tr>
+                        <tr><td><code>NoBuildZones</code></td><td>@@НАЗВАНИЯ</td><td>Список названий локаций через запятую (идентификаторы из <code>[Location]</code> в <code>TerritoriesInfo.ini</code>), территории которых нельзя застраивать этим зданием</td></tr>
                         <tr><td><code>Logo-NonActive</code></td><td>@@ПУТЬ</td><td>Путь к изображению постройки (единственное изображение, отдельного "активного" состояния у построек нет)</td></tr>
                         <tr><td><code>Type</code></td><td>@@ВЫБОР</td><td>Тип постройки. Возможные значения:<br>
                             • <code>None</code> — обычная постройка (большинство зданий)<br>
@@ -46,6 +48,20 @@
                             • <code>Production</code> — производит один ресурс из другого (или "из воздуха")</td></tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="callout callout-info">
+                <div class="callout-title">ℹ️ Как работают ViewEnemyNeighbours и NoBuildZones</div>
+                <p>Если в территории построено здание с <code>ViewEnemyNeighbours=True</code>,
+                   его владелец видит данные о вражеских группировках на всех территориях,
+                   соседних с территорией этой постройки.</p>
+                <p>Исключения задаются глобально: <code>NoViewEnemyZones</code> в
+                   <a href="settings.html#Settings">Settings.ini</a> (названия локаций через запятую,
+                   идентификаторы из <code>[Location]</code> в <code>TerritoriesInfo.ini</code>) —
+                   территории указанных локаций не раскрываются даже при включённом
+                   <code>ViewEnemyNeighbours</code>.</p>
+                <p><code>NoBuildZones</code> — запрет строительства: на территориях указанных локаций
+                   построить здание нельзя (ни игроку, ни ИИ); списки задаются названиями локаций
+                   из <code>TerritoriesInfo.ini</code>.</p>
             </div>
 
             <h4>🎖 Разведка и артефакты</h4>

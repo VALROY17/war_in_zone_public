@@ -431,6 +431,7 @@
 [Form_Buildings].Text5;Cost:
 [Form_Buildings].FHint1;Destroy the building for %d CR
 [Form_Buildings].Message_1;The building limit on the territory has been reached!
+[Form_Buildings].Message_2;This building cannot be built on this territory!
 [Form_AmmoUp].TitleText;Modification of ammunition
 [Form_AmmoUp].Text1;Select the ammunition you want to modify from the list. Only items that are in stock and can be modified are displayed.
 [Form_AmmoUp].Text2;Additionally, the following resources will be spent:
