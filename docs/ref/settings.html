@@ -131,13 +131,81 @@ ScenarioLoseDescription;Описание условий поражения</code
                 <table>
                     <thead><tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr></thead>
                     <tbody>
-                        <tr><td><code>SpyCostCRModificator</code></td><td>@@ЦЕЛОЕ</td><td>Модификатор стоимости отправки разведчиков в КР</td></tr>
-                        <tr><td><code>SpyBasedChanceCountForReconnaissance</code></td><td>@@ЦЕЛОЕ 0-100</td><td>Базовый шанс успеха разведки в %. К нему прибавляются все бонусы из <a href="matrix-bonus.html">Advisors</a>, <a href="ideologies.html#ideologies">Ideologies</a>, <a href="leaders.html#leaders">Leaders</a>, <a href="rules.html#Rules">Rules</a> и улучшений</td></tr>
-                        <tr><td><code>SpyBasedCostMoneyForReconnaissance</code></td><td>@@ЦЕЛОЕ</td><td>Базовая цена отправки разведки в деньгах. К ней прибавляются все бонусы</td></tr>
                         <tr><td><code>BasedChanceForSearchArts</code></td><td>@@ЦЕЛОЕ 0-100</td><td>Базовый шанс поиска артефактов в %. К нему прибавляется <code>BonusSearchArts</code> из всех источников</td></tr>
                         <tr><td><code>BasedChanceOfDeathForSearchArts</code></td><td>@@ЦЕЛОЕ 0-100</td><td>Базовый шанс смерти бойца при поиске артефакта в %</td></tr>
                         <tr><td><code>MaxAutoArtsNameRule</code></td><td>@@ЦЕЛОЕ</td><td>Индекс правила из <a href="rules.html#Rules">Rules.ini</a>, которое включает полностью автоматический поиск артефактов (например, <code>6</code> для <code>Rule-6</code>)</td></tr>
                         <tr><td><code>PartAutoArtsNameRule</code></td><td>@@ЦЕЛОЕ</td><td>Индекс правила из <a href="rules.html#Rules">Rules.ini</a>, которое включает частично автоматический поиск артефактов</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>🕵 Шпионаж (Espionage)</h4>
+            <p>Операции шпионажа выполняются из окна «Разведка» в меню чужой территории. Каждая операция
+               настраивается тремя ключами: <code>&lt;Операция&gt;-CommandCost</code> (базовая стоимость в КР),
+               <code>&lt;Операция&gt;-MoneyCost</code> (стоимость в деньгах) и <code>&lt;Операция&gt;-BaseBonus</code>
+               (базовый шанс успеха в %). Поддерживаемые имена операций: <code>AgentInfiltration</code> (Внедрение),
+               <code>TakeMap</code> (Получить карту), <code>TakeFullInfo</code> (Сбор информации),
+               <code>Sabotage</code> (Саботаж), <code>Diversion</code> (Подрыв склада), <code>Foray</code> (Рейд),
+               <code>Propaganda</code> (Пропаганда), <code>KillAdvisor</code> (Убить зама),
+               <code>KillLeader</code> (Убить лидера).</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>SpyEnabled</code></td><td>@@BOOL</td><td>Включает механику шпионажа. По умолчанию <code>True</code>. При <code>False</code> ежеходная фаза раскрытия агентов не выполняется, а ключи <code>*-CommandCost</code>, <code>*-MoneyCost</code> и <code>*-BaseBonus</code> не загружаются и остаются равны <code>0</code>. Ключи <code>EspionageAgentChance-1…4</code> загружаются независимо от <code>SpyEnabled</code>. Окно разведки при этом не скрывается</td></tr>
+                        <tr><td><code>EspionageAgentChance-1</code></td><td>@@ЦЕЛОЕ</td><td>Шанс успеха операции в % за каждого задействованного агента ранга 1 (<strong>новичок</strong>). Вклад агентов в шанс операции: число агентов × значение. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>EspionageAgentChance-2</code></td><td>@@ЦЕЛОЕ</td><td>То же для ранга 2 (<strong>опытный</strong>). По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>EspionageAgentChance-3</code></td><td>@@ЦЕЛОЕ</td><td>То же для ранга 3 (<strong>ветеран</strong>). По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>EspionageAgentChance-4</code></td><td>@@ЦЕЛОЕ</td><td>То же для ранга 4 (<strong>мастер</strong>). По умолчанию <code>0</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Итоговый шанс операции: <code>BaseBonus</code> + бонусы шпионажа атакующей фракции (идеология, правила,
+               активные заместитель и лидер, улучшения <code>UpChanceCountForReconnaissance</code>) − бонусы шпионажа
+               фракции-цели + сумма (число выбранных агентов ранга × <code>EspionageAgentChance-N</code>). Результат
+               ограничивается диапазоном 0–100, а успех определяется как случайное число 0–99 меньше шанса. Для
+               <code>Sabotage</code> и <code>Foray</code> дополнительно вычитается бонус территории (тип местности,
+               постройки и владелец). Для <code>AgentInfiltration</code> вклад агентов прибавляется дважды: сначала
+               в <code>TSpyEventBase.GetChance</code>, затем ещё раз в переопределённом
+               <code>TAgentInfiltrationEventBase.GetChance</code>; у остальных 8 операций — один раз. Значения
+               <code>EspionageAgentChance-1…4</code> также используются в ежеходном событии
+               <code>AgentExposure</code>: шанс раскрытия = <code>GetBonusForEspionage(eeAgentExposure)</code> фракции,
+               где находится агент + <code>EspionageAgentChance-N</code> −
+               <code>GetBonusForEspionageEnemy(eeAgentExposure)</code> фракции-владельца агента.</p>
+            <p>Стоимость операции в КР: <code>ceil(CommandCost / сумма бонусов улучшений DownCountCRForReconnaissance)</code>;
+               если сумма ≤ 0, делитель равен 1. Денежная стоимость списывается напрямую из <code>MoneyCost</code>.
+               Значения из ini не валидируются (отрицательные значения не отсекаются).</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>AgentInfiltration-CommandCost</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость операции «Внедрение» в КР. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>AgentInfiltration-MoneyCost</code></td><td>@@ЦЕЛОЕ</td><td>Стоимость операции «Внедрение» в деньгах. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>AgentInfiltration-BaseBonus</code></td><td>@@ЦЕЛОЕ</td><td>Базовый шанс успеха операции «Внедрение» в % (до бонусов и вклада агентов). По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>TakeMap-CommandCost</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость операции «Получить карту» в КР. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>TakeMap-MoneyCost</code></td><td>@@ЦЕЛОЕ</td><td>Стоимость операции «Получить карту» в деньгах. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>TakeMap-BaseBonus</code></td><td>@@ЦЕЛОЕ</td><td>Базовый шанс успеха операции «Получить карту» в % (до бонусов и вклада агентов). По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>TakeFullInfo-CommandCost</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость операции «Сбор информации» в КР. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>TakeFullInfo-MoneyCost</code></td><td>@@ЦЕЛОЕ</td><td>Стоимость операции «Сбор информации» в деньгах. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>TakeFullInfo-BaseBonus</code></td><td>@@ЦЕЛОЕ</td><td>Базовый шанс успеха операции «Сбор информации» в % (до бонусов и вклада агентов). По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Sabotage-CommandCost</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость операции «Саботаж» в КР. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Sabotage-MoneyCost</code></td><td>@@ЦЕЛОЕ</td><td>Стоимость операции «Саботаж» в деньгах. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Sabotage-BaseBonus</code></td><td>@@ЦЕЛОЕ</td><td>Базовый шанс успеха операции «Саботаж» в % (до бонусов и вклада агентов). По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Diversion-CommandCost</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость операции «Подрыв склада» в КР. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Diversion-MoneyCost</code></td><td>@@ЦЕЛОЕ</td><td>Стоимость операции «Подрыв склада» в деньгах. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Diversion-BaseBonus</code></td><td>@@ЦЕЛОЕ</td><td>Базовый шанс успеха операции «Подрыв склада» в % (до бонусов и вклада агентов). По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Foray-CommandCost</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость операции «Рейд» в КР. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Foray-MoneyCost</code></td><td>@@ЦЕЛОЕ</td><td>Стоимость операции «Рейд» в деньгах. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Foray-BaseBonus</code></td><td>@@ЦЕЛОЕ</td><td>Базовый шанс успеха операции «Рейд» в % (до бонусов и вклада агентов). По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Propaganda-CommandCost</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость операции «Пропаганда» в КР. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Propaganda-MoneyCost</code></td><td>@@ЦЕЛОЕ</td><td>Стоимость операции «Пропаганда» в деньгах. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>Propaganda-BaseBonus</code></td><td>@@ЦЕЛОЕ</td><td>Базовый шанс успеха операции «Пропаганда» в % (до бонусов и вклада агентов). По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>KillAdvisor-CommandCost</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость операции «Убить зама» в КР. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>KillAdvisor-MoneyCost</code></td><td>@@ЦЕЛОЕ</td><td>Стоимость операции «Убить зама» в деньгах. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>KillAdvisor-BaseBonus</code></td><td>@@ЦЕЛОЕ</td><td>Базовый шанс успеха операции «Убить зама» в % (до бонусов и вклада агентов). По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>KillLeader-CommandCost</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость операции «Убить лидера» в КР. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>KillLeader-MoneyCost</code></td><td>@@ЦЕЛОЕ</td><td>Стоимость операции «Убить лидера» в деньгах. По умолчанию <code>0</code></td></tr>
+                        <tr><td><code>KillLeader-BaseBonus</code></td><td>@@ЦЕЛОЕ</td><td>Базовый шанс успеха операции «Убить лидера» в % (до бонусов и вклада агентов). По умолчанию <code>0</code></td></tr>
                     </tbody>
                 </table>
             </div>
