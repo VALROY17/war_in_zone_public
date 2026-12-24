@@ -69,16 +69,17 @@
 [Form_ScenarioSettings].MBTN_Send.Hint;Send a message
 [Form_ScenarioSettings].clChat.Hint;Game chat
 [Form_ScenarioSettings].cgMessage.Hint;Message input field
-[Form_Spy].TitleText;Reconnaissance
-[Form_Spy].Text1;Select soldier for reconnaissance
+[Form_Spy].TitleText;Espionage
+[Form_Spy].Text1;Select a agent for espionage
 [Form_Spy].Text2;Cost:
 [Form_Spy].Text3;Have you purchased any success-impacting upgrades:
 [Form_Spy].Text4;Operation success rate in %:
-[Form_Spy].Text5;Selected soldier:
+[Form_Spy].Text5;Selected agent:
 [Form_Spy].Text6;Yes
 [Form_Spy].Text7;No
-[Form_Spy].FT_3;The soldier has not been selected!
 [Form_Spy].LHint_1;The number of soldiers of rank %s in this territory.
+[Form_Spy].LHint_Used;Number of agents of rank %s involved in the operation.
+[Form_Spy].FHint_1;Number of agents required to carry out the operation
 [Form_Spy].FT_1;This operation requires the successful completion of the "Gathering information" operation.
 [Form_ArmyMove].TitleText;Movement of soldiers between territories
 [Form_ArmyMove].Text1;From:

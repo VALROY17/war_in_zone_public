@@ -69,12 +69,12 @@
 [Form_ScenarioSettings].MBTN_Send.Hint;Отправить сообщение
 [Form_ScenarioSettings].clChat.Hint;Игровой чат
 [Form_ScenarioSettings].cgMessage.Hint;Поле для ввода сообщения
-[Form_Spy].TitleText;Разведка
-[Form_Spy].Text1;Выберите бойца для разведки:
+[Form_Spy].TitleText;Шпионаж
+[Form_Spy].Text1;Выберите агента для шпионажа:
 [Form_Spy].Text2;Стоимость:
 [Form_Spy].Text3;Куплены ли улучшения, влияющие на успех:
 [Form_Spy].Text4;Шанс успеха операции в %:
-[Form_Spy].Text5;Выбранный боец:
+[Form_Spy].Text5;Выбранный агент:
 [Form_Spy].Text6;Да
 [Form_Spy].Text7;Нет
 [Form_Spy].LHint_1;Численность внедрённых агентов ранга %s.
