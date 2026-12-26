@@ -222,6 +222,7 @@
 [Form_Rating].TitleText;Faction rating
 [Form_Rating].Text1;Territories
 [Form_Rating].Text2;Armies
+[Form_Rating].Text3;Agents
 [Form_Rating].Exeption_1;Error calculating ranking based on territories. The value for the grouping is greater than 100.
 [Form_Rating].Exeption_2;Error calculating army-based rating. The group's rating is greater than 100.
 [Form_SearchArts].TitleText;Searching for artifacts
@@ -1499,6 +1500,9 @@
 [SpecialEvents.PartAutoSearchArts].Name;Results of some searches
 [SpecialEvents.PartAutoSearchArts].Desc-Yes;Our soldiers found a number of artifacts, as it is a rule that soldiers can sometimes search for artifacts on their own and without orders.
 [SpecialEvents.PartAutoSearchArts].Desc-No;Our soldiers were unable to find the artifacts during their independent search. This suggests that we either don't have any areas containing artifacts, or the areas were empty during the search.
+[SpecialEvents.AgentExposure].Name;Agent Exposure
+[SpecialEvents.AgentExposure].Desc-Yes;There are spies in our group’s ranks! We managed to identify some of them! However, they put up resistance, and we were forced to use weapons. The number of adversaries eliminated:
+[SpecialEvents.AgentExposure].Desc-No;It appears that one of our embedded agents has been exposed. The following number of our agents have ceased all communication:
 [SpecialEvents.AgentInfiltration].Name;Infiltration
 [SpecialEvents.AgentInfiltration].Desc-Yes;Operation successful! The number of our agents within this faction has increased. Current number of agents: %s
 [SpecialEvents.AgentInfiltration].Desc-No;Operation failed! The agent was unable to infiltrate the target faction. Current number of our agents in this faction: %s
