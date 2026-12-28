@@ -48,31 +48,6 @@
 [Groups.ZombieRadar.:main].Description;Зомбированные Радара - сталкеры, которые попали под излучение на Радаре и утратили свой разум из-за «Выжигателя мозгов».
 [Groups.Crazy.:main].Description;Сумасшедшие - те, которые с «Я дурак и у меня справка есть!»
 [Groups.Mercenaries.:main].Description;Отряд Волкодава  - большой отряд Наёмников под предводительством Волкодава. Имеет ключевое расположение на локации Дикая территория, сильных бойцов и приток ресурсов. Такому отряду вряд ли кто-то станет помехой на ранних этапах игры.
-[Advisors.Advisor-Mutants-1].Name;Неизвестно
-[Advisors.Advisor-Stalkers-1].Name;Неизвестно
-[Advisors.Advisor-StalkersLis-1].Name;Неизвестно
-[Advisors.Advisor-StalkersBes-1].Name;Неизвестно
-[Advisors.Advisor-StalkersSeriy-1].Name;Неизвестно
-[Advisors.Advisor-StalkersKrot-1].Name;Неизвестно
-[Advisors.Advisor-StalkersBar-1].Name;Неизвестно
-[Advisors.Advisor-StalkersDV-1].Name;Неизвестно
-[Advisors.Advisor-StalkersDiggers-1].Name;Неизвестно
-[Advisors.Advisor-StalkersMilitary-1].Name;Неизвестно
-[Advisors.Advisor-Bandits-1].Name;Неизвестно
-[Advisors.Advisor-BanditsHunters-1].Name;Неизвестно
-[Advisors.Advisor-BanditsKaban-1].Name;Неизвестно
-[Advisors.Advisor-Soldiers-1].Name;Неизвестно
-[Advisors.Advisor-Deserters-1].Name;Неизвестно
-[Advisors.Advisor-Duty-1].Name;Неизвестно
-[Advisors.Advisor-DutyCherep-1].Name;Неизвестно
-[Advisors.Advisor-Freedom-1].Name;Неизвестно
-[Advisors.Advisor-Monolith-1].Name;Неизвестно
-[Advisors.Advisor-Mercenaries-1].Name;Неизвестно
-[Advisors.Advisor-Patrol-1].Name;Неизвестно
-[Advisors.Advisor-Scientists-1].Name;Неизвестно
-[Advisors.Advisor-Zombie-1].Name;Неизвестно
-[Advisors.Advisor-ZombieRadar-1].Name;Неизвестно
-[Advisors.Advisor-Crazy-1].Name;Неизвестно
 [Advisors.Advisor-Mutants-KolRazum].Name;Коллективный разум
 [Advisors.Advisor-Stalkers-Shustriy].Name;Шустрый
 [Advisors.Advisor-Stalkers-Fanat].Name;Фанат

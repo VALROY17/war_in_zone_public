@@ -1,4 +1,4 @@
-[Form_World].LT_4;The faction changed the ventilation status in the territory of %s location %s
+﻿[Form_World].LT_4;The faction changed the ventilation status in the territory of %s location %s
 [Form_World].FilterHint_6;Biological hazard
 [Form_ZonaMenu].FT_11;, there is a ventilation control panel
 [Form_ZonaMenu].FHint9;The presence of a lethal level of biological hazard
@@ -10,11 +10,6 @@
 [Form_PsyControl].FT_2;Turned off
 [Form_PsyControl].FT_3;Turned on
 [Buttons].BTN_PsyControl.Text;Ventilation
-[Advisors.Advisor-Mutants-1].Name;Unknown
-[Advisors.Advisor-Stalkers-1].Name;Unknown
-[Advisors.Advisor-Bandits-1].Name;Unknown
-[Advisors.Advisor-Mercenaries-1].Name;Unknown
-[Advisors.Advisor-Zombie-1].Name;Unknown
 [Advisors.Advisor-Mutants-KolRazum].Name;Collective mind
 [Advisors.Advisor-Stalkers-Azot].Name;Nitro
 [Advisors.Advisor-Stalkers-Senka].Name;Senka

@@ -1,17 +1,7 @@
-[Common_Strings].StoryEventsLevelText;Additional deputies for Duty, Loners and Scientists:
+﻿[Common_Strings].StoryEventsLevelText;Additional deputies for Duty, Loners and Scientists:
 [SpecialEvents.Burst].Name;Emission!
 [SpecialEvents.Burst].Desc-Yes;A major emission occurred in the Zone. Mutants became more active and appeared to be on the verge of a rampage. Our soldiers successfully survived the emission, but even in shelters they struggled, so the following amount of medical supplies were used:
 [SpecialEvents.Burst].Desc-No;A major emission occurred in the Zone. Mutants became more active and appeared to be on the verge of a rampage. Some soldiers were unable to survive the emission due to a shortage of medical supplies, which they were forced to use even in shelters.
-[Advisors.Advisor-Mutants-1].Name;Unknown
-[Advisors.Advisor-Stalkers-1].Name;Unknown
-[Advisors.Advisor-Bandits-1].Name;Unknown
-[Advisors.Advisor-Soldiers-1].Name;Unknown
-[Advisors.Advisor-Duty-1].Name;Unknown
-[Advisors.Advisor-Freedom-1].Name;Unknown
-[Advisors.Advisor-Monolith-1].Name;Unknown
-[Advisors.Advisor-Mercenaries-1].Name;Unknown
-[Advisors.Advisor-Scientists-1].Name;Unknown
-[Advisors.Advisor-Zombie-1].Name;Unknown
 [Advisors.Advisor-Mutants-KolRazum].Name;Collective mind
 [Advisors.Advisor-Stalkers-Wolf].Name;Wolf
 [Advisors.Advisor-Stalkers-Shustriy].Name;Nimble

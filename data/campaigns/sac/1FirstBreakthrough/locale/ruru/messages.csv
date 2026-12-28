@@ -15,7 +15,6 @@ ScenarioLoseDescription;Условия поражения: потерять вс
 [Groups.Soldiers.:AntiZone].Name;Долг;
 [Groups.SoldiersAI.:main].Name;Военные;
 [Groups.Soldiers.:main].Description;Отряд Таченко - небольшой наспех собранный отряд для броска в глубь Зоны;
-[Advisors.Advisor-Soldiers-1].Name;Неизвестно;
 [Leaders.leader-sac-tachenko1].Name;Капитан Таченко;
 [Leaders.leader-sac-tachenko2].Name;Капитан Таченко;
 [Leaders.leader-sac-tachenko3].Name;Капитан Таченко;

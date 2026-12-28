@@ -1,19 +1,9 @@
-[SpecialEvents.BrainPsy].Name;Psi-Emitter Activation!
+﻿[SpecialEvents.BrainPsy].Name;Psi-Emitter Activation!
 [SpecialEvents.BrainPsy].Desc-Yes;Warning! Due to psi-emission exposure, we have suffered casualties. Command recommends checking fighters in compromised territories.
 [SpecialEvents.BrainPsy].Desc-No;It appears psi-emission exposure has shaken our fighters' minds, but they endured the trial. No casualties reported.
 [SpecialEvents.BrainPsyStatus].Name;Emitter Installation on Location
 [SpecialEvents.BrainPsyStatus].Desc-Yes;Warning! The psi-emitter installation at this location is active again!
 [SpecialEvents.BrainPsyStatus].Desc-No;Warning! The psi-emitter installation at this location has been deactivated!
-[Advisors.Advisor-Mutants-1].Name;Unknown
-[Advisors.Advisor-FirstGroup-1].Name;Unknown
-[Advisors.Advisor-SecondGroup-1].Name;Unknown
-[Advisors.Advisor-ThirdGroup-1].Name;Unknown
-[Advisors.Advisor-FourthGroup-1].Name;Unknown
-[Advisors.Advisor-FifthGroup-1].Name;Unknown
-[Advisors.Advisor-SixthGroup-1].Name;Unknown
-[Advisors.Advisor-SeventhGroup-1].Name;Unknown
-[Advisors.Advisor-EighthGroup-1].Name;Unknown
-[Advisors.Advisor-Zombie-1].Name;Unknown
 [Advisors.Advisor-Mutants-KolRazum].Name;Collective Mind
 [Advisors.Advisor-FirstGroup-Balance-1].Name;Scout
 [Advisors.Advisor-FirstGroup-Balance-2].Name;Administrator

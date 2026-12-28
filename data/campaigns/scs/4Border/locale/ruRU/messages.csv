@@ -18,14 +18,6 @@
 [Rules.Rule-18].Name;Сбалансированность
 [Rules.Rule-19].Name;Упор на атаку
 [Rules.Rule-20].Name;Масштабное наступление
-[Advisors.Advisor-Mutants-1].Name;Неизвестно
-[Advisors.Advisor-Stalkers-1].Name;Неизвестно
-[Advisors.Advisor-Soldiers-1].Name;Неизвестно
-[Advisors.Advisor-Duty-1].Name;Неизвестно
-[Advisors.Advisor-Freedom-1].Name;Неизвестно
-[Advisors.Advisor-Monolith-1].Name;Неизвестно
-[Advisors.Advisor-Mercenaries-1].Name;Неизвестно
-[Advisors.Advisor-Zombie-1].Name;Неизвестно
 [Advisors.Advisor-Mutants-KolRazum].Name;Коллективный разум
 [Advisors.Advisor-Stalkers-Wolf].Name;Волк
 [Advisors.Advisor-Stalkers-Orest].Name;Орест

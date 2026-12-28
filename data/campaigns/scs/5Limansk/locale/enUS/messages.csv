@@ -1,4 +1,4 @@
-[Leaders.Leader-0].Name;Unknown
+﻿[Leaders.Leader-0].Name;Unknown
 [Leaders.Leader-10].Name;General Levedev
 [Leaders.Leader-7].Name;Mercenary
 [Leaders.Leader-Chehov].Name;Chekhov
@@ -7,15 +7,6 @@
 [Leaders.Leader-Monolith].Name;Unknown
 [Leaders.Leader-Spectator].Name;Unknown
 [Leaders.Leader-Yoga].Name;Yoga
-[Advisors.Advisor-Mutants-1].Name;Unknown
-[Advisors.Advisor-Bandits-1].Name;Unknown
-[Advisors.Advisor-Soldiers-1].Name;Unknown
-[Advisors.Advisor-Duty-1].Name;Unknown
-[Advisors.Advisor-Freedom-1].Name;Unknown
-[Advisors.Advisor-Monolith-1].Name;Unknown
-[Advisors.Advisor-Mercenaries-1].Name;Unknown
-[Advisors.Advisor-ClearSky-1].Name;Unknown
-[Advisors.Advisor-Zombie-1].Name;Unknown
 [Advisors.Advisor-Mutants-KolRazum].Name;Collective mind
 [Advisors.Advisor-Bandits-Chugun].Name;Cast Iron
 [Advisors.Advisor-Bandits-Borov].Name;Borov

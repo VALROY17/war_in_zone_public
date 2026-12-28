@@ -4,14 +4,6 @@
 [SpecialEvents.BrainPsyStatus].Name;Установка излучателя на локации
 [SpecialEvents.BrainPsyStatus].Desc-Yes;Внимание! Пси-установка на локации снова активна!
 [SpecialEvents.BrainPsyStatus].Desc-No;Внимание! Пси-установка на локации отключена!
-[Advisors.Advisor-Mutants-1].Name;Неизвестно
-[Advisors.Advisor-FirstGroup-1].Name;Неизвестно
-[Advisors.Advisor-SecondGroup-1].Name;Неизвестно
-[Advisors.Advisor-ThirdGroup-1].Name;Неизвестно
-[Advisors.Advisor-FourthGroup-1].Name;Неизвестно
-[Advisors.Advisor-FifthGroup-1].Name;Неизвестно
-[Advisors.Advisor-SixthGroup-1].Name;Неизвестно
-[Advisors.Advisor-Zombie-1].Name;Неизвестно
 [Advisors.Advisor-Mutants-KolRazum].Name;Коллективный разум
 [Advisors.Advisor-FirstGroup-Balance-1].Name;Разведчик
 [Advisors.Advisor-FirstGroup-Balance-2].Name;Управленец

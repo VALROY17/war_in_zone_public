@@ -1,8 +1,4 @@
-[Common_Strings].StoryEventsLevelText;Training events:
-[Advisors.Advisor-Mutants-1].Name;Unknown
-[Advisors.Advisor-Stalkers-1].Name;Unknown
-[Advisors.Advisor-Bandits-1].Name;Unknown
-[Advisors.Advisor-Soldiers-1].Name;Unknown
+﻿[Common_Strings].StoryEventsLevelText;Training events:
 [Advisors.Advisor-Mutants-KolRazum].Name;Collective mind
 [Advisors.Advisor-Stalkers-Wolf].Name;Wolf
 [Advisors.Advisor-Stalkers-Shustriy].Name;Nimble

@@ -1,4 +1,4 @@
-[Common_Strings].StoryEventsLevelText;Additional deputies (recommended)
+﻿[Common_Strings].StoryEventsLevelText;Additional deputies (recommended)
 [Form_World].LT_4;The faction changed the ventilation status in the territory of %s location %s
 [Form_World].FilterHint_6;Biological hazard
 [Form_ZonaMenu].FT_11;, there is a ventilation control panel
@@ -11,16 +11,6 @@
 [Form_PsyControl].FT_2;Turned off
 [Form_PsyControl].FT_3;Turned on
 [Buttons].BTN_PsyControl.Text;Ventilation
-[Advisors.Advisor-0].Name;Unknown
-[Advisors.Advisor-1].Name;Unknown
-[Advisors.Advisor-2].Name;Unknown
-[Advisors.Advisor-3].Name;Unknown
-[Advisors.Advisor-4].Name;Unknown
-[Advisors.Advisor-5].Name;Unknown
-[Advisors.Advisor-6].Name;Unknown
-[Advisors.Advisor-7].Name;Unknown
-[Advisors.Advisor-08].Name;Unknown
-[Advisors.Advisor-11].Name;Unknown
 [Advisors.Advisor-13].Name;Collective mind
 [Advisors.Advisor-14].Name;Nitro
 [Advisors.Advisor-15].Name;Senka

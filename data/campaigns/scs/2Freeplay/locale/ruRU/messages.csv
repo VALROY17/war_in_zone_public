@@ -1,16 +1,4 @@
 ﻿[Common_Strings].StoryEventsLevelText;Подкрепления для Монолита:
-[Advisors.Advisor-Mutants-1].Name;Неизвестно
-[Advisors.Advisor-Stalkers-1].Name;Неизвестно
-[Advisors.Advisor-Bandits-1].Name;Неизвестно
-[Advisors.Advisor-Soldiers-1].Name;Неизвестно
-[Advisors.Advisor-Duty-1].Name;Неизвестно
-[Advisors.Advisor-Freedom-1].Name;Неизвестно
-[Advisors.Advisor-Monolith-1].Name;Неизвестно
-[Advisors.Advisor-Mercenaries-1].Name;Неизвестно
-[Advisors.Advisor-Scientists-1].Name;Неизвестно
-[Advisors.Advisor-Renegats-1].Name;Неизвестно
-[Advisors.Advisor-ClearSky-1].Name;Неизвестно
-[Advisors.Advisor-Zombie-1].Name;Неизвестно
 [Advisors.Advisor-Mutants-KolRazum].Name;Коллективный разум
 [Advisors.Advisor-Stalkers-Wolf].Name;Волк
 [Advisors.Advisor-Stalkers-Orest].Name;Орест

@@ -11,16 +11,6 @@
 [Form_PsyControl].FT_2;Выключена
 [Form_PsyControl].FT_3;Включена
 [Buttons].BTN_PsyControl.Text;Вентиляция
-[Advisors.Advisor-0].Name;Неизвестно
-[Advisors.Advisor-1].Name;Неизвестно
-[Advisors.Advisor-2].Name;Неизвестно
-[Advisors.Advisor-3].Name;Неизвестно
-[Advisors.Advisor-4].Name;Неизвестно
-[Advisors.Advisor-5].Name;Неизвестно
-[Advisors.Advisor-6].Name;Неизвестно
-[Advisors.Advisor-7].Name;Неизвестно
-[Advisors.Advisor-08].Name;Неизвестно
-[Advisors.Advisor-11].Name;Неизвестно
 [Advisors.Advisor-13].Name;Коллективный разум
 [Advisors.Advisor-14].Name;Азот
 [Advisors.Advisor-15].Name;Сенька

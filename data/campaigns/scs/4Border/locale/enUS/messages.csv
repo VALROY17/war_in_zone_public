@@ -1,4 +1,4 @@
-[Rules.Rule-1].Name;Maximum decentralization
+﻿[Rules.Rule-1].Name;Maximum decentralization
 [Rules.Rule-2].Name;Decentralization
 [Rules.Rule-3].Name;Balanced management
 [Rules.Rule-4].Name;Centralization
@@ -18,14 +18,6 @@
 [Rules.Rule-18].Name;Balance
 [Rules.Rule-19].Name;Focus on attack
 [Rules.Rule-20].Name;Large-scale offense
-[Advisors.Advisor-Mutants-1].Name;Unknown
-[Advisors.Advisor-Stalkers-1].Name;Unknown
-[Advisors.Advisor-Soldiers-1].Name;Unknown
-[Advisors.Advisor-Duty-1].Name;Unknown
-[Advisors.Advisor-Freedom-1].Name;Unknown
-[Advisors.Advisor-Monolith-1].Name;Unknown
-[Advisors.Advisor-Mercenaries-1].Name;Unknown
-[Advisors.Advisor-Zombie-1].Name;Unknown
 [Advisors.Advisor-Mutants-KolRazum].Name;Collective mind
 [Advisors.Advisor-Stalkers-Wolf].Name;Wolf
 [Advisors.Advisor-Stalkers-Orest].Name;Orest

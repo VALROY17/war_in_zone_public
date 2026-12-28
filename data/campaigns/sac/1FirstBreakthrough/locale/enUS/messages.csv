@@ -15,7 +15,6 @@ ScenarioLoseDescription;Defeat conditions: lose all controlled territories or fa
 [Groups.Soldiers.:AntiZone].Name;Duty;
 [Groups.SoldiersAI.:main].Name;Military;
 [Groups.Soldiers.:main].Description;Tachenko's Squad – a small, hastily assembled detachment for a push deep into the Zone;
-[Advisors.Advisor-Soldiers-1].Name;Unknown;
 [Leaders.leader-sac-tachenko1].Name;Captain Tachenko;
 [Leaders.leader-sac-tachenko2].Name;Captain Tachenko;
 [Leaders.leader-sac-tachenko3].Name;Captain Tachenko;

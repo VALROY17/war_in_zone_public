@@ -1,4 +1,4 @@
-[Leaders.Leader-Krot].Name;Mole
+﻿[Leaders.Leader-Krot].Name;Mole
 [Leaders.Leader-Deserter].Name;Unknown
 [Leaders.Leader-Wolf].Name;Wolf
 [Leaders.Leader-Bes].Name;Bes
@@ -48,31 +48,6 @@
 [Groups.ZombieRadar.:main].Description;Radar Zombies - stalkers who fell under the emitter's influence at Radar and lost their minds due to the "Brain Scorcher".
 [Groups.Crazy.:main].Description;The Madmen - those who say "I'm a fool and I have a certificate to prove it!"
 [Groups.Mercenaries.:main].Description;Volkodav's Squad - a large Mercenary detachment led by Volkodav. Holds a key location at the Wild Territory, features strong fighters and a steady resource flow. Such a squad is unlikely to face obstacles in the early game.
-[Advisors.Advisor-Mutants-1].Name;Unknown
-[Advisors.Advisor-Stalkers-1].Name;Unknown
-[Advisors.Advisor-StalkersLis-1].Name;Unknown
-[Advisors.Advisor-StalkersBes-1].Name;Unknown
-[Advisors.Advisor-StalkersSeriy-1].Name;Unknown
-[Advisors.Advisor-StalkersKrot-1].Name;Unknown
-[Advisors.Advisor-StalkersBar-1].Name;Unknown
-[Advisors.Advisor-StalkersDV-1].Name;Unknown
-[Advisors.Advisor-StalkersDiggers-1].Name;Unknown
-[Advisors.Advisor-StalkersMilitary-1].Name;Unknown
-[Advisors.Advisor-Bandits-1].Name;Unknown
-[Advisors.Advisor-BanditsHunters-1].Name;Unknown
-[Advisors.Advisor-BanditsKaban-1].Name;Unknown
-[Advisors.Advisor-Soldiers-1].Name;Unknown
-[Advisors.Advisor-Deserters-1].Name;Unknown
-[Advisors.Advisor-Duty-1].Name;Unknown
-[Advisors.Advisor-DutyCherep-1].Name;Unknown
-[Advisors.Advisor-Freedom-1].Name;Unknown
-[Advisors.Advisor-Monolith-1].Name;Unknown
-[Advisors.Advisor-Mercenaries-1].Name;Unknown
-[Advisors.Advisor-Patrol-1].Name;Unknown
-[Advisors.Advisor-Scientists-1].Name;Unknown
-[Advisors.Advisor-Zombie-1].Name;Unknown
-[Advisors.Advisor-ZombieRadar-1].Name;Unknown
-[Advisors.Advisor-Crazy-1].Name;Unknown
 [Advisors.Advisor-Mutants-KolRazum].Name;Collective mind
 [Advisors.Advisor-Stalkers-Shustriy].Name;Nimble
 [Advisors.Advisor-Stalkers-Fanat].Name;Fanatic

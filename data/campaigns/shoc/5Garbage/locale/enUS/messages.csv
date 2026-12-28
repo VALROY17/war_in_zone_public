@@ -1,4 +1,4 @@
-[Form_Advisor].TitleText;Appointment of a new deputy commander of the faction's detachment
+﻿[Form_Advisor].TitleText;Appointment of a new deputy commander of the faction's detachment
 [Form_Advisor].Text1;Deputy detachment commander
 [Form_Advisor].BTN_Appoint;Appoint a new deputy squad leader to replace the old one. The deputy's bonuses begin to apply from the moment of appointment.
 [Form_Advisor].FHint1;The deputy commander of a faction's squad provides additional bonuses and influences the entire faction.
@@ -9,10 +9,6 @@
 [SpecialEvents.Burst].Name;Emission!
 [SpecialEvents.Burst].Desc-Yes;A major emission occurred in the Zone. Mutants became more active and appeared to be on the verge of a rampage. Our soldiers successfully survived the emission, but even in shelters they struggled, so the following amount of medical supplies were used:
 [SpecialEvents.Burst].Desc-No;A major emission occurred in the Zone. Mutants became more active and appeared to be on the verge of a rampage. Some soldiers were unable to survive the emission due to a shortage of medical supplies, which they were forced to use even in shelters.
-[Advisors.Advisor-Mutants-1].Name;Unknown
-[Advisors.Advisor-Stalkers-1].Name;Unknown
-[Advisors.Advisor-Bandits-1].Name;Unknown
-[Advisors.Advisor-Duty-1].Name;Unknown
 [Advisors.Advisor-Mutants-KolRazum].Name;Collective mind
 [Advisors.Advisor-Stalkers-Wolf].Name;Wolf
 [Advisors.Advisor-Stalkers-Shustriy].Name;Nimble

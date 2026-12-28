@@ -1,4 +1,4 @@
-[Common_Strings].StoryEventsLevelText;Help for Monolith and Zombies:
+﻿[Common_Strings].StoryEventsLevelText;Help for Monolith and Zombies:
 [Leaders.Leader-Diggers].Name;Wild Napr
 [Leaders.Leader-Kosoy].Name;Oblique
 [Leaders.Leader-Kruk].Name;Hook
@@ -7,25 +7,6 @@
 [Leaders.Leader-Soldiers2].Name;Commander
 [Leaders.Leader-StalkersMilitary].Name;Unknown
 [Leaders.Leader-Wolf].Name;Wolf
-[Advisors.Advisor-Mutants-1].Name;Unknown
-[Advisors.Advisor-Stalkers-1].Name;Unknown
-[Advisors.Advisor-StalkersWolf-1].Name;Unknown
-[Advisors.Advisor-StalkersDiggers-1].Name;Unknown
-[Advisors.Advisor-StalkersOrest-1].Name;Unknown
-[Advisors.Advisor-StalkersMilitary-1].Name;Unknown
-[Advisors.Advisor-Bandits-1].Name;Unknown
-[Advisors.Advisor-Soldiers-1].Name;Unknown
-[Advisors.Advisor-SoldiersMilitary-1].Name;Unknown
-[Advisors.Advisor-Duty-1].Name;Unknown
-[Advisors.Advisor-Freedom-1].Name;Unknown
-[Advisors.Advisor-Monolith-1].Name;Unknown
-[Advisors.Advisor-BlackHand-1].Name;Unknown
-[Advisors.Advisor-Mercenaries-1].Name;Unknown
-[Advisors.Advisor-Scientists-1].Name;Unknown
-[Advisors.Advisor-RenegatsKosoy-1].Name;Unknown
-[Advisors.Advisor-RenegatsKruk-1].Name;Unknown
-[Advisors.Advisor-ClearSky-1].Name;Unknown
-[Advisors.Advisor-Zombie-1].Name;Unknown
 [Advisors.Advisor-Mutants-KolRazum].Name;Collective mind
 [Advisors.Advisor-Stalkers-Vasiliy].Name;Vasiliy
 [Advisors.Advisor-Stalkers-Goblin].Name;Goblin
