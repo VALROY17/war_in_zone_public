@@ -81,6 +81,7 @@
 [Form_Spy].LHint_Used;Number of agents of rank %s involved in the operation.
 [Form_Spy].FHint_1;Number of agents required to carry out the operation
 [Form_Spy].FT_1;This operation requires the successful completion of the "Gathering information" operation.
+[Form_Spy].FT_HasNoZonesForSpyOperation;Согласно нашей информации у этой группировки нет территорий с постройками.
 [Form_ArmyMove].TitleText;Movement of soldiers between territories
 [Form_ArmyMove].Text1;From:
 [Form_ArmyMove].Text2;To:
@@ -296,15 +297,16 @@
 [Form_World].FBTNHint_4;Faction rating
 [Form_World].FBTNHint_5;Ammunition upgrade
 [Form_World].FBTNHint_6;Extra
-[Form_World].FilterHint_1;Physical map
-[Form_World].FilterHint_2;Artifacts
-[Form_World].FilterHint_3;Mutant activity
-[Form_World].FilterHint_4;Increase in recruits
-[Form_World].FilterHint_5;Diplomatic
-[Form_World].FilterHint_6;Psi radiation
-[Form_World].FilterHint_7;Garrison
-[Form_World].FilterHint_8;Logistics
-[Form_World].FilterHint_9;Place for construction of buildings
+[Form_World].FilterHint_1;Physical Map
+[Form_World].FilterHint_2;Artifacts||Red: No artifacts||Yellow: Already found during this turn||Green: Artifacts present||Blue: Not searched for 5 or more turns
+[Form_World].FilterHint_3;Mutant Activity||Green: Less than 25%||Yellow: Less than 50%||Purple: Less than 75%||Red: 75% or more
+[Form_World].FilterHint_4;Recruit Growth||Red: None||Green: Available||Blue: More than one type
+[Form_World].FilterHint_5;Diplomatic Status||Blue: Your faction||Green: Ally||Gray: Neutral||Red: Enemy
+[Form_World_].FilterHint_6;Psi-Radiation||Uncolored: None||Green: Present||Green: Disabled||Red: Radiation present, with a shut-off point||Purple: Shut-off point present, no radiation
+[Form_World].FilterHint_7;Garrison||Red: Empty||Yellow: Low||Blue: Sufficient||Purple: Surplus
+[Form_World].FilterHint_8;Logistics||Purple: Base||Blue: Direct connection||Green: In allied territory||Yellow: In neutral territory||Red: In enemy territory
+[Form_World].FilterHint_9;Construction Slots||Red: None available||Yellow: One available||Green: Structure present, with more than one slot available slots||Blue - no structures and more than one empty slot
+[Form_World].FilterHint_10;Espionage||Red - zero agents||Yellow - 1||Green - 2||Blue - 3 or 4||Purple - 5 or more
 [Form_World].LogHint;Game event log
 [Form_World].ChatHint;Game chat
 [Form_World].JudgeHint;Switch view Judge/Spectator
@@ -1510,7 +1512,7 @@
 [SpecialEvents.TakeMap].Desc-Yes;Operation successful! We have gained more knowledge about the target faction's territories. We now know which territories contain recruits and artifacts. Use the "Recruits" and "Artifacts" map filters to view them.
 [SpecialEvents.TakeMap].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
 [SpecialEvents.TakeFullInfo].Name;Information
-[SpecialEvents.TakeFullInfo].Desc-Yes;Operation successful! We now know almost everything about the state of affairs within the target faction. The faction information window has been updated (accessible via a button in the "Faction Rankings" window and the "About Faction" button in the "About Territory" window). Furthermore, we now know the locations and troop counts for all of this faction's territories, along with a wealth of other territorial data.
+[SpecialEvents.TakeFullInfo].Desc-Yes;The operation was a success! Now we know practically everything about the situation in each of the rival faction's territories.
 [SpecialEvents.TakeFullInfo].Desc-No;Operation failed! The attempt to carry out the operation was unsuccessful.
 [SpecialEvents.Sabotage].Name;Sabotage
 [SpecialEvents.Sabotage].Desc-Yes;Operation successful! The structure %2:s has been destroyed in territory %0:s, located in %s.
