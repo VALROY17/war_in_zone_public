@@ -395,7 +395,7 @@ Monolith-Zombie=2
 
 👥 [Group-Advisor] — кто назначен со старта
 
-[NAME]: Техническое имя заместителя из Advisors.ini (из квадратных скобок []). Этот кандидат должен быть True в [Advisors]. Формат: Stalkers=Advisor-Stalkers-1
+[NAME]: Техническое имя заместителя из Advisors.ini (из квадратных скобок []). Этот кандидат должен быть True в [Advisors]. Пример формата: Stalkers=Advisor-Stalkers-Wolf
 
 📜 [Group-Rules] — внутренние правила группировок
 

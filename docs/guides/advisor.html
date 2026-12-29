@@ -142,8 +142,6 @@ IdeologyBonus=3</code></pre>
                Добавьте в неё строку с указанием, доступен ли кандидат со старта:</p>
 
 <pre><code>[Advisors]
-Advisor-Mutants-1=True
-Advisor-Stalkers-1=True
 ; ... существующие строки ...
 Advisor-Stalkers-Goblin=True
 Advisor-Stalkers-Sokol=True     ; ← добавили нашего нового кандидата
@@ -165,12 +163,12 @@ Advisor-Stalkers-Sokol=True     ; ← добавили нашего нового
 
 <pre><code>[Group-Advisor]
 ; ...
-Stalkers=Advisor-Stalkers-1      ; ← было
+Stalkers=                        ; ← было
 Stalkers=Advisor-Stalkers-Sokol  ; ← стало
 ; ...</code></pre>
 
             <p>Если не трогать эту секцию, заместителем со старта останется тот, кто был прописан
-               в оригинале (в стандартном сценарии — <code>Advisor-Stalkers-1</code>, то есть «Неизвестно»),
+               в оригинале (в стандартном сценарии — <code>пусто</code>, то есть «Неизвестно»),
                а Сокол просто будет в списке кандидатов.</p>
 
             <h4>Шаг 5. (Необязательно) Пропишите ИИ, чтобы бот сам его назначал</h4>

@@ -228,13 +228,7 @@ Seekers=Leader-Seekers    ; ← добавить</code></pre>
                 используя <a href="leader.html">гайд по лидеру</a>.
             </div>
 
-            <h5>2.3. Заместитель со старта <code>[Group-Advisor]</code></h5>
-<pre><code>[Group-Advisor]
-; ... существующие строки ...
-Zombie=Advisor-Zombie-1
-Seekers=Advisor-Seekers-1    ; ← добавить</code></pre>
-
-            <h5>2.4. Внутренние правила <code>[Group-Rules]</code></h5>
+            <h5>2.3. Внутренние правила <code>[Group-Rules]</code></h5>
 <pre><code>[Group-Rules]
 ; ... существующие строки ...
 Zombie-Rule4=3
@@ -253,13 +247,13 @@ Seekers-Rule4=3</code></pre>
                 Подробнее: <a href="../ref/rules.html#Rules">Rules.ini</a>.
             </div>
 
-            <h5>2.5. Стартовая идеология <code>[Group-Ideology]</code></h5>
+            <h5>2.4. Стартовая идеология <code>[Group-Ideology]</code></h5>
 <pre><code>[Group-Ideology]
 ; ... существующие строки ...
 Zombie=Zombie
 Seekers=Exploring    ; ← добавить (стартовая идеология — Исследование)</code></pre>
 
-            <h5>2.6. Проценты идеологий <code>[Group-Ideology-Percent]</code></h5>
+            <h5>2.5. Проценты идеологий <code>[Group-Ideology-Percent]</code></h5>
 <pre><code>[Group-Ideology-Percent]
 ; ... существующие строки ...
 Zombie-Zombie=100
@@ -274,7 +268,7 @@ Seekers-Mercenary=20</code></pre>
                 В нашем случае: 10 + 10 + 60 + 20 = 100 ✅
             </div>
 
-            <h5>2.7. Стартовые ресурсы <code>[Group-Resources]</code></h5>
+            <h5>2.6. Стартовые ресурсы <code>[Group-Resources]</code></h5>
             <p>Здесь прописываются <strong>только стартовые ресурсы и склад</strong> группировки.
                Формат: <code>Seekers-НазваниеРесурса=Число</code>. Можно указывать любые существующие
                товары из <code>Goods/</code>.</p>
@@ -311,7 +305,7 @@ Seekers-Seekers-4=1</code></pre>
                 прописывается <strong>отдельно</strong> в секции <code>[Units-About]</code> — см. Шаг 3.
             </div>
 
-            <h5>2.8. Главная база <code>[MainZoneFraction]</code></h5>
+            <h5>2.7. Главная база <code>[MainZoneFraction]</code></h5>
 <pre><code>[MainZoneFraction]
 ; ... существующие строки ...
 ClearSky=248

@@ -1382,6 +1382,7 @@
 [Leaders.Leader-Valerian].Name;Valerian
 [Leaders.Leader-Yoga-BL].Name;Yoga
 [Leaders.Leader-Yoga].Name;Yoga
+[Advisors.].Name;Unknown
 [Upgrades.Upgrade-1].Name;Preparing for recruitment
 [Upgrades.Upgrade-1].Desc;You need to prepare additional spots for your future soldiers in advance. Grants +1 to the limit of each recruit type (Stacks with other similar improvements).
 [Upgrades.Upgrade-10].Name;Purchase Svarog detectors
