@@ -613,8 +613,6 @@
 [Common_Strings].True;Yes
 [Common_Strings].False;No
 [Common_Strings].StatsHint0;Faction leader: %s
-[Common_Strings].StatsHint1;Recon bonus: %d%%
-[Common_Strings].StatsHint2;Enemy recon bonus: %d%%
 [Common_Strings].StatsHint3;Artifact search bonus: %d%%
 [Common_Strings].StatsHint4;PVP attack damage bonus: %d%%
 [Common_Strings].StatsHint5;PVP damage bonus while defending: %d%%
@@ -684,6 +682,26 @@
 [Common_Strings].Status2;Turned off
 [Common_Strings].Status3;Redeployment only
 [Common_Strings].Status4;Redeployment and attack
+[Common_Strings].EspionageBonus-AgentInfiltration;Bonus to "Infiltration" operation: %d%%
+[Common_Strings].EspionageBonus-AgentExposure;Increase in exposure chance: %d%%
+[Common_Strings].EspionageBonus-TakeMap;Bonus to "Steal a map" operation: %d%%
+[Common_Strings].EspionageBonus-TakeFullInfo;Bonus to "Information" operation: %d%%
+[Common_Strings].EspionageBonus-Sabotage;Bonus to "Sabotage" operation: %d%%
+[Common_Strings].EspionageBonus-Diversion;Bonus to "Diversion" operation: %d%%
+[Common_Strings].EspionageBonus-Foray;Bonus to "Raid" operation: %d%%
+[Common_Strings].EspionageBonus-Propaganda;Bonus to "Propaganda" operation: %d%%
+[Common_Strings].EspionageBonus-KillAdvisor;Bonus to "Kill Advisor" operation: %d%%
+[Common_Strings].EspionageBonus-KillLeader;Bonus to "Kill Leader" operation: %d%%
+[Common_Strings].EspionageBonusEnemy-AgentInfiltration;Bonus to enemy "Infiltration" operation: %d%%
+[Common_Strings].EspionageBonusEnemy-AgentExposure;Increase in enemy exposure chance: %d%%
+[Common_Strings].EspionageBonusEnemy-TakeMap;Bonus to enemy "Steal a map" operation: %d%%
+[Common_Strings].EspionageBonusEnemy-TakeFullInfo;Bonus to enemy "Information" operation: %d%%
+[Common_Strings].EspionageBonusEnemy-Sabotage;Bonus to enemy "Sabotage" operation: %d%%
+[Common_Strings].EspionageBonusEnemy-Diversion;Bonus to enemy "Diversion" operation: %d%%
+[Common_Strings].EspionageBonusEnemy-Foray;Enemy bonus for "Raid" operation: %d%%
+[Common_Strings].EspionageBonusEnemy-Propaganda;Enemy bonus for "Propaganda" operation: %d%%
+[Common_Strings].EspionageBonusEnemy-KillAdvisor;Enemy bonus for "Kill Advisor" operation: %d%%
+[Common_Strings].EspionageBonusEnemy-KillLeader;Enemy bonus for "Kill Leader" operation: %d%%
 [GameLog].LT_1;%d Faction %s turn: %s
 [GameLog].LT_2;%d Total turn: %s
 [GameLog].LT_3;Attacked the territory from %s location %s 

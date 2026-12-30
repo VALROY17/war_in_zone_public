@@ -612,7 +612,6 @@
 [Common_Strings].True;Да
 [Common_Strings].False;Нет
 [Common_Strings].StatsHint0;Лидер группировки: %s
-[Common_Strings].StatsHint2;Бонус вражеской разведке: %d%%
 [Common_Strings].StatsHint3;Бонус поиска артефактов: %d%%
 [Common_Strings].StatsHint4;Бонус PVP урона при нападении: %d%%
 [Common_Strings].StatsHint5;Бонус PVP урона при обороне: %d%%
@@ -639,7 +638,7 @@
 [Common_Strings].StatsHint27;Правило включает автоматический поиск артефактов при нажатии Конец хода на всех подконтрольных территориях без траты ресурсов, но при этом ручной поиск будет недоступен
 [Common_Strings].StatsHint28;Правило включает автоматический поиск артефактов при нажатии Конец хода примерно на половине территориях без траты ресурсов
 [Common_Strings].StatsHint34;Увеличение цены в КР для смены главной базы: %d
-[Common_Strings].StatsHint35;Бонус к %% потери ресурсов при потери базы: %d%%
+[Common_Strings].StatsHint35;Увеличение %% потери ресурсов при потери базы: %d%%
 [Common_Strings].StatsHint36;Запреты для основных территорий: %s
 [Common_Strings].StatsHint37;Запреты для анклавов с доступом через территорию союзника: %s
 [Common_Strings].StatsHint38;Запреты для анклавов с доступом через территорию нейтрала: %s
@@ -681,6 +680,26 @@
 [Common_Strings].Status2;Выключены
 [Common_Strings].Status3;Только передислокация
 [Common_Strings].Status4;Передислокация и атака
+[Common_Strings].EspionageBonus-AgentInfiltration;Бонус к операции "Внедрение": %d%%
+[Common_Strings].EspionageBonus-AgentExposure;Увеличение шанса разоблачения: %d%%
+[Common_Strings].EspionageBonus-TakeMap;Бонус к операции "Получить карту": %d%%
+[Common_Strings].EspionageBonus-TakeFullInfo;Бонус к операции "Сбор инфы": %d%%
+[Common_Strings].EspionageBonus-Sabotage;Бонус к операции "Саботаж": %d%%
+[Common_Strings].EspionageBonus-Diversion;Бонус к операции "Диверсия": %d%%
+[Common_Strings].EspionageBonus-Foray;Бонус к операции "Рейд": %d%%
+[Common_Strings].EspionageBonus-Propaganda;Бонус к операции "Пропаганда": %d%%
+[Common_Strings].EspionageBonus-KillAdvisor;Бонус к операции "Убить зама": %d%%
+[Common_Strings].EspionageBonus-KillLeader;Бонус к операции "Убить лидера": %d%%
+[Common_Strings].EspionageBonusEnemy-AgentInfiltration;Бонус к операции "Внедрение" противника: %d%%
+[Common_Strings].EspionageBonusEnemy-AgentExposure;Увеличение шанса разоблачения противника: %d%%
+[Common_Strings].EspionageBonusEnemy-TakeMap;Бонус к операции "Получить карту" противника: %d%%
+[Common_Strings].EspionageBonusEnemy-TakeFullInfo;Бонус к операции "Сбор инфы" противника: %d%%
+[Common_Strings].EspionageBonusEnemy-Sabotage;Бонус к операции "Саботаж" противника: %d%%
+[Common_Strings].EspionageBonusEnemy-Diversion;Бонус к операции "Диверсия" противника: %d%%
+[Common_Strings].EspionageBonusEnemy-Foray;Бонус к операции "Рейд" противника: %d%%
+[Common_Strings].EspionageBonusEnemy-Propaganda;Бонус к операции "Пропаганда" противника: %d%%
+[Common_Strings].EspionageBonusEnemy-KillAdvisor;Бонус к операции "Убить зама" противника: %d%%
+[Common_Strings].EspionageBonusEnemy-KillLeader;Бонус к операции "Убить лидера" противника: %d%%
 [GameLog].LT_1;Ход %d Группировка %s : %s
 [GameLog].LT_2;Ход %d Общее : %s
 [GameLog].LT_3;Из %s локации %s напала на территорию
