@@ -22,7 +22,7 @@
             <div class="callout callout-warning">
                 <div class="callout-title">⚠️ Единственный конфиг со смешанной областью бонусов</div>
                 У постройки <strong>лимиты рекрутов и КР — глобальные</strong> (🌍),
-                а <strong>прирост, боевые, разведка, трофеи и экономика — только на своей территории</strong> (📍).
+                а <strong>прирост, боевые, шпионаж, трофеи и экономика — только на своей территории</strong> (📍).
                 Полная таблица — в <a href="matrix-bonus.html">Матрице бонусов</a>.
                 Глобальные бонусы действуют, пока группировка владеет территорией с постройкой.
             </div>
@@ -64,21 +64,25 @@
                    из <code>TerritoriesInfo.ini</code>.</p>
             </div>
 
-            <h4>🎖 Разведка и артефакты</h4>
+            <h4>🎖 Шпионаж и артефакты</h4>
             <div class="table-wrapper">
                 <table>
                     <thead><tr><th>Параметр</th><th>Тип</th><th>Область</th><th>Описание</th></tr></thead>
                     <tbody>
-                        <tr><td><code>BonusForSpy</code></td><td>@@ЦЕЛОЕ</td><td>⚠️</td><td>Бонус своим разведчикам в %. <strong>Не работает!</strong> См. предупреждение ниже</td></tr>
-                        <tr><td><code>BonusForEnemySpy</code></td><td>@@ЦЕЛОЕ</td><td>📍</td><td>Бонус вражеским разведчикам в % (положительное значение = помощь врагу)</td></tr>
+                        <tr><td><code>BonusForEspionageEnemy-&lt;Операция&gt;</code></td><td>@@ЦЕЛОЕ</td><td>📍</td><td>Защитный бонус на территории постройки. В шансе операции участвуют только <code>Sabotage</code> и <code>Foray</code> (значение вычитается из шанса вражеской операции); остальные поля читаются движком, но в расчёте шанса не используются. Список операций — в <a href="matrix-bonus.html">Матрице бонусов</a></td></tr>
+                        <tr><td><code>BonusForEspionage-&lt;Операция&gt;</code></td><td>@@ЦЕЛОЕ</td><td>⚠️</td><td>У постройки <strong>не применяется</strong> в расчёте операций шпионажа. См. предупреждение ниже</td></tr>
                         <tr><td><code>BonusSearchArts</code></td><td>@@ЦЕЛОЕ</td><td>📍</td><td>Бонус к поиску артефактов в %</td></tr>
                     </tbody>
                 </table>
             </div>
             <div class="callout callout-warning">
-                <div class="callout-title">⚠️ ВНИМАНИЕ! <code>BonusForSpy</code> не работает</div>
-                Данный параметр <strong>не используется движком игры</strong>.
-                Если нужен бонус своим разведчикам — используйте заместителя, идеологию,
+                <div class="callout-title">⚠️ Бонусы шпионажа у построек: только <code>BonusForEspionageEnemy-*</code></div>
+                Постройка влияет на шанс только через <code>BonusForEspionageEnemy-&lt;Операция&gt;</code>
+                и только для операций с выбором территории — <code>Sabotage</code> и <code>Foray</code>.
+                Поля <code>BonusForEspionage-&lt;Операция&gt;</code> у постройки движок в игре не использует
+                (хотя может показать их в подсказке постройки). Старые поля <code>BonusForSpy</code>,
+                <code>BonusForEnemySpy</code> и <code>BonusForCostCPSpy</code> больше не читаются.
+                Если нужен бонус своим операциям шпионажа — используйте заместителя, идеологию,
                 лидера или внутреннее правило.
                 См. <a href="dont-touch.html">Рудименты и «не трогать»</a>.
             </div>
@@ -124,7 +128,6 @@
                     <tbody>
                         <tr><td><code>BootyParts</code></td><td>@@ЦЕЛОЕ</td><td>Абсолютная прибавка к трофейным частям мутантов после боя на этой территории (например, <code>BootyParts=5</code> даёт ровно +5 частей)</td></tr>
                         <tr><td><code>BootyCash</code></td><td>@@ЦЕЛОЕ</td><td>Абсолютная прибавка к трофейным деньгам после боя на этой территории (например, <code>BootyCash=100</code> даёт ровно +100 к деньгам)</td></tr>
-                        <tr><td><code>BonusForCostCPSpy</code></td><td>@@ЦЕЛОЕ</td><td>Модификатор стоимости отправки разведчиков в КР</td></tr>
                         <tr><td><code>BonusForCostCPAdvisor</code></td><td>@@ЦЕЛОЕ</td><td>Модификатор стоимости назначения заместителя в КР</td></tr>
                         <tr><td><code>BonusForCostCPMainBase</code></td><td>@@ЦЕЛОЕ</td><td>Модификатор стоимости смены главной базы в КР</td></tr>
                         <tr><td><code>BonusPercentLostResources</code></td><td>@@ЦЕЛОЕ</td><td>Модификатор % потери ресурсов при потере главной базы</td></tr>

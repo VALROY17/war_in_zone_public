@@ -53,16 +53,27 @@
                 </table>
             </div>
 
-            <h4>🎖 Разведка и артефакты</h4>
+            <h4>🎖 Шпионаж и артефакты</h4>
             <div class="table-wrapper">
                 <table>
                     <thead><tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr></thead>
                     <tbody>
-                        <tr><td><code>BonusForSpy</code></td><td>@@ЦЕЛОЕ</td><td>Модификатор шанса успеха <strong>своих</strong> разведчиков в %. Положительное значение = помощь, отрицательное = помеха (например, <code>-15</code> снижает шанс успеха на 15%)</td></tr>
-                        <tr><td><code>BonusForEnemySpy</code></td><td>@@ЦЕЛОЕ</td><td>Модификатор шанса успеха <strong>вражеских</strong> разведчиков в %. Положительное значение = помощь врагу, отрицательное = помеха врагу (например, <code>-15</code> снижает шанс успеха вражеских разведчиков)</td></tr>
+                        <tr><td><code>BonusForEspionage-&lt;Операция&gt;</code></td><td>@@ЦЕЛОЕ</td><td>Бонус к шансу успеха указанной операции шпионажа <strong>своей</strong> группировки в %. Положительное значение = помощь, отрицательное = помеха. Для <code>AgentExposure</code> — увеличение шанса разоблачения чужих агентов в своих рядах. Список операций и формула расчёта — в <a href="matrix-bonus.html">Матрице бонусов</a></td></tr>
+                        <tr><td><code>BonusForEspionageEnemy-&lt;Операция&gt;</code></td><td>@@ЦЕЛОЕ</td><td>Защитный бонус против операций шпионажа: вычитается из шанса вражеских <code>Sabotage</code> и <code>Foray</code> на ваших территориях и из шанса разоблачения <strong>ваших</strong> агентов (<code>AgentExposure</code>). Положительное значение защищает, отрицательное — ослабляет</td></tr>
                         <tr><td><code>BonusSearchArts</code></td><td>@@ЦЕЛОЕ</td><td>Модификатор к поиску артефактов в %. Положительное значение = больше находок, отрицательное = меньше</td></tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="callout callout-info">
+                <div class="callout-title">🕵 Операции шпионажа</div>
+                Вместо <code>&lt;Операция&gt;</code> подставляется одно из имён:
+                <code>AgentInfiltration</code> (Внедрение), <code>AgentExposure</code> (Разоблачение),
+                <code>TakeMap</code> (Получить карту), <code>TakeFullInfo</code> (Сбор информации),
+                <code>Sabotage</code> (Саботаж), <code>Diversion</code> (Подрыв склада),
+                <code>Foray</code> (Рейд), <code>Propaganda</code> (Пропаганда),
+                <code>KillAdvisor</code> (Убить зама), <code>KillLeader</code> (Убить лидера).
+                Например: <code>BonusForEspionage-AgentInfiltration=10</code>.
+                Старые поля <code>BonusForSpy</code> и <code>BonusForEnemySpy</code> движком больше не читаются.
             </div>
 
             <h4>⚔ Боевые бонусы</h4>
@@ -106,7 +117,6 @@
                     <tbody>
                         <tr><td><code>BootyParts</code></td><td>@@ЦЕЛОЕ</td><td>Абсолютная прибавка к трофейным частям мутантов после боя. Например, <code>BootyParts=5</code> даёт ровно +5 частей к базовому дропу</td></tr>
                         <tr><td><code>BootyCash</code></td><td>@@ЦЕЛОЕ</td><td>Абсолютная прибавка к трофейным деньгам после боя. Например, <code>BootyCash=1</code> даёт ровно +1 к деньгам к базовому дропу</td></tr>
-                        <tr><td><code>BonusForCostCPSpy</code></td><td>@@ЦЕЛОЕ</td><td>Модификатор стоимости отправки разведчиков в КР. Положительное значение = дороже, отрицательное = дешевле (например, <code>-1</code> снижает стоимость на 1 КР)</td></tr>
                         <tr><td><code>BonusForCostCPAdvisor</code></td><td>@@ЦЕЛОЕ</td><td>Модификатор стоимости назначения именно этого заместителя в КР. Положительное значение = дороже, отрицательное = дешевле</td></tr>
                         <tr><td><code>BonusForCostCPMainBase</code></td><td>@@ЦЕЛОЕ</td><td>Бонус в КР к цене по смене главной базы группировки</td></tr>
                         <tr><td><code>BonusPercentLostResources</code></td><td>@@ЦЕЛОЕ</td><td>Бонус в % к потере ресурсов при потере главной базы</td></tr>

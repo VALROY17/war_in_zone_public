@@ -15,7 +15,7 @@
             <h2>👑 Гайд: новый лидер</h2>
 
             <p>В этом гайде мы добавим в игру нового лидера для группировки Одиночки — <strong>«Медведь»</strong>.
-               Это опытный командир, который усиливает разведку и защищает территории группировки.</p>
+               Это опытный командир, который усиливает шпионаж и защищает территории группировки.</p>
 
             <div class="callout callout-warning">
                 <div class="callout-title">⚠️ Почему это «сложно», а не «очень легко»</div>
@@ -33,7 +33,7 @@
             <h3>🎯 Что получится в итоге</h3>
             <ul>
                 <li>Новый лидер «Медведь» станет доступен для группировки Одиночки</li>
-                <li>Даёт +10% к успеху своей разведки и −5% к успеху вражеской</li>
+                <li>Даёт +10% к успеху «Внедрения» и +5% к защите территорий от вражеского «Рейда»</li>
                 <li>Продвигает идеологию Сталкерство (+3% каждый ход)</li>
                 <li>Увеличивает шанс поиска артефактов на 5%</li>
             </ul>
@@ -55,8 +55,6 @@
 
 <pre><code>[main]
 Img=gfx\icons\leaders\Stalkers-COP.gif
-BonusForSpy=0
-BonusForEnemySpy=0
 BonusSearchArts=5
 BonusDamagePVPForAtackers=0
 BonusDamagePVPForDefenders=0
@@ -76,7 +74,6 @@ Comands=0
 LimitComands=0
 BootyParts=0
 BootyCash=0
-BonusForCostCPSpy=0
 BonusForCostCPAdvisor=0
 Ideology=Stalkers
 IdeologyBonus=1</code></pre>
@@ -85,8 +82,8 @@ IdeologyBonus=1</code></pre>
 
 <pre><code>[main]
 Img=gfx\icons\leaders\Medved.png
-BonusForSpy=10
-BonusForEnemySpy=-5
+BonusForEspionage-AgentInfiltration=10
+BonusForEspionageEnemy-Foray=5
 BonusSearchArts=5
 BonusDamagePVPForAtackers=0
 BonusDamagePVPForDefenders=0
@@ -106,7 +103,6 @@ Comands=0
 LimitComands=0
 BootyParts=0
 BootyCash=0
-BonusForCostCPSpy=0
 BonusForCostCPAdvisor=0
 Ideology=Stalkers
 IdeologyBonus=3</code></pre>
@@ -115,8 +111,8 @@ IdeologyBonus=3</code></pre>
                 <div class="callout-title">📌 Что мы изменили по сравнению с прототипом</div>
                 <ul>
                     <li><code>Img=gfx\icons\leaders\Medved.png</code> — путь к нашему портрету</li>
-                    <li><code>BonusForSpy=10</code> — +10% к успеху <strong>своих</strong> разведчиков (было 0)</li>
-                    <li><code>BonusForEnemySpy=-5</code> — −5% к успеху <strong>вражеских</strong> разведчиков (было 0)</li>
+                    <li><code>BonusForEspionage-AgentInfiltration=10</code> — +10% к успеху операции «Внедрение»</li>
+                    <li><code>BonusForEspionageEnemy-Foray=5</code> — +5% к защите ваших территорий от вражеского «Рейда»</li>
                     <li><code>IdeologyBonus=3</code> — продвижение идеологии Сталкерство на 3% каждый ход (было 1%)</li>
                 </ul>
             </div>
@@ -201,11 +197,11 @@ Stalkers=Leader-Medved    ; ← добавили нашего нового ли�
                 <li>Запустите игру и начните свой сценарий</li>
                 <li>Выберите группировку Одиночки и откройте информацию о лидере</li>
                 <li>Убедитесь, что отображается новый лидер «Медведь» с корректным именем и портретом</li>
-                <li>Проверьте, что отображаются правильные бонусы (+10% своей разведке, −5% вражеской)</li>
+                <li>Проверьте, что отображаются правильные бонусы (+10% к внедрению, +5% к защите от рейда)</li>
                 <li>Подождите несколько ходов — убедитесь, что идеология «Сталкерство» продвигается
                     примерно на 3% за ход</li>
-                <li>Отправьте разведчика — проверьте, что шанс успеха действительно выше, чем
-                    был без лидера</li>
+                <li>Проведите операцию шпионажа «Внедрение» — проверьте, что шанс успеха действительно выше,
+                    чем был без лидера</li>
             </ol>
 
             <h3>⚠️ Вероятные ошибки</h3>

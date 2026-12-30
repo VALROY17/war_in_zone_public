@@ -37,7 +37,7 @@
             <ul>
                 <li>Новая идеология «Изоляционизм» появится в меню смены идеологии у всех группировок</li>
                 <li>Даёт +10% к урону обороняющимся в PvP, но −5% к урону атакующим в PvP</li>
-                <li>Увеличивает шанс успеха своей разведки на 5%</li>
+                <li>Даёт +5% к успеху операции «Внедрение» и +5% к защите своих агентов от разоблачения</li>
                 <li>Запрещает использование правил максимальной децентрализации и максимальной централизации</li>
             </ul>
 
@@ -61,8 +61,8 @@
 
 <pre><code>[Main]
 Img=gfx\icons\Idealogies\AntiZone.png
-BonusForSpy=0
-BonusForEnemySpy=0
+BonusForEspionage-Sabotage=-10
+BonusForEspionage-Foray=10
 BonusSearchArts=0
 BonusDamagePVPForAtackers=-5
 BonusDamagePVPForDefenders=-5
@@ -82,7 +82,6 @@ Comands=0
 LimitComands=0
 BootyParts=0
 BootyCash=0
-BonusForCostCPSpy=0
 BonusForCostCPAdvisor=0
 CanUseRule-Rule-1=False
 CanUseRule-Rule-2=True
@@ -94,8 +93,8 @@ CanUseRule-Rule-5=False</code></pre>
 
 <pre><code>[Main]
 Img=gfx\icons\Idealogies\Isolationism.png
-BonusForSpy=5
-BonusForEnemySpy=0
+BonusForEspionage-AgentInfiltration=5
+BonusForEspionageEnemy-AgentExposure=5
 BonusSearchArts=0
 BonusDamagePVPForAtackers=-5
 BonusDamagePVPForDefenders=10
@@ -115,7 +114,6 @@ Comands=0
 LimitComands=0
 BootyParts=0
 BootyCash=0
-BonusForCostCPSpy=0
 BonusForCostCPAdvisor=0
 CanUseRule-Rule-1=False
 CanUseRule-Rule-2=True
@@ -129,7 +127,8 @@ CanUseRule-Rule-5=False</code></pre>
                     <li><code>Img=gfx\icons\Idealogies\Isolationism.png</code> — путь к нашей иконке.
                         <strong>Обратите внимание на опечатку</strong> в пути: <code>Idealogies</code>
                         вместо <code>Ideologies</code>. Так устроено в движке — не исправляйте!</li>
-                    <li><code>BonusForSpy=5</code> — +5% к успеху <strong>своих</strong> разведчиков</li>
+                    <li><code>BonusForEspionage-AgentInfiltration=5</code> — +5% к успеху операции «Внедрение»</li>
+                    <li><code>BonusForEspionageEnemy-AgentExposure=5</code> — +5% к защите своих агентов от разоблачения</li>
                     <li><code>BonusDamagePVPForAtackers=-5</code> — −5% урона атакующим (как у AntiZone)</li>
                     <li><code>BonusDamagePVPForDefenders=10</code> — +10% урона обороняющимся (сильнее, чем у AntiZone)</li>
                     <li><code>BonusDamagePVMForDefenders=5</code> — +5% урона обороняющимся против мутантов</li>
@@ -303,7 +302,7 @@ Stalkers-Isolationism=5    ; ← добавили новую идеологию
                 <li>Выберите любую группировку и откройте меню смены идеологии</li>
                 <li>Убедитесь, что в списке появилась новая идеология «Изоляционизм»
                     с корректным названием, описанием и иконкой</li>
-                <li>Проверьте, что отображаются правильные бонусы (+10% обороняющимся, −5% атакующим, +5% разведке)</li>
+                <li>Проверьте, что отображаются правильные бонусы (+10% обороняющимся, −5% атакующим, +5% к внедрению и защите от разоблачения)</li>
                 <li>Если выбрали идеологию со старта — убедитесь, что бонусы применяются в боях</li>
                 <li>Проверьте несколько группировок — везде ли доступна новая идеология</li>
             </ol>

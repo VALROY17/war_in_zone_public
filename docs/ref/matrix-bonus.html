@@ -87,7 +87,7 @@
                 на которой она стоит. Потеряли территорию — потеряли и бонус.
             </div>
 
-            <h3>🎖 Разведка и артефакты</h3>
+            <h3>🎖 Шпионаж и артефакты</h3>
             <div class="table-wrapper">
                 <table>
                     <thead>
@@ -102,17 +102,51 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td><code>BonusForSpy</code></td><td>🌍</td><td>⚠️</td><td>🌍</td><td>🌍</td><td>🌍</td><td>—</td></tr>
-                        <tr><td><code>BonusForEnemySpy</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
+                        <tr><td><code>BonusForEspionage-&lt;Операция&gt;</code></td><td>🌍</td><td>⚠️</td><td>🌍</td><td>🌍</td><td>🌍</td><td>—</td></tr>
+                        <tr><td><code>BonusForEspionageEnemy-&lt;Операция&gt;</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
                         <tr><td><code>BonusSearchArts</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
                     </tbody>
                 </table>
             </div>
             <div class="callout callout-warning">
-                <div class="callout-title">⚠️ <code>BonusForSpy</code> у построек не работает</div>
-                Параметр присутствует в конфиге постройки, но движком игры не используется.
-                Если нужен бонус своим разведчикам от постройки — сейчас это невозможно.
-                Используйте заместителя, идеологию, лидера или правило.
+                <div class="callout-title">🕵 Шпионаж: свои и вражеские бонусы по операциям</div>
+                Вместо <code>&lt;Операция&gt;</code> подставляется одно из 10 имён:
+                <code>AgentInfiltration</code>, <code>AgentExposure</code>, <code>TakeMap</code>,
+                <code>TakeFullInfo</code>, <code>Sabotage</code>, <code>Diversion</code>,
+                <code>Foray</code>, <code>Propaganda</code>, <code>KillAdvisor</code>, <code>KillLeader</code>.
+                <ul>
+                    <li><code>BonusForEspionage-&lt;Операция&gt;</code> — <strong>свои</strong> бонусы:
+                        прибавляются к шансу операции атакующей фракции (идеология, правила, активные
+                        заместитель и лидер). У фракции-цели вычитаются её же
+                        <code>BonusForEspionage-&lt;Операция&gt;</code> и улучшение
+                        <code>UpChanceCountForReconnaissance</code>. Для <code>AgentExposure</code> —
+                        увеличивает шанс разоблачения чужих агентов в своих рядах.</li>
+                    <li><code>BonusForEspionageEnemy-&lt;Операция&gt;</code> — <strong>защитные</strong> бонусы:
+                        в шансе <code>Sabotage</code> и <code>Foray</code> вычитается бонус территории
+                        (тип местности + владелец территории + постройки на ней); в ежеходном событии
+                        <code>AgentExposure</code> вычитается у фракции-владельца агента. Для остальных
+                        операций эти поля читаются движком, но в шансе не участвуют.</li>
+                    <li>У <strong>постройки</strong> работает только <code>BonusForEspionageEnemy-*</code>
+                        (и только для <code>Sabotage</code> и <code>Foray</code>);
+                        <code>BonusForEspionage-*</code> у постройки в игре не применяется.</li>
+                </ul>
+                <p><strong>Где какие бонусы видны:</strong> в подсказках заместителя, лидера, идеологии,
+                правила и постройки показываются все ненулевые <code>BonusForEspionage-&lt;Операция&gt;</code>
+                (ключи <code>[Common_Strings].EspionageBonus-&lt;Операция&gt;</code>), а из вражеских —
+                только <code>BonusForEspionageEnemy-AgentExposure</code>
+                (ключ <code>[Common_Strings].EspionageBonusEnemy-AgentExposure</code>).
+                В окне «Дополнительная информация» строка о разоблачении использует
+                <code>[Common_Strings].StatsHint2</code> и <code>GetBonusForEspionageEnemy(eeAgentExposure)</code>.
+                Подсказка типа местности показывает все ненулевые <code>BonusForEspionageEnemy-*</code>
+                (ключи <code>[Form_ZonaMenu].ZonaTypeLandEspionageBonus-&lt;Операция&gt;</code>).</p>
+            </div>
+            <div class="callout callout-info">
+                <div class="callout-title">📌 Старые поля</div>
+                <code>BonusForSpy</code>, <code>BonusForEnemySpy</code> и <code>BonusForCostCPSpy</code>
+                в текущей версии движком не читаются — используйте <code>BonusForEspionage-*</code> и
+                <code>BonusForEspionageEnemy-*</code>. Стоимость операций по КР и деньгам теперь задаётся
+                в <a href="settings.html#Settings">Settings.ini</a> (<code>*-CommandCost</code>, <code>*-MoneyCost</code>),
+                а скидка по КР — улучшением <code>DownCountCRForReconnaissance</code>.
             </div>
 
             <h3>⚔ Боевые бонусы</h3>
@@ -188,7 +222,6 @@
                     <tbody>
                         <tr><td><code>BootyParts</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
                         <tr><td><code>BootyCash</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
-                        <tr><td><code>BonusForCostCPSpy</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>—</td></tr>
                         <tr><td><code>BonusForCostCPAdvisor</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>—</td></tr>
                         <tr><td><code>BonusForCostCPMainBase</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
                         <tr><td><code>BonusPercentLostResources</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
@@ -219,16 +252,17 @@
                             <td>📍 <strong>Территориальные</strong></td>
                             <td><code>Recruit-Novice/Skilled/Veteran/Master</code>,
                                 <code>BootyParts</code>, <code>BootyCash</code>,
-                                <code>BonusForEnemySpy</code>, <code>BonusSearchArts</code>,
+                                <code>BonusForEspionageEnemy-&lt;Операция&gt;</code> (только <code>Sabotage</code> и <code>Foray</code>),
+                                <code>BonusSearchArts</code>,
                                 <code>BonusDamagePVPForAtackers/Defenders</code>,
                                 <code>BonusDamagePVMForAtackers/Defenders</code>,
                                 <code>BonusRangeForAtackers/Defenders</code>,
-                                <code>BonusForCostCPSpy</code>, <code>BonusForCostCPAdvisor</code>,
+                                <code>BonusForCostCPAdvisor</code>,
                                 <code>BonusForCostCPMainBase</code>, <code>BonusPercentLostResources</code></td>
                         </tr>
                         <tr>
                             <td>⚠️ <strong>Не работает</strong></td>
-                            <td><code>BonusForSpy</code></td>
+                            <td><code>BonusForEspionage-&lt;Операция&gt;</code> (у постройки не применяется)</td>
                         </tr>
                     </tbody>
                 </table>
@@ -240,7 +274,7 @@
                 <table>
                     <thead><tr><th>Параметр</th><th>Область</th></tr></thead>
                     <tbody>
-                        <tr><td><code>BonusForEnemySpy</code></td><td>📍</td></tr>
+                        <tr><td><code>BonusForEspionageEnemy-&lt;Операция&gt;</code> (только <code>Sabotage</code> и <code>Foray</code>)</td><td>📍</td></tr>
                         <tr><td><code>BonusSearchArts</code></td><td>📍</td></tr>
                         <tr><td><code>BonusDamagePVPForAtackers</code></td><td>📍</td></tr>
                         <tr><td><code>BonusDamagePVPForDefenders</code></td><td>📍</td></tr>
@@ -327,10 +361,10 @@
                         <tr><td><code>UpCRCountComming</code></td><td>+ к приросту КР группировки</td></tr>
                         <tr><td><code>UpPartCountAfterKillMutant</code></td><td>* к трофеям от мутантов</td></tr>
                         <tr><td><code>UpCashCountAfterKillStalker</code></td><td>* к хабару с убитых сталкеров</td></tr>
-                        <tr><td><code>UpChanceCountForReconnaissance</code></td><td>+ к шансу успеха разведчика</td></tr>
+                        <tr><td><code>UpChanceCountForReconnaissance</code></td><td>+ к шансу успеха операций шпионажа (кроме <code>AgentExposure</code>)</td></tr>
                         <tr><td><code>DownCountCRForKillMutants</code></td><td>− к стоимости зачистки в КР</td></tr>
                         <tr><td><code>DownCountCRForMoveAndBattle</code></td><td>− к стоимости передислокации и баттлов</td></tr>
-                        <tr><td><code>DownCountCRForReconnaissance</code></td><td>/ к стоимости отправки разведчика</td></tr>
+                        <tr><td><code>DownCountCRForReconnaissance</code></td><td>делит стоимость операции шпионажа в КР (ceil от деления на сумму <code>Bonus</code>)</td></tr>
                         <tr><td><code>UpRecruitsCountLimit</code></td><td>+ к лимиту каждого ранга</td></tr>
                         <tr><td><code>UpCRCountLimit</code></td><td>+ к лимиту КР</td></tr>
                         <tr><td><code>ImprovementProductivityWorkshop</code></td><td>+ к производительности мастерских</td></tr>

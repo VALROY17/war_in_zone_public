@@ -15,13 +15,13 @@
             <h2>👥 Гайд: новый заместитель</h2>
 
             <p>В этом гайде мы добавим в игру нового кандидата в заместители для группировки
-               Одиночки — <strong>«Сокол»</strong>. Это разведчик-специалист, который даёт
-               существенный бонус к успеху своих разведчиков и продвигает идеологию Сталкерства.</p>
+               Одиночки — <strong>«Сокол»</strong>. Это агент-специалист, который даёт
+               бонусы к операциям шпионажа и продвигает идеологию Сталкерства.</p>
 
             <h3>🎯 Что получится в итоге</h3>
             <ul>
                 <li>Новый кандидат «Сокол» появится в списке заместителей группировки Одиночки</li>
-                <li>При назначении даст +25% к успеху своих разведчиков и −10% к успеху вражеских</li>
+                <li>При назначении даст +15% к успеху операции «Внедрение», +10% к «Получить карту» и +10% к защите своих агентов от разоблачения</li>
                 <li>Будет продвигать идеологию «Сталкерство» (+3% каждый ход)</li>
                 <li>Будет доступен со старта, стоимость назначения — стандартная</li>
             </ul>
@@ -41,9 +41,7 @@
                (Волк) из стандартного сценария игры. Вот его точное содержимое:</p>
 
 <pre><code>[Advisor-Stalkers-Wolf]
-Img=gfx\icons\units\Stalkers\Special\Wolf.png
-BonusForSpy=0
-BonusForEnemySpy=0
+Img=gfx\icons\units\Stalkers\Special\Wolf.gif
 BonusSearchArts=0
 BonusDamagePVPForAtackers=0
 BonusDamagePVPForDefenders=0
@@ -64,7 +62,6 @@ LimitComands=1
 BootyParts=0
 BootyCash=0
 Fraction=Stalkers
-BonusForCostCPSpy=0
 BonusForCostCPAdvisor=0
 Ideology=Stalkers
 IdeologyBonus=3</code></pre>
@@ -74,8 +71,9 @@ IdeologyBonus=3</code></pre>
 
 <pre><code>[Advisor-Stalkers-Sokol]
 Img=gfx\icons\units\Stalkers\Special\Sokol.png
-BonusForSpy=25
-BonusForEnemySpy=-10
+BonusForEspionage-AgentInfiltration=15
+BonusForEspionage-TakeMap=10
+BonusForEspionageEnemy-AgentExposure=10
 BonusSearchArts=0
 BonusDamagePVPForAtackers=0
 BonusDamagePVPForDefenders=0
@@ -96,7 +94,6 @@ LimitComands=0
 BootyParts=0
 BootyCash=0
 Fraction=Stalkers
-BonusForCostCPSpy=0
 BonusForCostCPAdvisor=0
 Ideology=Stalkers
 IdeologyBonus=3</code></pre>
@@ -107,12 +104,12 @@ IdeologyBonus=3</code></pre>
                     <li><code>[Advisor-Stalkers-Sokol]</code> — имя секции по схеме
                         <code>[Advisor-Группировка-Имя]</code></li>
                     <li><code>Img=gfx\icons\units\Stalkers\Special\Sokol.png</code> — путь к нашему изображению</li>
-                    <li><code>BonusForSpy=25</code> — +25% к успеху <strong>своих</strong> разведчиков
-                        (у Волка было 0)</li>
-                    <li><code>BonusForEnemySpy=-10</code> — −10% к успеху <strong>вражеских</strong> разведчиков
-                        (у Волка было 0)</li>
+                    <li><code>BonusForEspionage-AgentInfiltration=15</code> — +15% к успеху операции «Внедрение»</li>
+                    <li><code>BonusForEspionage-TakeMap=10</code> — +10% к успеху операции «Получить карту»</li>
+                    <li><code>BonusForEspionageEnemy-AgentExposure=10</code> — +10% к защите своих агентов
+                        от разоблачения</li>
                     <li><code>LimitRecruit-*=0</code>, <code>Comands=0</code>, <code>LimitComands=0</code> —
-                        убрали бонусы Волка к лимитам рекрутов и КР (у Сокола фокус на разведке, не на экономике)</li>
+                        убрали бонусы Волка к лимитам рекрутов и КР (у Сокола фокус на шпионаже, не на экономике)</li>
                     <li><code>Ideology=Stalkers</code>, <code>IdeologyBonus=3</code> — как у Волка, продвигает идеологию Сталкерства</li>
                 </ul>
             </div>
@@ -133,7 +130,7 @@ IdeologyBonus=3</code></pre>
             <div class="callout callout-tip">
                 <div class="callout-title">💡 Если своего изображения пока нет</div>
                 Можно временно скопировать изображение другого персонажа. Например, скопируйте
-                <code>data\gfx\icons\units\Stalkers\Special\Wolf.png</code> и переименуйте в <code>Sokol.png</code>.
+                <code>data\gfx\icons\units\Stalkers\Special\Wolf.gif</code> и переименуйте в <code>Sokol.png</code>.
                 Это позволит проверить работу заместителя в игре до того, как нарисуете своё.
             </div>
 
@@ -226,11 +223,11 @@ Advisor-TargetName=Advisor-Stalkers-Sokol</code></pre>
                 <li>Убедитесь, что в списке появился новый кандидат «Сокол» с корректным именем
                     и портретом</li>
                 <li>Назначьте его заместителем — проверьте, что в панели заместителя отображаются
-                    правильные бонусы (+25% своим разведчикам, −10% вражеским)</li>
+                    правильные бонусы (+15% к внедрению, +10% к получению карты, +10% к защите от разоблачения)</li>
                 <li>Подождите несколько ходов — убедитесь, что идеология «Сталкерство» продвигается
                     примерно на 3% за ход</li>
-                <li>Отправьте разведчика — проверьте, что шанс успеха действительно выше, чем
-                    был без Сокола</li>
+                <li>Проведите операцию шпионажа «Внедрение» или «Получить карту» — проверьте, что шанс успеха
+                    действительно выше, чем был без Сокола</li>
             </ol>
 
             <h3>⚠️ Вероятные ошибки</h3>
@@ -266,21 +263,27 @@ Advisor-TargetName=Advisor-Stalkers-Sokol</code></pre>
             </div>
 
             <div class="callout callout-info">
-                <div class="callout-title">💡 Нюанс: <code>BonusForSpy</code> работает только у заместителей</div>
-                <p>Параметр <code>BonusForSpy</code> — это один из немногих параметров, который
-                   <strong>работает у заместителей, но НЕ работает у построек</strong>.
-                   Поэтому если вам нужен бонус своим разведчикам — назначайте заместителя,
-                   а не стройте здание.</p>
-                <p>Подробнее: <a href="../ref/dont-touch.html">«Рудименты и не трогать»</a>,
+                <div class="callout-title">💡 Нюанс: бонусы шпионажа задаются по операциям</div>
+                <p>Старые поля <code>BonusForSpy</code> и <code>BonusForEnemySpy</code> больше не работают.
+                   Вместо них используются <code>BonusForEspionage-&lt;Операция&gt;</code> (свои операции)
+                   и <code>BonusForEspionageEnemy-&lt;Операция&gt;</code> (защита от чужих операций).</p>
+                <p>У <strong>построек</strong> поля <code>BonusForEspionage-*</code> не применяются —
+                   работают только <code>BonusForEspionageEnemy-*</code> и только для <code>Sabotage</code>
+                   и <code>Foray</code>. Поэтому если вам нужен бонус своим операциям шпионажа —
+                   назначайте заместителя, а не стройте здание.</p>
+                <p>Подробнее: <a href="../ref/matrix-bonus.html">Матрица бонусов</a>,
+                   <a href="../ref/dont-touch.html">«Рудименты и не трогать»</a>,
                    <a href="../ref/advisors.html#Advisors">справка Advisors</a>.</p>
             </div>
 
             <div class="callout callout-info">
                 <div class="callout-title">💡 Нюанс: отрицательные значения — это штрафы</div>
-                <p>Параметр <code>BonusForEnemySpy=-10</code> в нашем примере — это
-                   <strong>штраф</strong> вражеским разведчикам (снижает их шанс на 10%).
-                   Положительное значение, наоборот, <strong>помогло бы</strong> врагу.
-                   Подробнее: <a href="../ref/advisors.html#Advisors">справка Advisors</a>,
+                <p>Для <code>BonusForEspionage-*</code> отрицательное значение снижает шанс своей операции,
+                   а положительное — повышает. Для <code>BonusForEspionageEnemy-*</code> наоборот:
+                   положительное значение усиливает защиту (снижает шанс врага), отрицательное — ослабляет.
+                   В нашем примере <code>BonusForEspionageEnemy-AgentExposure=10</code> на 10% снижает шанс
+                   разоблачения своих агентов.</p>
+                <p>Подробнее: <a href="../ref/advisors.html#Advisors">справка Advisors</a>,
                    блок «Отрицательные значения».</p>
             </div>
 

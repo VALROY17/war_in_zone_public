@@ -36,11 +36,20 @@
                     </thead>
                     <tbody>
                         <tr>
+                            <td>Advisors, Leaders, Ideologies, Rules.ini, Buildings, TypeLands</td>
+                            <td><code>BonusForSpy</code>, <code>BonusForEnemySpy</code>, <code>BonusForCostCPSpy</code></td>
+                            <td>⚠️ <strong>Устаревшие поля.</strong> В текущей версии движок их не читает.
+                                Вместо них используются <code>BonusForEspionage-&lt;Операция&gt;</code> и
+                                <code>BonusForEspionageEnemy-&lt;Операция&gt;</code> (по 10 операций).
+                                Стоимость операций задаётся в <a href="settings.html#Settings">Settings.ini</a>.</td>
+                        </tr>
+                        <tr>
                             <td><a href="buildings.html#Buildings">Buildings</a></td>
-                            <td><code>BonusForSpy</code></td>
-                            <td>⚠️ <strong>Не работает.</strong> Данный параметр не используется движком игры.
-                                Бонус своим разведчикам от постройки дать нельзя —
-                                используйте заместителя, идеологию, лидера или внутреннее правило.</td>
+                            <td><code>BonusForEspionage-&lt;Операция&gt;</code></td>
+                            <td>⚠️ <strong>Не применяется у построек.</strong> Движок читает поле, но в расчёте
+                                операций шпионажа не использует (может показать в подсказке). У постройки работают
+                                только <code>BonusForEspionageEnemy-&lt;Операция&gt;</code> и только для
+                                <code>Sabotage</code> и <code>Foray</code>. См. <a href="matrix-bonus.html">Матрицу бонусов</a>.</td>
                         </tr>
                         <tr>
                             <td><a href="upgrades.html#upgrades">Upgrades</a></td>

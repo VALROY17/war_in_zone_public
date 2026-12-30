@@ -34,7 +34,7 @@
                 <table>
                     <thead><tr><th>Параметр</th><th>Область</th><th>Описание</th></tr></thead>
                     <tbody>
-                        <tr><td><code>BonusForEnemySpy</code></td><td>📍</td><td>Модификатор шанса успеха вражеских разведчиков в %</td></tr>
+                        <tr><td><code>BonusForEspionageEnemy-&lt;Операция&gt;</code></td><td>📍</td><td>Защитный бонус на территории этого типа: вычитается из шанса вражеских операций <code>Sabotage</code> и <code>Foray</code>. Остальные операции не используют бонус местности в расчёте шанса (но тип местности может показывать их в подсказке). Подробнее — в <a href="matrix-bonus.html">Матрице бонусов</a></td></tr>
                         <tr><td><code>BonusSearchArts</code></td><td>📍</td><td>Модификатор к поиску артефактов в %</td></tr>
                         <tr><td><code>BonusDamagePVPForAtackers</code></td><td>📍</td><td>Модификатор урона нападающим в PvP-боях %</td></tr>
                         <tr><td><code>BonusDamagePVPForDefenders</code></td><td>📍</td><td>Модификатор урона обороняющимся в PvP-боях %</td></tr>
@@ -75,8 +75,7 @@
                 <table>
                     <thead><tr><th>Группа параметров</th><th>Есть в TypeLands?</th></tr></thead>
                     <tbody>
-                        <tr><td><code>BonusForSpy</code></td><td>❌ нет</td></tr>
-                        <tr><td><code>BonusForCostCPSpy</code></td><td>❌ нет</td></tr>
+                        <tr><td><code>BonusForEspionage-&lt;Операция&gt;</code> (свои)</td><td>❌ нет (работают только <code>BonusForEspionageEnemy-*</code>)</td></tr>
                         <tr><td><code>BonusForCostCPAdvisor</code></td><td>❌ нет</td></tr>
                     </tbody>
                 </table>
@@ -87,7 +86,8 @@
 <pre><code>; Файл: TypeLands\Cordon.ini
 [Main]
 CountBuildings=3
-BonusForEnemySpy=-5
+BonusForEspionageEnemy-Sabotage=-5
+BonusForEspionageEnemy-Foray=-5
 BonusSearchArts=10
 BonusDamagePVPForAtackers=5
 BonusDamagePVPForDefenders=5

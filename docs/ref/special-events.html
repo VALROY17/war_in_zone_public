@@ -16,7 +16,8 @@
 
             <p>В папке <code>SpecialEvents\</code> сценария хранятся конфиги для глобальных механик:
                <strong>Выброс, Нехватка еды, Пси-излучатель, Выжигатель мозгов,
-               Уход бойцов из-за идеологии, Автопоиск артефактов, Передача денег</strong>.
+               Уход бойцов из-за идеологии, Автопоиск артефактов, Передача денег,
+               операции шпионажа и разоблачение агентов</strong>.
                Имя файла задаётся в <a href="settings.html#Settings">Settings.ini</a>
                (например, <code>BurstNumEvent</code>, <code>NoFoodNumEvent</code> и т.д.).
                Каждый файл содержит один блок <code>[Main]</code>.</p>
@@ -74,6 +75,16 @@
                             <td><code>MoveMoneyNumEvent</code></td>
                             <td>Оповещение при передаче денег через дипломатию</td>
                         </tr>
+                        <tr>
+                            <td>🕵 Операции шпионажа</td>
+                            <td><code>AgentInfiltrationNumEvent</code><br><code>TakeMapNumEvent</code><br><code>TakeFullInfoNumEvent</code><br><code>SabotageNumEvent</code><br><code>DiversionNumEvent</code><br><code>ForayNumEvent</code><br><code>PropagandaNumEvent</code><br><code>KillAdvisorNumEvent</code><br><code>KillLeaderNumEvent</code></td>
+                            <td>Конфиги операций: видимость операции у фракции-цели, число требуемых агентов, диапазон эффекта, звук и запись в лог</td>
+                        </tr>
+                        <tr>
+                            <td>🕵 Разоблачение агентов</td>
+                            <td><code>AgentExposureNumEvent</code></td>
+                            <td>Конфиг ежеходного события разоблачения внедрённых агентов</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -98,7 +109,13 @@
 [SpecialEvents.&lt;техническое название&gt;].Desc-Yes - описание события у владельца территории
                                                   или в случае положительного исхода
 [SpecialEvents.&lt;техническое название&gt;].Desc-No  - описание события у НЕ владельца территории
-                                                  или в случае отрицательного исхода</code></pre>
+                                                  или в случае отрицательного исхода
+[SpecialEvents.&lt;техническое название&gt;].Desc-Enemy-Yes - текст события шпионажа для фракции-цели (успех)
+[SpecialEvents.&lt;техническое название&gt;].Desc-Enemy-No  - текст события шпионажа для фракции-цели (провал)</code></pre>
+            <p>Ключи <code>Desc-Enemy-Yes</code>/<code>Desc-Enemy-No</code> используются для событий шпионажа
+               (<code>TSpyEventBase</code>), когда окно события показывается фракции-цели, а не инициатору.
+               Для <code>AgentExposure</code> используются обычные <code>Desc-Yes</code> (владелец, где нашли
+               чужих агентов) и <code>Desc-No</code> (фракция, чьи агенты были раскрыты).</p>
 
             <h3>Общие параметры (для всех типов)</h3>
             <div class="table-wrapper">
@@ -108,7 +125,7 @@
                     </thead>
                     <tbody>
                         <tr><td><code>Img</code></td><td>@@ПУТЬ</td><td>Путь к изображению события</td></tr>
-                        <tr><td><code>TargetResourceImg</code></td><td>@@ПУТЬ</td><td>Путь к изображению ресурса (медикаменты, бойцы и т.д.)</td></tr>
+                        <tr><td><code>TargetResourceImg</code></td><td>@@ПУТЬ</td><td>Путь к изображению ресурса (медикаменты, бойцы и т.д.). Читается движком только для типов <code>MoveMoneyEvent</code>, <code>Burst</code>, <code>NoFood</code>, <code>BrainPsyWork</code>, <code>BrainMixerWork</code>, <code>IdeologyLeaveUnits</code>, <code>AutoSearchMaxArts</code>, <code>AgentExposure</code>, <code>AutoSearchPartArts</code>; у остальных событий (включая большинство операций шпионажа) параметр не загружается</td></tr>
                         <tr><td><code>AddToGameLog</code></td><td>@@BOOL</td><td>Отображать сообщение в логе игровых событий</td></tr>
                         <tr><td><code>SoundFXForOwner</code></td><td>@@BOOL</td><td>Воспроизводится ли звук у события у владельца территории</td></tr>
                         <tr><td><code>SoundFXForOwnerFile</code></td><td>@@ПУТЬ</td><td>Путь к файлу звука события у владельца территории</td></tr>
@@ -148,14 +165,17 @@
                 </table>
             </div>
 
-			<h4>Специфичные параметры для операции Диверсия</h4>
+            <h4>Специфичные параметры для операций шпионажа</h4>
             <div class="table-wrapper">
                 <table>
                     <thead>
                         <tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><code>ExcludedGoods</code></td><td>@@НАЗВАНИЯ</td><td>Технические названия товаров через запятую, которые не уничтожаются при операции Диверсия (например, <code>Money</code> или <code>Comands</code>)</td></tr>
+                        <tr><td><code>NeededAgentsCount</code></td><td>@@ЦЕЛОЕ</td><td>Минимальное число агентов, требуемое для операции (показывается в окне шпионажа как «Требуемое число агентов»). Для <code>AgentExposure</code> не используется</td></tr>
+                        <tr><td><code>MinValue</code></td><td>@@ЦЕЛОЕ 1-100</td><td>Минимальное значение эффекта в % (по умолчанию <code>1</code>, ограничивается диапазоном 1–100)</td></tr>
+                        <tr><td><code>MaxValue</code></td><td>@@ЦЕЛОЕ 1-100</td><td>Максимальное значение эффекта в % (по умолчанию равно <code>MinValue</code>, ограничивается диапазоном <code>MinValue</code>–100). Случайное значение из этого диапазона используется в <code>Diversion</code> (доля каждого ресурса), <code>Foray</code> (доля бойцов) и <code>Propaganda</code> (прирост идеологии). Для <code>KillAdvisor</code>/<code>KillLeader</code> длительность ранения зашита в движке (3 хода, +1 если событие уже играло) — <code>MinValue</code>/<code>MaxValue</code> на неё не влияют</td></tr>
+                        <tr><td><code>ExcludedGoods</code></td><td>@@НАЗВАНИЯ</td><td>Только для <code>Diversion</code>: технические названия товаров через запятую, которые не уничтожаются при операции (например, <code>Money</code> или <code>Comands</code>)</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -171,7 +191,9 @@
                 Конфиг задаёт только визуал (картинку, звук, лог) и иммунитет фракций.<br><br>
                 <strong>Пример:</strong> В файле <code>NoFood.ini</code> вы можете изменить картинку,
                 звук и добавить иммунитет для новой группировки, но не можете поменять, сколько бойцов
-                теряется при нехватке еды — это определяется движком.
+                теряется при нехватке еды — это определяется движком.<br><br>
+                У событий шпионажа свои параметры: <code>NeededAgentsCount</code>, <code>MinValue</code>,
+                <code>MaxValue</code>, а у <code>Diversion</code> ещё и <code>ExcludedGoods</code>.
             </div>
 
             <h3>Как дать группировке иммунитет к особому событию — чек-лист</h3>

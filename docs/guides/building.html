@@ -49,8 +49,7 @@ SortOrder=20
 Logo-NonActive=gfx\icons\buildings\2.png
 Type=None
 Need-Building=
-BonusForSpy=0
-BonusForEnemySpy=-5
+BonusForEspionageEnemy-Foray=-5
 BonusSearchArts=0
 BonusDamagePVPForAtackers=-2
 BonusDamagePVPForDefenders=0
@@ -70,7 +69,6 @@ Comands=0
 LimitComands=0
 BootyParts=0
 BootyCash=0
-BonusForCostCPSpy=0
 BonusForCostCPAdvisor=0
 Custom-Resource=LowQualityBuildingMaterials
 Cost-Custom=1
@@ -84,8 +82,7 @@ SortOrder=25
 Logo-NonActive=gfx\icons\buildings\mines.png
 Type=None
 Need-Building=
-BonusForSpy=0
-BonusForEnemySpy=0
+BonusForEspionageEnemy-Foray=0
 BonusSearchArts=0
 BonusDamagePVPForAtackers=-15
 BonusDamagePVPForDefenders=0
@@ -105,7 +102,6 @@ Comands=0
 LimitComands=0
 BootyParts=0
 BootyCash=0
-BonusForCostCPSpy=0
 BonusForCostCPAdvisor=0
 Custom-Resource=LowQualityBuildingMaterials
 Cost-Custom=5
@@ -118,7 +114,7 @@ Cost-Comands=1</code></pre>
                     <li><code>SortOrder=25</code> — чтобы иконка стояла после колючей проволоки (<code>20</code>),
                         но до укреплённых огневых точек (<code>30</code>)</li>
                     <li><code>Logo-NonActive=gfx\icons\buildings\mines.png</code> — путь к нашей иконке</li>
-                    <li><code>BonusForEnemySpy=0</code> — убрали бонус вражеской разведке (у проволоки было <code>-5</code>)</li>
+                    <li><code>BonusForEspionageEnemy-Foray=0</code> — убрали бонус к вражескому рейду (у проволоки было <code>-5</code>)</li>
                     <li><code>BonusDamagePVPForAtackers=-15</code> — сильнее против PvP, чем проволока (<code>-2</code>)</li>
                     <li><code>BonusDamagePVMForAtackers=-10</code> — слабее против мутантов, чем проволока (<code>-20</code>)</li>
                     <li><code>Cost-Custom=5</code> — стоит дороже проволоки (<code>1</code>), но дешевле мешков с песком (<code>10</code>)</li>
@@ -204,11 +200,16 @@ Cost-Comands=1</code></pre>
             </div>
 
             <div class="callout callout-info">
-                <div class="callout-title">💡 Нюанс: параметр <code>BonusForSpy</code> не работает</div>
-                В нашем конфиге стоит <code>BonusForSpy=0</code>, но даже если вы укажете там положительное значение —
-                оно <strong>не будет использовано движком</strong>. Это известный рудимент.
-                Подробнее: <a href="../ref/buildings.html#Buildings">Buildings</a> и <a href="../ref/dont-touch.html">«Рудименты»</a>.
-                Если нужен бонус своей разведке — используйте заместителя, лидера, идеологию или правило.
+                <div class="callout-title">💡 Нюанс: у постройки работают только вражеские бонусы шпионажа</div>
+                В нашем конфиге стоит <code>BonusForEspionageEnemy-Foray=0</code>. Поля
+                <code>BonusForEspionageEnemy-&lt;Операция&gt;</code> у постройки учитываются только
+                в шансе операций <code>Sabotage</code> и <code>Foray</code> на территории этой постройки.
+                Поля <code>BonusForEspionage-&lt;Операция&gt;</code> у постройки движок в игре не применяет,
+                а старые <code>BonusForSpy</code>, <code>BonusForEnemySpy</code> и <code>BonusForCostCPSpy</code>
+                больше не читаются.
+                Подробнее: <a href="../ref/buildings.html#Buildings">Buildings</a>, <a href="../ref/matrix-bonus.html">Матрица бонусов</a>
+                и <a href="../ref/dont-touch.html">«Рудименты»</a>.
+                Если нужен бонус своим операциям шпионажа — используйте заместителя, лидера, идеологию или правило.
             </div>
 
             <div class="callout callout-info">
@@ -239,7 +240,7 @@ Cost-Comands=1</code></pre>
                 <li><a href="../ref/buildings.html#Buildings">Buildings</a> — полное описание всех параметров построек</li>
                 <li><a href="../ref/messages.html#Messages">messages.csv</a> — формат локализации</li>
                 <li><a href="../ref/matrix-bonus.html">Матрица бонусов</a> — какие бонусы построек глобальные, какие территориальные</li>
-                <li><a href="../ref/dont-touch.html">Рудименты и «не трогать»</a> — параметр <code>BonusForSpy</code></li>
+                <li><a href="../ref/dont-touch.html">Рудименты и «не трогать»</a> — устаревшие поля <code>BonusForSpy</code> и др.</li>
                 <li><a href="../ref/start.html#filestypecode">Кодировка файлов</a> — UTF-8 с BOM</li>
                 <li><a href="../ref/typelands.html#TypeLands">TypeLands</a> — параметр <code>CountBuildings</code> ограничивает
                     число построек на территории по типу местности</li>

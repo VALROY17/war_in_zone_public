@@ -198,13 +198,19 @@ map.bt: Создаётся только встроенным редакторо�
 
 !WARN: Про постройки — Постройка даёт глобальный бонус только пока группировка владеет территорией, на которой она стоит. Потеряли территорию — потеряли и бонус.
 
-🎖 Разведка и артефакты (матрица)
+🎖 Шпионаж и артефакты (матрица)
 
-BonusForSpy: Advisors=🌍, Buildings=⚠️, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=—
-BonusForEnemySpy: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
+BonusForEspionage-<Операция>: Advisors=🌍, Buildings=⚠️, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=—
+BonusForEspionageEnemy-<Операция>: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
 BonusSearchArts: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
 
-!WARN: BonusForSpy у построек не работает. Параметр присутствует в конфиге постройки, но движком игры не используется. Если нужен бонус своим разведчикам от постройки — сейчас это невозможно. Используйте заместителя, идеологию, лидера или правило.
+Операции шпионажа (имена для <Операция>): AgentInfiltration (Внедрение), AgentExposure (Разоблачение), TakeMap (Получить карту), TakeFullInfo (Сбор информации), Sabotage (Саботаж), Diversion (Подрыв склада), Foray (Рейд), Propaganda (Пропаганда), KillAdvisor (Убить зама), KillLeader (Убить лидера).
+
+!NOTE: Как работает шпионаж. BonusForEspionage-<Операция> — свои бонусы: прибавляются к шансу операции атакующей фракции (идеология, правила, активные заместитель и лидер); у фракции-цели вычитаются её же BonusForEspionage-<Операция> и улучшение UpChanceCountForReconnaissance. BonusForEspionageEnemy-<Операция> — защитные бонусы: в шансе Sabotage и Foray вычитается бонус территории (тип местности + владелец территории + постройки на ней); в ежеходном событии AgentExposure вычитается у фракции-владельца агента (GetBonusForEspionageEnemy(eeAgentExposure)). Для остальных операций поля BonusForEspionageEnemy-* читаются движком, но в расчёте шанса не участвуют. Улучшение UpChanceCountForReconnaissance прибавляется к GetBonusForEspionage для всех операций, кроме AgentExposure.
+
+!WARN: Постройки и шпионаж. У постройки работает только BonusForEspionageEnemy-<Операция> и только для операций с выбором территории — Sabotage и Foray. Поле BonusForEspionage-<Операция> у постройки движок читает, но в игре не применяет (может отобразить в подсказке постройки). Старые поля BonusForSpy, BonusForEnemySpy и BonusForCostCPSpy движком больше не читаются.
+
+!NOTE: Отображение бонусов шпионажа. Подсказки заместителя, лидера, идеологии, правила и постройки показывают все ненулевые BonusForEspionage-<Операция> (ключи [Common_Strings].EspionageBonus-<Операция>), а из вражеских — только BonusForEspionageEnemy-AgentExposure (ключ [Common_Strings].EspionageBonusEnemy-AgentExposure). В окне «Дополнительная информация» строка о разоблачении использует [Common_Strings].StatsHint2 и GetBonusForEspionageEnemy(eeAgentExposure). Подсказка типа местности показывает все ненулевые BonusForEspionageEnemy-* (ключи [Form_ZonaMenu].ZonaTypeLandEspionageBonus-<Операция>). Ключи StatsHint1 и StatsHint22 движком не используются; значения по умолчанию для AgentExposure в ruRu: EspionageBonus-AgentExposure — «Увеличение шанса разоблачения противника: %d%%», EspionageBonusEnemy-AgentExposure — «Увеличение шанса разоблачения: %d%%»; в enUS: «Increase in enemy exposure chance: %d%%» и «Increase in exposure chance: %d%%».
 
 ⚔ Боевые бонусы (матрица)
 
@@ -228,7 +234,6 @@ LimitComands лимит КР: Advisors=🌍, Buildings=🌍, Ideologies=🌍, Le
 
 BootyParts: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
 BootyCash: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
-BonusForCostCPSpy: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=—
 BonusForCostCPAdvisor: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=—
 BonusForCostCPMainBase: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
 BonusPercentLostResources: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
@@ -240,12 +245,12 @@ BonusPercentLostResources: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leade
 Единственный источник со смешанной областью действия:
 
 🌍 Глобальные: LimitRecruit-Novice, LimitRecruit-Skilled, LimitRecruit-Veteran, LimitRecruit-Master, Comands, LimitComands
-📍 Территориальные: Recruit-Novice/Skilled/Veteran/Master, BootyParts, BootyCash, BonusForEnemySpy, BonusSearchArts, BonusDamagePVPForAtackers/Defenders, BonusDamagePVMForAtackers/Defenders, BonusRangeForAtackers/Defenders, BonusForCostCPSpy, BonusForCostCPAdvisor, BonusForCostCPMainBase, BonusPercentLostResources
-⚠️ Не работает: BonusForSpy
+📍 Территориальные: Recruit-Novice/Skilled/Veteran/Master, BootyParts, BootyCash, BonusForEspionageEnemy-<Операция> (только Sabotage и Foray), BonusSearchArts, BonusDamagePVPForAtackers/Defenders, BonusDamagePVMForAtackers/Defenders, BonusRangeForAtackers/Defenders, BonusForCostCPAdvisor, BonusForCostCPMainBase, BonusPercentLostResources
+⚠️ Не работает: BonusForEspionage-<Операция> (у постройки не применяется)
 
 🗺 Полный разбор типа местности
 
-BonusForEnemySpy: 📍
+BonusForEspionageEnemy-<Операция> (только Sabotage и Foray): 📍
 BonusSearchArts: 📍
 BonusDamagePVPForAtackers: 📍
 BonusDamagePVPForDefenders: 📍
@@ -295,10 +300,10 @@ UpChanceSearchArtsCount: + к шансу поиска арта
 UpCRCountComming: + к приросту КР группировки
 UpPartCountAfterKillMutant: * к трофеям от мутантов
 UpCashCountAfterKillStalker: * к хабару с убитых сталкеров
-UpChanceCountForReconnaissance: + к шансу успеха разведчика
+UpChanceCountForReconnaissance: + к шансу успеха операций шпионажа (кроме AgentExposure)
 DownCountCRForKillMutants: − к стоимости зачистки в КР
 DownCountCRForMoveAndBattle: − к стоимости передислокации и баттлов
-DownCountCRForReconnaissance: / к стоимости отправки разведчика
+DownCountCRForReconnaissance: делит стоимость операции шпионажа в КР (ceil от деления на сумму Bonus)
 UpRecruitsCountLimit: + к лимиту каждого ранга
 UpCRCountLimit: + к лимиту КР
 ImprovementProductivityWorkshop: + к производительности мастерских
@@ -593,7 +598,7 @@ BasedCashBooty [INT]: Базовое значение трофейных ден�
 BasedPercentLostResources [INT 0-100]: Процент потери ресурсов группировкой при захвате её главной базы. Например, 50 означает потерю половины ресурсов
 MoneyRequestLimit [INT]: Максимальная сумма денег, которую можно запросить через дипломатию. По умолчанию 50000
 
-🕵 Разведка и артефакты
+🔍 Поиск артефактов
 
 BasedChanceForSearchArts [INT 0-100]: Базовый шанс поиска артефактов в %. К нему прибавляется BonusSearchArts из всех источников
 BasedChanceOfDeathForSearchArts [INT 0-100]: Базовый шанс смерти бойца при поиске артефакта в %
@@ -602,15 +607,17 @@ PartAutoArtsNameRule [INT]: Индекс правила из Rules.ini, кото
 
 🕵 Шпионаж (Espionage)
 
-Операции шпионажа выполняются из окна «Разведка» в меню чужой территории. Каждая операция настраивается тремя ключами: <Операция>-CommandCost (базовая стоимость в КР), <Операция>-MoneyCost (стоимость в деньгах) и <Операция>-BaseBonus (базовый шанс успеха в %). Поддерживаемые имена операций: AgentInfiltration (Внедрение), TakeMap (Получить карту), TakeFullInfo (Сбор информации), Sabotage (Саботаж), Diversion (Подрыв склада), Foray (Рейд), Propaganda (Пропаганда), KillAdvisor (Убить зама), KillLeader (Убить лидера).
+Операции шпионажа выполняются из окна «Шпионаж» в меню чужой территории. Каждая операция настраивается тремя ключами: <Операция>-CommandCost (базовая стоимость в КР), <Операция>-MoneyCost (стоимость в деньгах) и <Операция>-BaseBonus (базовый шанс успеха в %). Поддерживаемые имена операций: AgentInfiltration (Внедрение), TakeMap (Получить карту), TakeFullInfo (Сбор информации), Sabotage (Саботаж), Diversion (Подрыв склада), Foray (Рейд), Propaganda (Пропаганда), KillAdvisor (Убить зама), KillLeader (Убить лидера). AgentExposure (Разоблачение) — не кнопка операции, а ежеходное событие; его ключи AgentExposure-CommandCost, AgentExposure-MoneyCost и AgentExposure-BaseBonus загрузчик тоже читает, но в игре они не используются.
 
-SpyEnabled [BOOL]: Включает механику шпионажа. По умолчанию True. При False ежеходная фаза раскрытия агентов не выполняется, а ключи *-CommandCost, *-MoneyCost и *-BaseBonus не загружаются и остаются равны 0. Ключи EspionageAgentChance-1…4 загружаются независимо от SpyEnabled. Окно разведки при этом не скрывается
+SpyEnabled [BOOL]: Включает механику шпионажа. По умолчанию True. При False ежеходная фаза раскрытия агентов не выполняется, ключи *-CommandCost, *-MoneyCost и *-BaseBonus не загружаются и остаются равны 0, кнопка «Шпионаж» в меню чужой территории не показывается (HasAnyEspionage возвращает False), а колонка «Агенты» в окне рейтинга скрывается. Ключи EspionageAgentChance-1…4 загружаются независимо от SpyEnabled
 EspionageAgentChance-1 [INT]: Шанс успеха операции в % за каждого задействованного агента ранга 1 (новичок). Вклад агентов в шанс операции: число агентов × значение. По умолчанию 0
 EspionageAgentChance-2 [INT]: То же для ранга 2 (опытный). По умолчанию 0
 EspionageAgentChance-3 [INT]: То же для ранга 3 (ветеран). По умолчанию 0
 EspionageAgentChance-4 [INT]: То же для ранга 4 (мастер). По умолчанию 0
 
-!NOTE: Итоговый шанс операции = <Операция>-BaseBonus + бонусы шпионажа атакующей фракции (идеология, правила, активные заместитель и лидер, улучшения UpChanceCountForReconnaissance) − бонусы шпионажа фракции-цели + сумма (число выбранных агентов ранга × EspionageAgentChance-N). Результат ограничивается диапазоном 0–100, а успех определяется как случайное число 0–99 меньше шанса. Для Sabotage и Foray дополнительно вычитается бонус территории (тип местности, постройки и владелец). Для AgentInfiltration вклад агентов прибавляется дважды: сначала в TSpyEventBase.GetChance, затем ещё раз в переопределённом TAgentInfiltrationEventBase.GetChance; у остальных 8 операций — один раз. Значения EspionageAgentChance-1…4 также используются в ежеходном событии AgentExposure: шанс раскрытия = GetBonusForEspionage(eeAgentExposure) фракции, где находится агент + EspionageAgentChance-N − GetBonusForEspionageEnemy(eeAgentExposure) фракции-владельца агента
+!NOTE: Итоговый шанс операции = <Операция>-BaseBonus + бонусы шпионажа атакующей фракции (BonusForEspionage-<Операция> от идеологии, правил, активных заместителя и лидера, а также сумма улучшений UpChanceCountForReconnaissance) − бонусы шпионажа фракции-цели (её BonusForEspionage-<Операция> и то же улучшение UpChanceCountForReconnaissance) + сумма (число выбранных агентов ранга × EspionageAgentChance-N). Результат ограничивается диапазоном 0–100, а успех определяется как случайное число 0–99 меньше шанса. Для Sabotage и Foray дополнительно вычитается бонус территории: BonusForEspionageEnemy-<Операция> типа местности, владельца территории (идеология, правила, активный заместитель и лидер) и всех построек на территории. Улучшение UpChanceCountForReconnaissance не действует только на AgentExposure. Значения EspionageAgentChance-1…4 также используются в ежеходном событии AgentExposure (если SpyEnabled=True): шанс раскрытия каждого агента = GetBonusForEspionage(eeAgentExposure) фракции, где находится агент (её BonusForEspionage-AgentExposure от идеологии, правил, активных заместителя и лидера) + EspionageAgentChance-N − GetBonusForEspionageEnemy(eeAgentExposure) фракции-владельца агента (её BonusForEspionageEnemy-AgentExposure); улучшение UpChanceCountForReconnaissance в этот расчёт не входит. Событие настраивается конфигом AgentExposureNumEvent из папки SpecialEvents.
+
+!WARN: Старые поля бонусов шпионажа — BonusForSpy, BonusForEnemySpy и BonusForCostCPSpy в Advisors.ini, leaders/, ideologies/, Rules.ini, Buildings/ и TypeLands/ движком больше не читаются. Вместо них используются BonusForEspionage-<Операция> и BonusForEspionageEnemy-<Операция> (см. matrix-bonus).
 
 !NOTE: Стоимость операции в КР = ceil(<Операция>-CommandCost / сумма бонусов улучшений DownCountCRForReconnaissance); если сумма ≤ 0, делитель равен 1. Денежная стоимость списывается напрямую из <Операция>-MoneyCost. Значения из ini не валидируются (отрицательные значения не отсекаются)
 
@@ -699,6 +706,16 @@ IdeologyLeaveUnitsNumEvent [NAME]: Техническое название ив�
 AutoSearchMaxArtsNumEvent [NAME]: Техническое название ивента оповещения при полностью автоматическом поиске артефактов из папки SpecialEvents
 AutoSearchPartArtsNumEvent [NAME]: Техническое название ивента оповещения при частично автоматическом поиске артефактов из папки SpecialEvents
 MoveMoneyNumEvent [NAME]: Техническое название ивента, связанного с механикой передачи денег между фракциями из папки SpecialEvents
+AgentInfiltrationNumEvent [NAME]: Техническое название конфига операции «Внедрение» из папки SpecialEvents (по умолчанию AgentInfiltration)
+AgentExposureNumEvent [NAME]: Техническое название конфига ежеходного разоблачения агентов из папки SpecialEvents (по умолчанию AgentExposure)
+TakeMapNumEvent [NAME]: Техническое название конфига операции «Получить карту» из папки SpecialEvents (по умолчанию TakeMap)
+TakeFullInfoNumEvent [NAME]: Техническое название конфига операции «Сбор информации» из папки SpecialEvents (по умолчанию TakeFullInfo)
+SabotageNumEvent [NAME]: Техническое название конфига операции «Саботаж» из папки SpecialEvents (по умолчанию Sabotage)
+DiversionNumEvent [NAME]: Техническое название конфига операции «Подрыв склада» из папки SpecialEvents (по умолчанию Diversion)
+ForayNumEvent [NAME]: Техническое название конфига операции «Рейд» из папки SpecialEvents (по умолчанию Foray)
+PropagandaNumEvent [NAME]: Техническое название конфига операции «Пропаганда» из папки SpecialEvents (по умолчанию Propaganda)
+KillAdvisorNumEvent [NAME]: Техническое название конфига операции «Убить зама» из папки SpecialEvents (по умолчанию KillAdvisor)
+KillLeaderNumEvent [NAME]: Техническое название конфига операции «Убить лидера» из папки SpecialEvents (по умолчанию KillLeader)
 
 🌫 Прочее
 
@@ -1093,10 +1110,10 @@ Cheat-CanEveryStepUseCheat [INT ≥0]: Может использовать чи�
 
 Img [PATH]: Путь к изображению идеологии (иконка в интерфейсе)
 
-🎖 Разведка и артефакты
+🎖 Шпионаж и артефакты
 
-BonusForSpy [INT] 🌍: Модификатор шанса успеха своих разведчиков в %. Положительное значение = помощь, отрицательное = помеха
-BonusForEnemySpy [INT] 🌍: Модификатор шанса успеха вражеских разведчиков в %. Положительное значение = помощь врагу, отрицательное = помеха врагу
+BonusForEspionage-<Операция> [INT] 🌍: Бонус к шансу успеха указанной операции шпионажа своей группировки в %. Положительное значение = помощь, отрицательное = помеха. Для AgentExposure — увеличение шанса разоблачения чужих агентов в своих рядах. Имена операций — в matrix-bonus
+BonusForEspionageEnemy-<Операция> [INT] 🌍: Защитный бонус против операций шпионажа: вычитается из шанса вражеских Sabotage и Foray на ваших территориях и из шанса разоблачения ваших агентов (AgentExposure). Положительное значение защищает, отрицательное — ослабляет
 BonusSearchArts [INT] 🌍: Модификатор к поиску артефактов в %. Положительное значение = больше шанс, отрицательное = меньше
 
 ⚔ Боевые бонусы
@@ -1125,7 +1142,6 @@ LimitComands [INT] 🌍: Модификатор к максимальному л
 
 BootyParts [INT] 🌍: Абсолютная прибавка к трофейным частям мутантов после боя. Например, BootyParts=5 даёт ровно +5 частей к базовому дропу
 BootyCash [INT] 🌍: Абсолютная прибавка к трофейным деньгам после боя. Например, BootyCash=100 даёт ровно +100 к деньгам к базовому дропу
-BonusForCostCPSpy [INT] 🌍: Модификатор стоимости отправки разведчиков в КР. Положительное значение = дороже, отрицательное = дешевле
 BonusForCostCPAdvisor [INT] 🌍: Модификатор стоимости назначения заместителя в КР. Положительное значение = дороже, отрицательное = дешевле
 BonusForCostCPMainBase [INT] 🌍: Бонус в КР к цене по смене главной базы группировки
 BonusPercentLostResources [INT] 🌍: Бонус в % к потере ресурсов при потере главной базы
@@ -1173,8 +1189,8 @@ CanUseRule-Rule-5 [BOOL]: Можно ли использовать правил�
 ; Файл: ideologies\MyIdeology.ini
 [Main]
 Img=gfx\icons\Idealogies\MyIdeology.png
-BonusForSpy=5
-BonusForEnemySpy=-5
+BonusForEspionage-AgentInfiltration=5
+BonusForEspionageEnemy-AgentExposure=5
 BonusSearchArts=10
 BonusDamagePVPForAtackers=5
 BonusDamagePVPForDefenders=5
@@ -1194,7 +1210,6 @@ Comands=3
 LimitComands=20
 BootyParts=2
 BootyCash=50
-BonusForCostCPSpy=-1
 BonusForCostCPAdvisor=-2
 BonusForCostCPMainBase=-2
 BonusPercentLostResources=-10
@@ -1245,10 +1260,10 @@ Img-Available [PATH]: Путь к иконке правила в интерфе�
 
 !WARN: Рудименты: другие Img-*. Параметры типа Img-Active, Img-Purchased, Img-PurchasedActive и т.п. не нужно указывать в конфиге — движок автоматически подставит пути на основе Img-Available и технического названия правила. НО сами файлы изображений с правильными именами строго обязательны! Какие именно имена и в каких папках — смотрите любой дефолтный конфиг правила, где рудименты прописаны для наглядности. См. «Рудименты и не трогать».
 
-🎖 Разведка и артефакты
+🎖 Шпионаж и артефакты
 
-BonusForSpy [INT] 🌍: Модификатор шанса успеха своих разведчиков в %. Положительное = помощь, отрицательное = помеха
-BonusForEnemySpy [INT] 🌍: Модификатор шанса успеха вражеских разведчиков в %. Положительное = помощь врагу, отрицательное = помеха врагу
+BonusForEspionage-<Операция> [INT] 🌍: Бонус к шансу успеха указанной операции шпионажа своей группировки в %. Положительное = помощь, отрицательное = помеха. Для AgentExposure — увеличение шанса разоблачения чужих агентов в своих рядах. Имена операций — в matrix-bonus
+BonusForEspionageEnemy-<Операция> [INT] 🌍: Защитный бонус против операций шпионажа: вычитается из шанса вражеских Sabotage и Foray на ваших территориях и из шанса разоблачения ваших агентов (AgentExposure). Положительное значение защищает, отрицательное — ослабляет
 BonusSearchArts [INT] 🌍: Модификатор к поиску артефактов в %
 
 ⚔ Боевые бонусы
@@ -1271,14 +1286,13 @@ LimitComands [INT] 🌍: Модификатор к максимальному л
 
 BootyParts [INT] 🌍: Абсолютная прибавка к трофейным частям мутантов после боя. Например, BootyParts=5 даёт +5 частей к базовому дропу
 BootyCash [INT] 🌍: Абсолютная прибавка к трофейным деньгам после боя. Например, BootyCash=100 даёт +100 к деньгам
-BonusForCostCPSpy [INT] 🌍: Модификатор стоимости отправки разведчиков в КР. Отрицательное = дешевле
 BonusForCostCPAdvisor [INT] 🌍: Модификатор стоимости назначения заместителя в КР
 BonusForCostCPMainBase [INT] 🌍: Модификатор стоимости смены главной базы в КР
 BonusPercentLostResources [INT] 🌍: Модификатор % потери ресурсов при потере главной базы. Отрицательное = меньше теряется
 
 Сравнение с другими источниками бонусов
 
-Правила дают тот же набор из 25 бонусных параметров, что и другие источники.
+Правила дают тот же набор из 42 бонусных параметров (включая 20 бонусов операций шпионажа), что и другие источники.
 
 Область действия: Rules — 🌍 Глобально; Advisors / Leaders / Ideologies — 🌍 Глобально
 Можно добавлять новые: Rules — нет (хардкод 20 правил); Advisors / Leaders / Ideologies — да (безлимитно)
@@ -1306,7 +1320,7 @@ BonusPercentLostResources [INT] 🌍: Модификатор % потери ре
 
 Папка Buildings\ в сценарии состоит из ini-файлов, каждый из которых представляет одну постройку. Название файла — техническое название постройки, которое используется в других файлах, например, в Main.ini сценария. Каждый файл содержит один блок [Main].
 
-!WARN: Единственный конфиг со смешанной областью бонусов. У постройки лимиты рекрутов и КР — глобальные (🌍), а прирост, боевые, разведка, трофеи и экономика — только на своей территории (📍). Полная таблица — в Матрице бонусов (matrix-bonus). Глобальные бонусы действуют, пока группировка владеет территорией с постройкой.
+!WARN: Единственный конфиг со смешанной областью бонусов. У постройки лимиты рекрутов и КР — глобальные (🌍), а прирост, боевые, шпионаж, трофеи и экономика — только на своей территории (📍). Полная таблица — в Матрице бонусов (matrix-bonus). Глобальные бонусы действуют, пока группировка владеет территорией с постройкой.
 
 Локализация (размещать в messages.csv)
 
@@ -1322,13 +1336,13 @@ NoBuildZones [NAMES]: Список названий локаций через з
 Logo-NonActive [PATH]: Путь к изображению постройки (единственное изображение, отдельного "активного" состояния у построек нет)
 Type [ENUM]: Тип постройки. values: None — обычная постройка (большинство зданий); Workshop — мастерская для модификации амуниции через рецепты; Production — производит один ресурс из другого (или "из воздуха")
 
-🎖 Разведка и артефакты
+🎖 Шпионаж и артефакты
 
-BonusForSpy [INT] ⚠️: Бонус своим разведчикам в %. Не работает! См. предупреждение ниже
-BonusForEnemySpy [INT] 📍: Бонус вражеским разведчикам в % (положительное значение = помощь врагу)
+BonusForEspionageEnemy-<Операция> [INT] 📍: Защитный бонус на территории постройки. В шансе операции участвуют только Sabotage и Foray (значение вычитается из шанса вражеской операции); остальные поля читаются движком, но в расчёте шанса не используются. Имена операций — в matrix-bonus
+BonusForEspionage-<Операция> [INT] ⚠️: У постройки не применяется в расчёте операций шпионажа (может отображаться в подсказке постройки)
 BonusSearchArts [INT] 📍: Бонус к поиску артефактов в %
 
-!WARN: ВНИМАНИЕ! BonusForSpy не работает. Данный параметр не используется движком игры. Если нужен бонус своим разведчикам — используйте заместителя, идеологию, лидера или внутреннее правило. См. Рудименты и «не трогать» (dont-touch).
+!WARN: Бонусы шпионажа у построек. Постройка влияет на шанс только через BonusForEspionageEnemy-<Операция> и только для операций с выбором территории — Sabotage и Foray. Поля BonusForEspionage-<Операция> у постройки движок в игре не использует (хотя может показать их в подсказке постройки). Старые поля BonusForSpy, BonusForEnemySpy и BonusForCostCPSpy больше не читаются. Если нужен бонус своим операциям шпионажа — используйте заместителя, идеологию, лидера или внутреннее правило. См. Рудименты и «не трогать» (dont-touch).
 
 ⚔ Боевые бонусы — все 📍 территориальные
 
@@ -1356,7 +1370,6 @@ LimitComands [INT] 🌍: Глобальный бонус к максимальн
 
 BootyParts [INT] 📍: Абсолютная прибавка к трофейным частям мутантов после боя на этой территории (например, BootyParts=5 даёт ровно +5 частей)
 BootyCash [INT] 📍: Абсолютная прибавка к трофейным деньгам после боя на этой территории (например, BootyCash=100 даёт ровно +100 к деньгам)
-BonusForCostCPSpy [INT] 📍: Модификатор стоимости отправки разведчиков в КР
 BonusForCostCPAdvisor [INT] 📍: Модификатор стоимости назначения заместителя в КР
 BonusForCostCPMainBase [INT] 📍: Модификатор стоимости смены главной базы в КР
 BonusPercentLostResources [INT] 📍: Модификатор % потери ресурсов при потере главной базы
@@ -1908,7 +1921,7 @@ RandomEvents vs Events_Story
 
 Общее
 
-В папке SpecialEvents\ сценария хранятся конфиги для глобальных механик: Выброс, Нехватка еды, Пси-излучатель, Выжигатель мозгов, Уход бойцов из-за идеологии, Автопоиск артефактов, Передача денег. Имя файла задаётся в Settings.ini (например, BurstNumEvent, NoFoodNumEvent и т.д.). Каждый файл содержит один блок [Main].
+В папке SpecialEvents\ сценария хранятся конфиги для глобальных механик: Выброс, Нехватка еды, Пси-излучатель, Выжигатель мозгов, Уход бойцов из-за идеологии, Автопоиск артефактов, Передача денег, операции шпионажа и разоблачение агентов. Имя файла задаётся в Settings.ini (например, BurstNumEvent, NoFoodNumEvent и т.д.). Каждый файл содержит один блок [Main].
 
 !WARN: Это не «события» в обычном смысле. В отличие от RandomEvents и Events_Story, сюда нельзя просто «добавить своё событие». Каждый файл-конфиг обслуживает конкретную глобальную механику движка, а подключается к ней через именованный параметр в Settings.ini.
 
@@ -1921,6 +1934,8 @@ RandomEvents vs Events_Story
 🚪 Уход бойцов из-за идеологии: IdeologyLeaveUnitsNumEvent. Оповещение при уходе бойцов из-за идеологических разногласий
 🔍 Автопоиск артефактов: AutoSearchMaxArtsNumEvent, AutoSearchPartArtsNumEvent. Полный и частичный автопоиск. Какое правило его включает — MaxAutoArtsNameRule, PartAutoArtsNameRule (FAQ №24)
 💸 Передача денег между фракциями: MoveMoneyNumEvent. Оповещение при передаче денег через дипломатию
+🕵 Операции шпионажа: AgentInfiltrationNumEvent, TakeMapNumEvent, TakeFullInfoNumEvent, SabotageNumEvent, DiversionNumEvent, ForayNumEvent, PropagandaNumEvent, KillAdvisorNumEvent, KillLeaderNumEvent. Конфиги операций: видимость операции у фракции-цели, число требуемых агентов, диапазон эффекта, звук и запись в лог
+🕵 Разоблачение агентов: AgentExposureNumEvent. Конфиг ежеходного события разоблачения внедрённых агентов
 
 🔬 Biohazard — альтернативное оформление пси-механики
 
@@ -1932,11 +1947,15 @@ RandomEvents vs Events_Story
 [SpecialEvents.].Name - название события
 [SpecialEvents.].Desc-Yes - описание события у владельца территории или в случае положительного исхода
 [SpecialEvents.].Desc-No - описание события у НЕ владельца территории или в случае отрицательного исхода
+[SpecialEvents.].Desc-Enemy-Yes - текст события шпионажа для фракции-цели (успех)
+[SpecialEvents.].Desc-Enemy-No - текст события шпионажа для фракции-цели (провал)
+
+!NOTE: Ключи Desc-Enemy-Yes/Desc-Enemy-No используются для событий шпионажа (TSpyEventBase), когда окно события показывается фракции-цели, а не инициатору. Для AgentExposure используются обычные Desc-Yes (владелец, где нашли чужих агентов) и Desc-No (фракция, чьи агенты были раскрыты).
 
 Общие параметры (для всех типов)
 
 Img [PATH]: Путь к изображению события
-TargetResourceImg [PATH]: Путь к изображению ресурса (медикаменты, бойцы и т.д.)
+TargetResourceImg [PATH]: Путь к изображению ресурса (медикаменты, бойцы и т.д.). Читается движком только для типов MoveMoneyEvent, Burst, NoFood, BrainPsyWork, BrainMixerWork, IdeologyLeaveUnits, AutoSearchMaxArts, AgentExposure, AutoSearchPartArts; у остальных событий (включая большинство операций шпионажа) параметр не загружается
 AddToGameLog [BOOL]: Отображать сообщение в логе игровых событий
 SoundFXForOwner [BOOL]: Воспроизводится ли звук у события у владельца территории
 SoundFXForOwnerFile [PATH]: Путь к файлу звука события у владельца территории
@@ -1957,11 +1976,14 @@ MedicForSaveCount [INT]: Сколько нужно медикаментов на
 NewFractionOwner [NAME]: Техническое название группировки, которая станет новым владельцем территории после срабатывания события (например, Zombie или Mutants)
 DeathChance [INT 0-100]: Шанс смерти юнита при срабатывании события (в процентах)
 
-Специфичные параметры для операции Диверсия
+Специфичные параметры для операций шпионажа
 
-ExcludedGoods [NAMES]: Технические названия товаров через запятую, которые не уничтожаются при операции Диверсия (например, Money или Comands)
+NeededAgentsCount [INT]: Минимальное число агентов, требуемое для операции (показывается в окне шпионажа как «Требуемое число агентов»). Для AgentExposure не используется
+MinValue [INT 1-100]: Минимальное значение эффекта в % (по умолчанию 1, ограничивается диапазоном 1–100)
+MaxValue [INT 1-100]: Максимальное значение эффекта в % (по умолчанию равно MinValue, ограничивается диапазоном MinValue–100). Случайное значение из этого диапазона используется в Diversion (доля каждого ресурса), Foray (доля бойцов) и Propaganda (прирост идеологии). Для KillAdvisor/KillLeader длительность ранения зашита в движке (3 хода, +1 если событие уже играло) — MinValue/MaxValue на неё не влияют
+ExcludedGoods [NAMES]: Только для Diversion: технические названия товаров через запятую, которые не уничтожаются при операции (например, Money или Comands)
 
-!NOTE: Почему у большинства механик нет специфичных параметров. Механики Нехватка еды, Уход из-за идеологии, Автопоиск артефактов, Передача денег в конфигах SpecialEvents используют только общие параметры (Img, SoundFX*, NotWorkFractionCount и т.д.). Вся логика (сколько еды теряет группировка, сколько бойцов уходит, сколько артефактов находится, сколько денег передаётся) — захардкожена в движке. Конфиг задаёт только визуал (картинку, звук, лог) и иммунитет фракций. Пример: В файле NoFood.ini вы можете изменить картинку, звук и добавить иммунитет для новой группировки, но не можете поменять, сколько бойцов теряется при нехватке еды — это определяется движком.
+!NOTE: Почему у большинства механик нет специфичных параметров. Механики Нехватка еды, Уход из-за идеологии, Автопоиск артефактов, Передача денег в конфигах SpecialEvents используют только общие параметры (Img, SoundFX*, NotWorkFractionCount и т.д.). Вся логика (сколько еды теряет группировка, сколько бойцов уходит, сколько артефактов находится, сколько денег передаётся) — захардкожена в движке. Конфиг задаёт только визуал (картинку, звук, лог) и иммунитет фракций. Пример: В файле NoFood.ini вы можете изменить картинку, звук и добавить иммунитет для новой группировки, но не можете поменять, сколько бойцов теряется при нехватке еды — это определяется движком. У событий шпионажа свои параметры: NeededAgentsCount, MinValue, MaxValue, а у Diversion ещё и ExcludedGoods.
 
 
 Чтобы группировка игнорировала Выброс (или нехватку еды, или пси-излучение), правится не её собственный конфиг, а конфиг особого события:
@@ -1990,7 +2012,7 @@ Fraction3=MyGroup
 
 Один конфиг на несколько механик?
 
-!NOTE: Технически возможно, но не рекомендуется. В Settings.ini можно указать одно имя файла SpecialEvents для нескольких параметров NumEvent. Движок загрузит один конфиг для нескольких механик. Общие параметры (Img, SoundFX, NotWorkFractionCount) будут работать в обеих. Но: • Специфичные параметры одной механики будут проигнорированы другой • Локализация Desc-Yes/No должна подходить под обе • Сложнее понять, что один файл обслуживает несколько механик. Рекомендация: один конфиг на одну механику для ясности.
+!NOTE: Технически возможно, но не рекомендуется. В Settings.ini можно указать одно имя файла SpecialEvents для нескольких параметров NumEvent. Движок загрузит один конфиг для нескольких механик. Общие параметры (Img, SoundFX, NotWorkFractionCount) будут работать в обеих. Но: • Специфичные параметры одной механики будут проигнорированы другой • Локализация Desc-Yes/No и Desc-Enemy-Yes/No должна подходить под обе • Сложнее понять, что один файл обслуживает несколько механик. Рекомендация: один конфиг на одну механику для ясности.
 
 !EXAMPLE:
 ; Файл: SpecialEvents\Burst.ini
@@ -2572,7 +2594,8 @@ messages.csv — локализация (хотя бы название сцен
 
 ⚠️ Рудименты
 
-Buildings → BonusForSpy: ⚠️ Не работает. Данный параметр не используется движком игры. Бонус своим разведчикам от постройки дать нельзя — используйте заместителя, идеологию, лидера или внутреннее правило.
+Advisors, Leaders, Ideologies, Rules.ini, Buildings, TypeLands → BonusForSpy, BonusForEnemySpy, BonusForCostCPSpy: ⚠️ Устаревшие поля — в текущей версии движок их не читает. Вместо них используются BonusForEspionage-<Операция> и BonusForEspionageEnemy-<Операция> (по 10 операций). Стоимость операций задаётся в Settings.ini.
+Buildings → BonusForEspionage-<Операция>: ⚠️ Не применяется у построек. Движок читает поле, но в расчёте операций шпионажа не использует (может показать в подсказке). У постройки работают только BonusForEspionageEnemy-<Операция> и только для Sabotage и Foray.
 Upgrades → Все Logo-*, кроме Logo-NonActive: ⚠️ Указывать эти параметры в конфиге не требуется — движок автоматически подставляет пути к изображениям на основе технического названия улучшения. ☠ НО соответствующие изображения с правильными названиями в нужных папках строго обязательны. Формат путей и названий смотрите в любом дефолтном конфиге улучшения.
 Rules.ini → Все Img-*, кроме Img-Available: ⚠️ Указывать эти параметры в конфиге правила не требуется — движок автоматически подставляет пути. ☠ НО соответствующие изображения с правильными названиями в нужных папках строго обязательны. Формат путей и названий смотрите в любом дефолтном конфиге правила.
 Locations/ → Все файлы локаций: ⚠️ Заготовка на будущее, которая сейчас используется не полностью. В каждом файле достаточно указать пустую секцию [Main] (без параметров внутри). ☠ НО строки локализации делать обязательно: [Locations.].Name
@@ -2777,9 +2800,9 @@ Audacity — для редактирования звуковых файлов
 Img [PATH]: Путь к изображению персонажа в интерфейсе
 Fraction [NAME]: Техническое название фракции, к которой относится данный персонаж (например, Stalkers, Bandits)
 
-🎖 Разведка и артефакты
-BonusForSpy [INT] 🌍: Модификатор шанса успеха своих разведчиков в %. Положительное значение = помощь, отрицательное = помеха (например, -15 снижает шанс успеха на 15%)
-BonusForEnemySpy [INT] 🌍: Модификатор шанса успеха вражеских разведчиков в %. Положительное значение = помощь врагу, отрицательное = помеха врагу (например, -15 снижает шанс успеха вражеских разведчиков)
+🎖 Шпионаж и артефакты
+BonusForEspionage-<Операция> [INT] 🌍: Бонус к шансу успеха указанной операции шпионажа своей группировки в %. Положительное значение = помощь, отрицательное = помеха. Для AgentExposure — увеличение шанса разоблачения чужих агентов в своих рядах. Имена операций — в matrix-bonus
+BonusForEspionageEnemy-<Операция> [INT] 🌍: Защитный бонус против операций шпионажа: вычитается из шанса вражеских Sabotage и Foray на ваших территориях и из шанса разоблачения ваших агентов (AgentExposure). Положительное значение защищает, отрицательное — ослабляет
 BonusSearchArts [INT] 🌍: Модификатор к поиску артефактов в %. Положительное значение = больше находок, отрицательное = меньше
 
 ⚔ Боевые бонусы
@@ -2805,7 +2828,6 @@ LimitComands [INT] 🌍: Модификатор к максимальному л
 💰 Экономика
 BootyParts [INT] 🌍: Абсолютная прибавка к трофейным частям мутантов после боя. Например, BootyParts=5 даёт ровно +5 частей к базовому дропу
 BootyCash [INT] 🌍: Абсолютная прибавка к трофейным деньгам после боя. Например, BootyCash=1 даёт ровно +1 к деньгам к базовому дропу
-BonusForCostCPSpy [INT] 🌍: Модификатор стоимости отправки разведчиков в КР. Положительное значение = дороже, отрицательное = дешевле (например, -1 снижает стоимость на 1 КР)
 BonusForCostCPAdvisor [INT] 🌍: Модификатор стоимости назначения именно этого заместителя в КР. Положительное значение = дороже, отрицательное = дешевле
 BonusForCostCPMainBase [INT] 🌍: Бонус в КР к цене по смене главной базы группировки
 BonusPercentLostResources [INT] 🌍: Бонус в % к потере ресурсов при потере главной базы
@@ -2837,9 +2859,9 @@ IdeologyBonus [INT]: Ежеходный прирост в процентных �
 🖼 Оформление
 Img [PATH]: Путь к изображению лидера для интерфейса
 
-🎖 Разведка и артефакты
-BonusForSpy [INT] 🌍: Модификатор шанса успеха своих разведчиков в %. Положительное значение = помощь, отрицательное = помеха
-BonusForEnemySpy [INT] 🌍: Модификатор шанса успеха вражеских разведчиков в %. Положительное значение = помощь врагу, отрицательное = помеха врагу
+🎖 Шпионаж и артефакты
+BonusForEspionage-<Операция> [INT] 🌍: Бонус к шансу успеха указанной операции шпионажа своей группировки в %. Положительное значение = помощь, отрицательное = помеха. Для AgentExposure — увеличение шанса разоблачения чужих агентов в своих рядах. Имена операций — в matrix-bonus
+BonusForEspionageEnemy-<Операция> [INT] 🌍: Защитный бонус против операций шпионажа: вычитается из шанса вражеских Sabotage и Foray на ваших территориях и из шанса разоблачения ваших агентов (AgentExposure). Положительное значение защищает, отрицательное — ослабляет
 BonusSearchArts [INT] 🌍: Модификатор к поиску артефактов в %. Положительное значение = больше находок, отрицательное = меньше
 
 ⚔ Боевые бонусы
@@ -2865,7 +2887,6 @@ LimitComands [INT] 🌍: Модификатор к максимальному л
 💰 Экономика
 BootyParts [INT] 🌍: Абсолютная прибавка к трофейным частям мутантов после боя. Например, BootyParts=5 даёт ровно +5 частей к базовому дропу
 BootyCash [INT] 🌍: Абсолютная прибавка к трофейным деньгам после боя. Например, BootyCash=100 даёт ровно +100 к деньгам к базовому дропу
-BonusForCostCPSpy [INT] 🌍: Модификатор стоимости отправки разведчиков в КР. Положительное значение = дороже, отрицательное = дешевле
 BonusForCostCPAdvisor [INT] 🌍: Модификатор стоимости назначения заместителя в КР. Положительное значение = дороже, отрицательное = дешевле
 BonusForCostCPMainBase [INT] 🌍: Модификатор стоимости смены главной базы в КР
 BonusPercentLostResources [INT] 🌍: Модификатор % потери ресурсов при потере главной базы
@@ -2877,7 +2898,7 @@ IdeologyBonus [INT]: Ежеходный прирост в процентных �
 Сравнение «бонусной цепочки»
 Лидер, заместитель, идеология и внутреннее правило дают почти один и тот же набор бонусов.
 
-Бонусный блок (25 параметров): Advisors=✅, Leaders=✅, Ideologies=✅, Rules=✅
+Бонусный блок (42 параметра, включая 20 бонусов операций шпионажа): Advisors=✅, Leaders=✅, Ideologies=✅, Rules=✅
 Img: Advisors=✅, Leaders=✅, Ideologies=✅, Rules=Img-Available
 Ideology / IdeologyBonus: Advisors=✅, Leaders=✅, Ideologies=—, Rules=—
 Fraction: Advisors=✅, Leaders=—, Ideologies=—, Rules=—
@@ -2891,8 +2912,9 @@ CanUseRule-Rule-1…5: Advisors=—, Leaders=—, Ideologies=✅, Rules=—
 ; Файл: leaders\MyLeader.ini
 [Main]
 Img=gfx\icons\leaders\my_leader.png
-BonusForSpy=10
-BonusForEnemySpy=-10
+BonusForEspionage-AgentInfiltration=10
+BonusForEspionage-TakeMap=5
+BonusForEspionageEnemy-AgentExposure=10
 BonusSearchArts=15
 BonusDamagePVPForAtackers=10
 BonusDamagePVPForDefenders=5
@@ -2912,7 +2934,6 @@ Comands=5
 LimitComands=30
 BootyParts=3
 BootyCash=150
-BonusForCostCPSpy=-2
 BonusForCostCPAdvisor=-3
 BonusForCostCPMainBase=-5
 BonusPercentLostResources=-15
@@ -2950,10 +2971,10 @@ UpChanceSearchArtsCount: Увеличивает шанс поиска артеф
 UpCRCountComming: Увеличивает ежедневный прирост командных ресурсов. Пример: Bonus=4 — +4 КР в день
 UpPartCountAfterKillMutant: Увеличивает трофейные части мутантов после боя. Пример: Bonus=1 — +1 часть мутанта к базовому дропу
 UpCashCountAfterKillStalker: Увеличивает трофейные деньги после боя со сталкерами. Пример: Bonus=1 — +1 к деньгам к базовому дропу
-UpChanceCountForReconnaissance: Увеличивает шанс успеха разведчиков. Пример: Bonus=10 — +10% к шансу успеха разведки
+UpChanceCountForReconnaissance: Увеличивает шанс успеха операций шпионажа (кроме AgentExposure). Пример: Bonus=10 — +10% к шансу успеха операций шпионажа
 DownCountCRForKillMutants: Уменьшает стоимость зачистки мутантов в КР. Пример: Bonus=2 — −2 КР к стоимости зачистки
 DownCountCRForMoveAndBattle: Уменьшает стоимость передислокации и атак в КР. Пример: Bonus=1 — −1 КР к стоимости действий
-DownCountCRForReconnaissance: Уменьшает стоимость отправки разведчиков в КР. Пример: Bonus=2 — делит стоимость на 2 (или уменьшает на 50%)
+DownCountCRForReconnaissance: Уменьшает стоимость операций шпионажа в КР. Пример: Bonus=2 — делит стоимость на 2 с округлением вверх (около 50%)
 UpRecruitsCountLimit: Увеличивает максимальный лимит рекрутов каждого ранга. Пример: Bonus=1 — +1 к лимиту каждого ранга
 UpCRCountLimit: Увеличивает максимальный лимит командных ресурсов. Пример: Bonus=15 — +15 к лимиту КР
 ImprovementProductivityWorkshop: Увеличивает продуктивность мастерских. Пример: Bonus=2 — +2 к производительности мастерских
@@ -3198,7 +3219,7 @@ BasedImprovementProductivityWorkshop [INT]: Базовая продуктивн�
 
 !NOTE: Все значения — [INT]. Отрицательные значения = штрафы вместо бонусов.
 
-BonusForEnemySpy [INT] 📍: Модификатор шанса успеха вражеских разведчиков в %
+BonusForEspionageEnemy-<Операция> [INT] 📍: Защитный бонус на территории этого типа: вычитается из шанса вражеских операций Sabotage и Foray. Остальные операции не используют бонус местности в расчёте шанса (но тип местности может показывать их в подсказке). Имена операций — в matrix-bonus
 BonusSearchArts [INT] 📍: Модификатор к поиску артефактов в %
 BonusDamagePVPForAtackers [INT] 📍: Модификатор урона нападающим в PvP-боях %
 BonusDamagePVPForDefenders [INT] 📍: Модификатор урона обороняющимся в PvP-боях %
@@ -3226,8 +3247,7 @@ CountBuildings [INT]: Число построек, которые могут б�
 
 Чего у типа местности нет
 По сравнению с заместителями, идеологиями, лидерами и правилами, у TypeLands отсутствуют:
-BonusForSpy: ❌ нет
-BonusForCostCPSpy: ❌ нет
+BonusForEspionage-<Операция> (свои): ❌ нет (работают только BonusForEspionageEnemy-*)
 BonusForCostCPAdvisor: ❌ нет
 
 💡 Пример
@@ -3235,7 +3255,8 @@ BonusForCostCPAdvisor: ❌ нет
 ; Файл: TypeLands\Cordon.ini
 [Main]
 CountBuildings=3
-BonusForEnemySpy=-5
+BonusForEspionageEnemy-Sabotage=-5
+BonusForEspionageEnemy-Foray=-5
 BonusSearchArts=10
 BonusDamagePVPForAtackers=5
 BonusDamagePVPForDefenders=5
