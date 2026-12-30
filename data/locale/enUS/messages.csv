@@ -683,7 +683,7 @@
 [Common_Strings].Status3;Redeployment only
 [Common_Strings].Status4;Redeployment and attack
 [Common_Strings].EspionageBonus-AgentInfiltration;Bonus to "Infiltration" operation: %d%%
-[Common_Strings].EspionageBonus-AgentExposure;Increase in exposure chance: %d%%
+[Common_Strings].EspionageBonus-AgentExposure;Increase in enemy exposure chance: %d%%
 [Common_Strings].EspionageBonus-TakeMap;Bonus to "Steal a map" operation: %d%%
 [Common_Strings].EspionageBonus-TakeFullInfo;Bonus to "Information" operation: %d%%
 [Common_Strings].EspionageBonus-Sabotage;Bonus to "Sabotage" operation: %d%%
@@ -693,7 +693,7 @@
 [Common_Strings].EspionageBonus-KillAdvisor;Bonus to "Kill Advisor" operation: %d%%
 [Common_Strings].EspionageBonus-KillLeader;Bonus to "Kill Leader" operation: %d%%
 [Common_Strings].EspionageBonusEnemy-AgentInfiltration;Bonus to enemy "Infiltration" operation: %d%%
-[Common_Strings].EspionageBonusEnemy-AgentExposure;Increase in enemy exposure chance: %d%%
+[Common_Strings].EspionageBonusEnemy-AgentExposure;Increase in exposure chance: %d%%
 [Common_Strings].EspionageBonusEnemy-TakeMap;Bonus to enemy "Steal a map" operation: %d%%
 [Common_Strings].EspionageBonusEnemy-TakeFullInfo;Bonus to enemy "Information" operation: %d%%
 [Common_Strings].EspionageBonusEnemy-Sabotage;Bonus to enemy "Sabotage" operation: %d%%

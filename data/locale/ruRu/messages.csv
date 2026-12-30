@@ -681,7 +681,7 @@
 [Common_Strings].Status3;Только передислокация
 [Common_Strings].Status4;Передислокация и атака
 [Common_Strings].EspionageBonus-AgentInfiltration;Бонус к операции "Внедрение": %d%%
-[Common_Strings].EspionageBonus-AgentExposure;Увеличение шанса разоблачения: %d%%
+[Common_Strings].EspionageBonus-AgentExposure;Увеличение шанса разоблачения противника: %d%%
 [Common_Strings].EspionageBonus-TakeMap;Бонус к операции "Получить карту": %d%%
 [Common_Strings].EspionageBonus-TakeFullInfo;Бонус к операции "Сбор инфы": %d%%
 [Common_Strings].EspionageBonus-Sabotage;Бонус к операции "Саботаж": %d%%
@@ -691,7 +691,7 @@
 [Common_Strings].EspionageBonus-KillAdvisor;Бонус к операции "Убить зама": %d%%
 [Common_Strings].EspionageBonus-KillLeader;Бонус к операции "Убить лидера": %d%%
 [Common_Strings].EspionageBonusEnemy-AgentInfiltration;Бонус к операции "Внедрение" противника: %d%%
-[Common_Strings].EspionageBonusEnemy-AgentExposure;Увеличение шанса разоблачения противника: %d%%
+[Common_Strings].EspionageBonusEnemy-AgentExposure;Увеличение шанса разоблачения: %d%%
 [Common_Strings].EspionageBonusEnemy-TakeMap;Бонус к операции "Получить карту" противника: %d%%
 [Common_Strings].EspionageBonusEnemy-TakeFullInfo;Бонус к операции "Сбор инфы" противника: %d%%
 [Common_Strings].EspionageBonusEnemy-Sabotage;Бонус к операции "Саботаж" противника: %d%%
