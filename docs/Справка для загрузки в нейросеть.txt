@@ -234,19 +234,21 @@ LimitComands лимит КР: Advisors=🌍, Buildings=🌍, Ideologies=🌍, Le
 
 BootyParts: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
 BootyCash: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
-BonusForCostCPAdvisor: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=—
-BonusForCostCPMainBase: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
-BonusPercentLostResources: Advisors=🌍, Buildings=📍, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=📍
+BonusForCostCPAdvisor: Advisors=🌍, Buildings=⚠️, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=⚠️
+BonusForCostCPMainBase: Advisors=🌍, Buildings=⚠️, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=⚠️
+BonusPercentLostResources: Advisors=🌍, Buildings=⚠️, Ideologies=🌍, Leaders=🌍, Rules=🌍, TypeLands=⚠️
 
 !NOTE: Трофеи у построек и типа местности — BootyParts и BootyCash у постройки/типа местности — это абсолютные значения, которые прибавляются к базовому количеству трофеев только в рамках территории, где постройка стоит. Например, BootyCash=50 — это +50 к деньгам, а не множитель 1.5. Это отмечено и в Buildings#Buildings.
+
+!WARN: BonusForCostCPAdvisor, BonusForCostCPMainBase и BonusPercentLostResources у построек и типов местности не работают. Поля есть в конфигах и загружаются движком, но в текущих расчётах не применяются: стоимость назначения заместителя, стоимость смены главной базы и процент потери ресурсов при потере главной базы суммируют только идеологию, правила, активного заместителя и лидера. В коде свойства BonusForCostCPAdvisor у постройки и типа местности помечены «Пока не активен». У постройки такие поля могут отображаться в подсказке, но на игру не влияют. См. dont-touch и matrix-bonus.
 
 🏗 Полный разбор построек
 
 Единственный источник со смешанной областью действия:
 
 🌍 Глобальные: LimitRecruit-Novice, LimitRecruit-Skilled, LimitRecruit-Veteran, LimitRecruit-Master, Comands, LimitComands
-📍 Территориальные: Recruit-Novice/Skilled/Veteran/Master, BootyParts, BootyCash, BonusForEspionageEnemy-<Операция> (только Sabotage и Foray), BonusSearchArts, BonusDamagePVPForAtackers/Defenders, BonusDamagePVMForAtackers/Defenders, BonusRangeForAtackers/Defenders, BonusForCostCPAdvisor, BonusForCostCPMainBase, BonusPercentLostResources
-⚠️ Не работает: BonusForEspionage-<Операция> (у постройки не применяется)
+📍 Территориальные: Recruit-Novice/Skilled/Veteran/Master, BootyParts, BootyCash, BonusForEspionageEnemy-<Операция> (только Sabotage и Foray), BonusSearchArts, BonusDamagePVPForAtackers/Defenders, BonusDamagePVMForAtackers/Defenders, BonusRangeForAtackers/Defenders
+⚠️ Не работает: BonusForEspionage-<Операция> (у постройки не применяется); BonusForCostCPAdvisor, BonusForCostCPMainBase, BonusPercentLostResources (есть в конфиге и загружаются, но в расчётах не участвуют — см. предупреждение в разделе «Экономика и трофеи (матрица)»)
 
 🗺 Полный разбор типа местности
 
@@ -264,8 +266,9 @@ Comands: 🌍
 LimitComands: 🌍
 BootyParts: 📍
 BootyCash: 📍
-BonusForCostCPMainBase: 📍
-BonusPercentLostResources: 📍
+BonusForCostCPAdvisor: ⚠️ (есть в конфиге и загружается, но не применяется)
+BonusForCostCPMainBase: ⚠️ (есть в конфиге и загружается, но не применяется)
+BonusPercentLostResources: ⚠️ (есть в конфиге и загружается, но не применяется)
 
 !NOTE: CountBuildings — не бонус. Задаёт вместимость — сколько построек можно возвести на территории этого типа. Он не суммируется ни с чем и в матрицу бонусов не входит. См. TypeLands#TypeLands.
 
@@ -274,9 +277,9 @@ BonusPercentLostResources: 📍
 Многие боевые и экономические значения считаются от базы в Settings.ini, к которой уже прибавляются бонусы:
 
 BasedChanceForSearchArts INT 0-100: Базовый шанс поиска артефактов + BonusSearchArts всех источников
-BasedPercentLostResources INT 0-100: Дефолтный % потери ресурсов при захвате главной базы + BonusPercentLostResources
-BasedCostNewAdvisor: Базовая стоимость назначения заместителя + BonusForCostCPAdvisor
-BasedCostChangeMainZone: Базовая стоимость переноса главной базы + BonusForCostCPMainBase
+BasedPercentLostResources INT 0-100: Дефолтный % потери ресурсов при захвате главной базы + BonusPercentLostResources (только идеология, правила, активный заместитель и лидер; постройки и тип местности не участвуют)
+BasedCostNewAdvisor: Базовая стоимость назначения заместителя + BonusForCostCPAdvisor (только идеология, правила, активный заместитель и лидер; постройки и тип местности не участвуют)
+BasedCostChangeMainZone: Базовая стоимость переноса главной базы + BonusForCostCPMainBase (только идеология, правила, активный заместитель и лидер; постройки и тип местности не участвуют)
 
 !EXAMPLE: Пример расчёта — Группировка «Долг» атакует чужую территорию. Считаем бонус к урону нападающим (BonusDamagePVPForAtackers):
 
@@ -338,7 +341,7 @@ BrainMixer [BOOL]: Включён ли выжигатель мозгов на с
 
 🏰 [MainZoneFraction] — главные базы группировок
 
-У каждой группировки есть одна главная база. Её потеря приводит к потере части ресурсов (BasedPercentLostResources + BonusPercentLostResources), кроме LockedResources.
+У каждой группировки есть одна главная база. Её потеря приводит к потере части ресурсов (BasedPercentLostResources + BonusPercentLostResources от идеологии, правил, активного заместителя и лидера; у построек и типа местности это поле не применяется), кроме LockedResources.
 
 [INT]: Индекс территории, которая является главной базой этой группировки. Формат: Stalkers=85
 
@@ -664,10 +667,10 @@ BasedCostArmyMove [INT]: Базовая стоимость передислок�
 BasedCostAtackType1 [INT]: Базовая стоимость разведки боем в КР
 BasedCostAtackType2 [INT]: Базовая стоимость захвата территории в КР
 BasedCostKillMutants [INT]: Базовая стоимость зачистки мутантов в КР
-BasedCostNewAdvisor [INT]: Базовая стоимость назначения нового заместителя в КР. К ней прибавляется BonusForCostCPAdvisor
+BasedCostNewAdvisor [INT]: Базовая стоимость назначения нового заместителя в КР. К ней прибавляется BonusForCostCPAdvisor (только от идеологии, правил, активного заместителя и лидера; у построек и типа местности поле не применяется)
 BasedCostNewRule [INT]: Базовая стоимость смены внутреннего правила группировки в КР
 BasedCostDestroyBuildComands [INT]: Базовая стоимость разрушения постройки в КР
-BasedCostChangeMainZone [INT]: Базовая стоимость переноса главной базы группировки в КР. К ней прибавляется BonusForCostCPMainBase
+BasedCostChangeMainZone [INT]: Базовая стоимость переноса главной базы группировки в КР. К ней прибавляется BonusForCostCPMainBase (только от идеологии, правил, активного заместителя и лидера; у построек и типа местности поле не применяется)
 BasedCostForLeaveZone [INT]: Базовая стоимость покидания территории в КР
 DiplomacyActionCost [INT]: Базовая стоимость дипломатического действия в КР
 
@@ -1320,7 +1323,7 @@ BonusPercentLostResources [INT] 🌍: Модификатор % потери ре
 
 Папка Buildings\ в сценарии состоит из ini-файлов, каждый из которых представляет одну постройку. Название файла — техническое название постройки, которое используется в других файлах, например, в Main.ini сценария. Каждый файл содержит один блок [Main].
 
-!WARN: Единственный конфиг со смешанной областью бонусов. У постройки лимиты рекрутов и КР — глобальные (🌍), а прирост, боевые, шпионаж, трофеи и экономика — только на своей территории (📍). Полная таблица — в Матрице бонусов (matrix-bonus). Глобальные бонусы действуют, пока группировка владеет территорией с постройкой.
+!WARN: Единственный конфиг со смешанной областью бонусов. У постройки лимиты рекрутов и КР — глобальные (🌍), а прирост, боевые, шпионаж и трофеи — только на своей территории (📍). Полная таблица — в Матрице бонусов (matrix-bonus). Глобальные бонусы действуют, пока группировка владеет территорией с постройкой. Отдельные поля (BonusForCostCPAdvisor, BonusForCostCPMainBase, BonusPercentLostResources) есть в конфиге и загружаются, но у постройки в расчётах не применяются — см. раздел «Экономика и трофеи» ниже.
 
 Локализация (размещать в messages.csv)
 
@@ -1366,15 +1369,17 @@ LimitRecruit-Master [INT] 🌍: Глобальный бонус к максим�
 Comands [INT] 🌍: Глобальный ежедневный прирост КР
 LimitComands [INT] 🌍: Глобальный бонус к максимальному лимиту КР
 
-💰 Экономика — все 📍 территориальные
+💰 Экономика и трофеи — трофеи 📍, остальные поля ⚠️
 
 BootyParts [INT] 📍: Абсолютная прибавка к трофейным частям мутантов после боя на этой территории (например, BootyParts=5 даёт ровно +5 частей)
 BootyCash [INT] 📍: Абсолютная прибавка к трофейным деньгам после боя на этой территории (например, BootyCash=100 даёт ровно +100 к деньгам)
-BonusForCostCPAdvisor [INT] 📍: Модификатор стоимости назначения заместителя в КР
-BonusForCostCPMainBase [INT] 📍: Модификатор стоимости смены главной базы в КР
-BonusPercentLostResources [INT] 📍: Модификатор % потери ресурсов при потере главной базы
+BonusForCostCPAdvisor [INT] ⚠️: Есть в конфиге и загружается, но у постройки не применяется: стоимость назначения заместителя считают только идеология, правила, активный заместитель и лидер
+BonusForCostCPMainBase [INT] ⚠️: Есть в конфиге и загружается, но у постройки не применяется: стоимость смены главной базы считают только идеология, правила, активный заместитель и лидер
+BonusPercentLostResources [INT] ⚠️: Есть в конфиге и загружается, но у постройки не применяется: процент потери ресурсов считают только идеология, правила, активный заместитель и лидер
 
 !WARN: BootyParts и BootyCash у построек. В отличие от лидеров, заместителей и идеологий (у которых эти бонусы глобальные), у построек они работают только на территории, где стоит постройка. И это всегда абсолютное значение, а не множитель!
+
+!WARN: BonusForCostCPAdvisor, BonusForCostCPMainBase и BonusPercentLostResources у построек не работают. Поля есть в конфиге и загружаются движком, но в текущих расчётах не участвуют: стоимость назначения заместителя, стоимость смены главной базы и процент потери ресурсов при потере главной базы суммируют только идеологию, правила, активного заместителя и лидера. В коде свойство BonusForCostCPAdvisor у постройки помечено «Пока не активен». Если значение не нулевое, постройка может показать его в подсказке, но на игру это не влияет. Нужен такой бонус — задайте его идеологии, правилу, заместителю или лидеру. См. dont-touch.html и matrix-bonus.html.
 
 🏗 Стоимость постройки
 
@@ -3239,16 +3244,18 @@ LimitRecruit-Veteran [INT] 🌍: Глобальный бонус к максим
 LimitRecruit-Master [INT] 🌍: Глобальный бонус к максимальному лимиту мастеров
 Comands [INT] 🌍: Глобальный ежедневный прирост КР
 LimitComands [INT] 🌍: Глобальный бонус к максимальному лимиту КР
-BonusForCostCPMainBase [INT] 📍: Модификатор стоимости смены главной базы в КР. Указывайте отрицательное число, если нужно уменьшить цену
-BonusPercentLostResources [INT] 📍: Модификатор % потери ресурсов при потере главной базы. Чем больше значение, тем больше теряется. Указывайте отрицательное число, если нужно уменьшить потери
+BonusForCostCPAdvisor [INT] ⚠️: Есть в конфиге и загружается, но у типа местности не применяется: стоимость назначения заместителя считают только идеология, правила, активный заместитель и лидер
+BonusForCostCPMainBase [INT] ⚠️: Есть в конфиге и загружается, но у типа местности не применяется: стоимость смены главной базы считают только идеология, правила, активный заместитель и лидер
+BonusPercentLostResources [INT] ⚠️: Есть в конфиге и загружается, но у типа местности не применяется: процент потери ресурсов считают только идеология, правила, активный заместитель и лидер
 CountBuildings [INT]: Число построек, которые могут быть построены на этом типе местности (вместимость)
 
 !WARN: CountBuildings — не бонус. Это вместимость территории, а не бонус. Он не суммируется ни с какими другими источниками и не участвует в Матрице бонусов (matrix-bonus).
 
+!WARN: BonusForCostCPAdvisor, BonusForCostCPMainBase и BonusPercentLostResources у типа местности не работают. Поля есть в конфиге и загружаются движком, но в текущих расчётах не участвуют: стоимость назначения заместителя, стоимость смены главной базы и процент потери ресурсов при потере главной базы суммируют только идеологию, правила, активного заместителя и лидера. В коде свойство BonusForCostCPAdvisor у типа местности помечено «Пока не активен». Нужен такой бонус — задайте его идеологии, правилу, заместителю или лидеру. См. dont-touch.html и matrix-bonus.html.
+
 Чего у типа местности нет
 По сравнению с заместителями, идеологиями, лидерами и правилами, у TypeLands отсутствуют:
 BonusForEspionage-<Операция> (свои): ❌ нет (работают только BonusForEspionageEnemy-*)
-BonusForCostCPAdvisor: ❌ нет
 
 💡 Пример
 !EXAMPLE:
@@ -3276,6 +3283,7 @@ LimitRecruit-Veteran=2
 LimitRecruit-Master=1
 Comands=2
 LimitComands=10
+; BonusForCostCPMainBase и BonusPercentLostResources есть в конфиге, но у типа местности не применяются
 BonusForCostCPMainBase=-5
 BonusPercentLostResources=-10
 

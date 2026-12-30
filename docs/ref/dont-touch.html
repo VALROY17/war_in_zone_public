@@ -52,6 +52,16 @@
                                 <code>Sabotage</code> и <code>Foray</code>. См. <a href="matrix-bonus.html">Матрицу бонусов</a>.</td>
                         </tr>
                         <tr>
+                            <td><a href="buildings.html#Buildings">Buildings</a>, <a href="typelands.html#TypeLands">TypeLands</a></td>
+                            <td><code>BonusForCostCPAdvisor</code>, <code>BonusForCostCPMainBase</code>, <code>BonusPercentLostResources</code></td>
+                            <td>⚠️ <strong>Не применяются у построек и типов местности.</strong> Поля есть в конфигах
+                                и читаются движком, но в текущих расчётах не участвуют: стоимость назначения заместителя,
+                                стоимость смены главной базы и процент потери ресурсов суммируют только идеологию, правила,
+                                активного заместителя и лидера. В коде свойства <code>BonusForCostCPAdvisor</code> у постройки
+                                и типа местности помечены как «пока не активен». У постройки такие поля могут отображаться
+                                в подсказке. См. <a href="matrix-bonus.html">Матрицу бонусов</a>.</td>
+                        </tr>
+                        <tr>
                             <td><a href="upgrades.html#upgrades">Upgrades</a></td>
                             <td>Все <code>Logo-*</code>, кроме <code>Logo-NonActive</code></td>
                             <td>⚠️ Указывать эти параметры в конфиге <strong>не требуется</strong> — движок автоматически подставляет пути к изображениям на основе технического названия улучшения.<br>

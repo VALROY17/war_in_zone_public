@@ -29,7 +29,8 @@
 <pre><code>[TypeLands.&lt;техническое название&gt;].Name   - название, отображаемое в игре</code></pre>
 
             <h3>Параметры</h3>
-            <p>Все значения в таблице ниже — <span class="vt-inline">@@ЦЕЛОЕ</span>. Отрицательные значения = штрафы вместо бонусов.</p>
+            <p>Все значения в таблице ниже — <span class="vt-inline">@@ЦЕЛОЕ</span>. Отрицательные значения = штрафы вместо бонусов.
+               Знак ⚠️ означает, что поле есть в конфиге и загружается, но в расчётах не используется.</p>
             <div class="table-wrapper">
                 <table>
                     <thead><tr><th>Параметр</th><th>Область</th><th>Описание</th></tr></thead>
@@ -54,11 +55,23 @@
                         <tr><td><code>LimitRecruit-Master</code></td><td>🌍</td><td>Глобальный бонус к максимальному лимиту мастеров</td></tr>
                         <tr><td><code>Comands</code></td><td>🌍</td><td>Глобальный ежедневный прирост КР</td></tr>
                         <tr><td><code>LimitComands</code></td><td>🌍</td><td>Глобальный бонус к максимальному лимиту КР</td></tr>
-                        <tr><td><code>BonusForCostCPMainBase</code></td><td>📍</td><td>Модификатор стоимости смены главной базы в КР. Указывайте отрицательное число, если нужно уменьшить цену</td></tr>
-                        <tr><td><code>BonusPercentLostResources</code></td><td>📍</td><td>Модификатор % потери ресурсов при потере главной базы. Чем больше значение, тем больше теряется. Указывайте отрицательное число, если нужно уменьшить потери</td></tr>
+                        <tr><td><code>BonusForCostCPAdvisor</code></td><td>⚠️</td><td>Есть в конфиге и загружается, но у типа местности не применяется: стоимость назначения заместителя считают только идеология, правила, активный заместитель и лидер</td></tr>
+                        <tr><td><code>BonusForCostCPMainBase</code></td><td>⚠️</td><td>Есть в конфиге и загружается, но у типа местности не применяется: стоимость смены главной базы считают только идеология, правила, активный заместитель и лидер</td></tr>
+                        <tr><td><code>BonusPercentLostResources</code></td><td>⚠️</td><td>Есть в конфиге и загружается, но у типа местности не применяется: процент потери ресурсов считают только идеология, правила, активный заместитель и лидер</td></tr>
                         <tr><td><code>CountBuildings</code></td><td>—</td><td>Число построек, которые могут быть построены на этом типе местности (вместимость)</td></tr>
                     </tbody>
                 </table>
+            </div>
+
+            <div class="callout callout-warning">
+                <div class="callout-title">⚠️ <code>BonusForCostCPAdvisor</code>, <code>BonusForCostCPMainBase</code> и <code>BonusPercentLostResources</code> у типа местности не работают</div>
+                Эти поля есть в конфиге типа местности и движок их читает, но в текущих расчётах они не участвуют:
+                стоимость назначения заместителя, стоимость смены главной базы и процент потери ресурсов
+                при потере главной базы суммируют только идеологию, правила, активного заместителя и лидера.
+                В коде свойство <code>BonusForCostCPAdvisor</code> у типа местности помечено как «пока не активен».
+                Нужен такой бонус — задайте его идеологии, правилу, заместителю или лидеру.
+                Знак ⚠️ в таблице выше означает как раз «есть в конфиге, но не применяется».
+                См. <a href="dont-touch.html">Рудименты и «не трогать»</a>.
             </div>
 
             <div class="callout callout-warning">
@@ -76,7 +89,6 @@
                     <thead><tr><th>Группа параметров</th><th>Есть в TypeLands?</th></tr></thead>
                     <tbody>
                         <tr><td><code>BonusForEspionage-&lt;Операция&gt;</code> (свои)</td><td>❌ нет (работают только <code>BonusForEspionageEnemy-*</code>)</td></tr>
-                        <tr><td><code>BonusForCostCPAdvisor</code></td><td>❌ нет</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -107,6 +119,8 @@ LimitRecruit-Veteran=2
 LimitRecruit-Master=1
 Comands=2
 LimitComands=10
+; BonusForCostCPMainBase и BonusPercentLostResources можно указать в конфиге,
+; но у типа местности они в расчётах не применяются (см. выше)
 BonusForCostCPMainBase=-5
 BonusPercentLostResources=-10</code></pre>
             </div>

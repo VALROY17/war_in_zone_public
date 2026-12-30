@@ -222,9 +222,9 @@
                     <tbody>
                         <tr><td><code>BootyParts</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
                         <tr><td><code>BootyCash</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
-                        <tr><td><code>BonusForCostCPAdvisor</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>—</td></tr>
-                        <tr><td><code>BonusForCostCPMainBase</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
-                        <tr><td><code>BonusPercentLostResources</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
+                        <tr><td><code>BonusForCostCPAdvisor</code></td><td>🌍</td><td>⚠️</td><td>🌍</td><td>🌍</td><td>🌍</td><td>⚠️</td></tr>
+                        <tr><td><code>BonusForCostCPMainBase</code></td><td>🌍</td><td>⚠️</td><td>🌍</td><td>🌍</td><td>🌍</td><td>⚠️</td></tr>
+                        <tr><td><code>BonusPercentLostResources</code></td><td>🌍</td><td>⚠️</td><td>🌍</td><td>🌍</td><td>🌍</td><td>⚠️</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -234,6 +234,16 @@
                 которые прибавляются к базовому количеству трофеев только в рамках территории, где постройка стоит.
                 Например, <code>BootyCash=50</code> — это +50 к деньгам, а не множитель 1.5.
                 Это отмечено и в <a href="buildings.html#Buildings">справочнике Buildings</a>.
+            </div>
+            <div class="callout callout-warning">
+                <div class="callout-title">⚠️ <code>BonusForCostCPAdvisor</code>, <code>BonusForCostCPMainBase</code> и <code>BonusPercentLostResources</code> у построек и типа местности не работают</div>
+                Эти поля есть в конфигах постройки и типа местности и загружаются движком,
+                но в текущих расчётах они не применяются: стоимость назначения заместителя,
+                стоимость смены главной базы и процент потери ресурсов при потере главной базы
+                суммируют только идеологию, правила, активного заместителя и лидера.
+                В коде свойства <code>BonusForCostCPAdvisor</code> у постройки и типа местности помечены как «пока не активен».
+                У постройки такие поля могут отображаться в подсказке, но на игру это не влияет.
+                См. <a href="dont-touch.html">Рудименты и «не трогать»</a>.
             </div>
 
             <h3>🏗 Полный разбор построек</h3>
@@ -256,13 +266,14 @@
                                 <code>BonusSearchArts</code>,
                                 <code>BonusDamagePVPForAtackers/Defenders</code>,
                                 <code>BonusDamagePVMForAtackers/Defenders</code>,
-                                <code>BonusRangeForAtackers/Defenders</code>,
-                                <code>BonusForCostCPAdvisor</code>,
-                                <code>BonusForCostCPMainBase</code>, <code>BonusPercentLostResources</code></td>
+                                <code>BonusRangeForAtackers/Defenders</code></td>
                         </tr>
                         <tr>
                             <td>⚠️ <strong>Не работает</strong></td>
-                            <td><code>BonusForEspionage-&lt;Операция&gt;</code> (у постройки не применяется)</td>
+                            <td><code>BonusForEspionage-&lt;Операция&gt;</code> (у постройки не применяется),
+                                <code>BonusForCostCPAdvisor</code>,
+                                <code>BonusForCostCPMainBase</code>, <code>BonusPercentLostResources</code>
+                                (есть в конфиге и загружаются, но в расчётах не участвуют)</td>
                         </tr>
                     </tbody>
                 </table>
@@ -288,10 +299,17 @@
                         <tr><td><code>LimitComands</code></td><td>🌍</td></tr>
                         <tr><td><code>BootyParts</code></td><td>📍</td></tr>
                         <tr><td><code>BootyCash</code></td><td>📍</td></tr>
-                        <tr><td><code>BonusForCostCPMainBase</code></td><td>📍</td></tr>
-                        <tr><td><code>BonusPercentLostResources</code></td><td>📍</td></tr>
+                        <tr><td><code>BonusForCostCPAdvisor</code></td><td>⚠️</td></tr>
+                        <tr><td><code>BonusForCostCPMainBase</code></td><td>⚠️</td></tr>
+                        <tr><td><code>BonusPercentLostResources</code></td><td>⚠️</td></tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="callout callout-warning">
+                <div class="callout-title">⚠️ Экономические поля типа местности не работают</div>
+                <code>BonusForCostCPAdvisor</code>, <code>BonusForCostCPMainBase</code> и
+                <code>BonusPercentLostResources</code> есть в конфиге типа местности и загружаются,
+                но в текущих расчётах не применяются — см. предупреждение в разделе «Экономика и трофеи» выше.
             </div>
             <div class="callout callout-warning">
                 <div class="callout-title">⚠️ <code>CountBuildings</code> — не бонус</div>
@@ -303,7 +321,9 @@
 
             <h3>🧮 Цепочка сложения на практике</h3>
             <p>Многие боевые и экономические значения считаются от <strong>базы в <code>Settings.ini</code></strong>,
-               к которой уже прибавляются бонусы. В справке это прямо оговорено для нескольких параметров:</p>
+               к которой уже прибавляются бонусы. В справке это прямо оговорено для нескольких параметров.
+               Для трёх экономических параметров ниже бонусы построек и типов местности в расчёте не участвуют —
+               складываются только идеология, правила, активные заместитель и лидер:</p>
             <div class="table-wrapper">
                 <table>
                     <thead>

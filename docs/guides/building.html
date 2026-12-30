@@ -221,6 +221,19 @@ Cost-Comands=1</code></pre>
                 Подробнее: <a href="../ref/matrix-bonus.html">Матрица бонусов</a>.
             </div>
 
+            <div class="callout callout-info">
+                <div class="callout-title">💡 Нюанс: экономические поля у постройки не работают</div>
+                Поля <code>BonusForCostCPAdvisor</code>, <code>BonusForCostCPMainBase</code> и
+                <code>BonusPercentLostResources</code> есть в конфиге постройки (в примере выше
+                <code>BonusForCostCPAdvisor=0</code> из стандартного файла) и движок их читает,
+                но в текущих расчётах у постройки они не участвуют: стоимость назначения заместителя,
+                стоимость смены главной базы и процент потери ресурсов считают только по идеологии,
+                правилам, активному заместителю и лидеру. Подробнее:
+                <a href="../ref/buildings.html#Buildings">Buildings</a>,
+                <a href="../ref/matrix-bonus.html">Матрица бонусов</a>,
+                <a href="../ref/dont-touch.html">«Рудименты»</a>.
+            </div>
+
             <div class="callout callout-tip">
                 <div class="callout-title">💡 Как настроить баланс по аналогии</div>
                 <p>В стандартном сценарии есть уже готовые простые оборонительные постройки, на которые
