@@ -147,15 +147,12 @@ ScenarioLoseDescription;Описание условий поражения</code
                <code>TakeMap</code> (Получить карту), <code>TakeFullInfo</code> (Сбор информации),
                <code>Sabotage</code> (Саботаж), <code>Diversion</code> (Подрыв склада), <code>Foray</code> (Рейд),
                <code>Propaganda</code> (Пропаганда), <code>KillAdvisor</code> (Убить зама),
-               <code>KillLeader</code> (Убить лидера).
-               <code>AgentExposure</code> (Разоблачение) — не кнопка операции, а ежеходное событие;
-               его ключи <code>AgentExposure-CommandCost</code>, <code>AgentExposure-MoneyCost</code> и
-               <code>AgentExposure-BaseBonus</code> загрузчик тоже читает, но в игре они не используются.</p>
+               <code>KillLeader</code> (Убить лидера).</p>
             <div class="table-wrapper">
                 <table>
                     <thead><tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr></thead>
                     <tbody>
-                        <tr><td><code>SpyEnabled</code></td><td>@@BOOL</td><td>Включает механику шпионажа. По умолчанию <code>True</code>. При <code>False</code> ежеходная фаза раскрытия агентов не выполняется, а ключи <code>*-CommandCost</code>, <code>*-MoneyCost</code> и <code>*-BaseBonus</code> не загружаются и остаются равны <code>0</code>. Кнопка «Шпионаж» в меню чужой территории не показывается (проверка <code>HasAnyEspionage</code>), а колонка «Агенты» в окне рейтинга скрывается. Ключи <code>EspionageAgentChance-1…4</code> загружаются независимо от <code>SpyEnabled</code></td></tr>
+                        <tr><td><code>SpyEnabled</code></td><td>@@BOOL</td><td>Включает механику шпионажа. По умолчанию <code>True</code>. При <code>False</code> ежеходная фаза раскрытия агентов не выполняется, а ключи <code>*-CommandCost</code>, <code>*-MoneyCost</code> и <code>*-BaseBonus</code> не загружаются и остаются равны <code>0</code>. Кнопка «Шпионаж» в меню чужой территории не показывается, а колонка «Агенты» в окне рейтинга скрывается. Ключи <code>EspionageAgentChance-1…4</code> загружаются независимо от <code>SpyEnabled</code></td></tr>
                         <tr><td><code>EspionageAgentChance-1</code></td><td>@@ЦЕЛОЕ</td><td>Шанс успеха операции в % за каждого задействованного агента ранга 1 (<strong>новичок</strong>). Вклад агентов в шанс операции: число агентов × значение. По умолчанию <code>0</code></td></tr>
                         <tr><td><code>EspionageAgentChance-2</code></td><td>@@ЦЕЛОЕ</td><td>То же для ранга 2 (<strong>опытный</strong>). По умолчанию <code>0</code></td></tr>
                         <tr><td><code>EspionageAgentChance-3</code></td><td>@@ЦЕЛОЕ</td><td>То же для ранга 3 (<strong>ветеран</strong>). По умолчанию <code>0</code></td></tr>
@@ -163,37 +160,26 @@ ScenarioLoseDescription;Описание условий поражения</code
                     </tbody>
                 </table>
             </div>
-            <p>Итоговый шанс операции: <code>BaseBonus</code> + бонусы шпионажа атакующей фракции
-               (<code>BonusForEspionage-&lt;Операция&gt;</code> от идеологии, правил, активных заместителя и лидера,
-               а также сумма улучшений <code>UpChanceCountForReconnaissance</code>) − бонусы шпионажа
-               фракции-цели (её <code>BonusForEspionage-&lt;Операция&gt;</code> и то же улучшение
-               <code>UpChanceCountForReconnaissance</code>) + сумма (число выбранных агентов ранга ×
+            <p>Итоговый шанс операции: <code>&lt;Операция&gt;-BaseBonus</code> + <code>BonusForEspionage-&lt;Операция&gt;</code>
+               атакующей фракции (идеология, правила 1–4, активные заместитель и лидер, а для всех операций,
+               кроме <code>AgentExposure</code>, ещё сумма улучшений <code>UpChanceCountForReconnaissance</code>)
+               + <code>BonusForEspionageEnemy-&lt;Операция&gt;</code> фракции-цели (идеология, правила 1–4,
+               активные заместитель и лидер; улучшения не учитываются) + сумма (число выбранных агентов ранга ×
                <code>EspionageAgentChance-N</code>). Результат ограничивается диапазоном 0–100, а успех определяется
                как случайное число 0–99 меньше шанса. Для <code>Sabotage</code> и <code>Foray</code> дополнительно
-               вычитается бонус территории: <code>BonusForEspionageEnemy-&lt;Операция&gt;</code> типа местности,
-               владельца территории (идеология, правила, активный заместитель и лидер) и всех построек на территории.
-               Улучшение <code>UpChanceCountForReconnaissance</code> не действует только на <code>AgentExposure</code>.</p>
-            <p>Значения <code>EspionageAgentChance-1…4</code> также используются в ежеходном событии
-               <code>AgentExposure</code> (если <code>SpyEnabled=True</code>): шанс раскрытия каждого агента =
-               <code>GetBonusForEspionage(eeAgentExposure)</code> фракции, где находится агент (её
-               <code>BonusForEspionage-AgentExposure</code> от идеологии, правил, активных заместителя и лидера) +
-               <code>EspionageAgentChance-N</code> − <code>GetBonusForEspionageEnemy(eeAgentExposure)</code>
-               фракции-владельца агента (её <code>BonusForEspionageEnemy-AgentExposure</code>). Улучшение
-               <code>UpChanceCountForReconnaissance</code> в этот расчёт не входит. Событие настраивается конфигом
-               <code>AgentExposureNumEvent</code> из папки <code>SpecialEvents</code> (см.
-               <a href="special-events.html#SpecialEvents">SpecialEvents</a>).</p>
+               вычитается сумма <code>BonusForEspionageEnemy-&lt;Операция&gt;</code> типа местности и всех
+               построек на выбранной территории.</p>
+            <p>Ежеходное событие <code>AgentExposure</code> (если <code>SpyEnabled=True</code>) для каждого живого
+               владельца территории и внедрённых у него чужих агентов считает шанс раскрытия каждого агента =
+               <code>BonusForEspionageEnemy-AgentExposure</code> фракции, на территории которой находятся агенты
+               (от идеологии, правил 1–4, активных заместителя и лидера) + <code>EspionageAgentChance-N</code> +
+               <code>BonusForEspionage-AgentExposure</code> фракции-владельца агентов (от идеологии, правил 1–4,
+               активных заместителя и лидера). Улучшение <code>UpChanceCountForReconnaissance</code> в этот расчёт
+               не входит. Событие настраивается конфигом <code>AgentExposureNumEvent</code> из папки
+               <code>SpecialEvents</code> (см. <a href="special-events.html#SpecialEvents">SpecialEvents</a>).</p>
             <p>Стоимость операции в КР: <code>ceil(CommandCost / сумма бонусов улучшений DownCountCRForReconnaissance)</code>;
                если сумма ≤ 0, делитель равен 1. Денежная стоимость списывается напрямую из <code>MoneyCost</code>.
                Значения из ini не валидируются (отрицательные значения не отсекаются).</p>
-            <div class="callout callout-warning">
-                <div class="callout-title">⚠️ Старые поля бонусов шпионажа</div>
-                <code>BonusForSpy</code>, <code>BonusForEnemySpy</code> и <code>BonusForCostCPSpy</code>
-                в конфигах <code>Advisors.ini</code>, <code>leaders/</code>, <code>ideologies/</code>,
-                <code>Rules.ini</code>, <code>Buildings/</code> и <code>TypeLands/</code> движком больше не читаются.
-                Вместо них используются <code>BonusForEspionage-&lt;Операция&gt;</code> и
-                <code>BonusForEspionageEnemy-&lt;Операция&gt;</code> (см.
-                <a href="matrix-bonus.html">Матрицу бонусов</a>).
-            </div>
             <div class="table-wrapper">
                 <table>
                     <thead><tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr></thead>
@@ -253,10 +239,10 @@ ScenarioLoseDescription;Описание условий поражения</code
                         <tr><td><code>BasedCostAtackType1</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость разведки боем в КР</td></tr>
                         <tr><td><code>BasedCostAtackType2</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость захвата территории в КР</td></tr>
                         <tr><td><code>BasedCostKillMutants</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость зачистки мутантов в КР</td></tr>
-                        <tr><td><code>BasedCostNewAdvisor</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость назначения нового заместителя в КР. К ней прибавляется <code>BonusForCostCPAdvisor</code> (только от идеологии, правил, активного заместителя и лидера; у построек и типа местности это поле не применяется)</td></tr>
+                        <tr><td><code>BasedCostNewAdvisor</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость назначения нового заместителя в КР. К ней прибавляется <code>BonusForCostCPAdvisor</code> (от идеологии, правил, активного заместителя и лидера)</td></tr>
                         <tr><td><code>BasedCostNewRule</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость смены внутреннего правила группировки в КР</td></tr>
                         <tr><td><code>BasedCostDestroyBuildComands</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость разрушения постройки в КР</td></tr>
-                        <tr><td><code>BasedCostChangeMainZone</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость переноса главной базы группировки в КР. К ней прибавляется <code>BonusForCostCPMainBase</code> (только от идеологии, правил, активного заместителя и лидера; у построек и типа местности это поле не применяется)</td></tr>
+                        <tr><td><code>BasedCostChangeMainZone</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость переноса главной базы группировки в КР. К ней прибавляется <code>BonusForCostCPMainBase</code> (от идеологии, правил, активного заместителя и лидера)</td></tr>
                         <tr><td><code>BasedCostForLeaveZone</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость покидания территории в КР</td></tr>
                         <tr><td><code>DiplomacyActionCost</code></td><td>@@ЦЕЛОЕ</td><td>Базовая стоимость дипломатического действия в КР</td></tr>
                     </tbody>

@@ -172,7 +172,7 @@
                         <tr><th>Параметр</th><th>Тип</th><th>Описание</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><code>NeededAgentsCount</code></td><td>@@ЦЕЛОЕ</td><td>Минимальное число агентов, требуемое для операции (показывается в окне шпионажа как «Требуемое число агентов»). Для <code>AgentExposure</code> не используется</td></tr>
+                        <tr><td><code>NeededAgentsCount</code></td><td>@@ЦЕЛОЕ</td><td>Минимальное число агентов, требуемое для операции (показывается в окне шпионажа как «Требуемое число агентов»)</td></tr>
                         <tr><td><code>MinValue</code></td><td>@@ЦЕЛОЕ 1-100</td><td>Минимальное значение эффекта в % (по умолчанию <code>1</code>, ограничивается диапазоном 1–100)</td></tr>
                         <tr><td><code>MaxValue</code></td><td>@@ЦЕЛОЕ 1-100</td><td>Максимальное значение эффекта в % (по умолчанию равно <code>MinValue</code>, ограничивается диапазоном <code>MinValue</code>–100). Случайное значение из этого диапазона используется в <code>Diversion</code> (доля каждого ресурса), <code>Foray</code> (доля бойцов) и <code>Propaganda</code> (прирост идеологии). Для <code>KillAdvisor</code>/<code>KillLeader</code> длительность ранения зашита в движке (3 хода, +1 если событие уже играло) — <code>MinValue</code>/<code>MaxValue</code> на неё не влияют</td></tr>
                         <tr><td><code>ExcludedGoods</code></td><td>@@НАЗВАНИЯ</td><td>Только для <code>Diversion</code>: технические названия товаров через запятую, которые не уничтожаются при операции (например, <code>Money</code> или <code>Comands</code>)</td></tr>

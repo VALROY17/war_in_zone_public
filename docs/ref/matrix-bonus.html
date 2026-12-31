@@ -34,7 +34,6 @@
                     <tbody>
                         <tr><td>🌍</td><td>Бонус глобальный — действует на всю группировку</td></tr>
                         <tr><td>📍</td><td>Бонус территориальный — действует только на своей территории</td></tr>
-                        <tr><td>⚠️</td><td>Параметр есть в конфиге, но движком не используется</td></tr>
                         <tr><td>—</td><td>Параметр в этом конфиге отсутствует</td></tr>
                     </tbody>
                 </table>
@@ -102,7 +101,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td><code>BonusForEspionage-&lt;Операция&gt;</code></td><td>🌍</td><td>⚠️</td><td>🌍</td><td>🌍</td><td>🌍</td><td>—</td></tr>
+                        <tr><td><code>BonusForEspionage-&lt;Операция&gt;</code></td><td>🌍</td><td>—</td><td>🌍</td><td>🌍</td><td>🌍</td><td>—</td></tr>
                         <tr><td><code>BonusForEspionageEnemy-&lt;Операция&gt;</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
                         <tr><td><code>BonusSearchArts</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
                     </tbody>
@@ -116,37 +115,41 @@
                 <code>Foray</code>, <code>Propaganda</code>, <code>KillAdvisor</code>, <code>KillLeader</code>.
                 <ul>
                     <li><code>BonusForEspionage-&lt;Операция&gt;</code> — <strong>свои</strong> бонусы:
-                        прибавляются к шансу операции атакующей фракции (идеология, правила, активные
-                        заместитель и лидер). У фракции-цели вычитаются её же
-                        <code>BonusForEspionage-&lt;Операция&gt;</code> и улучшение
-                        <code>UpChanceCountForReconnaissance</code>. Для <code>AgentExposure</code> —
-                        увеличивает шанс разоблачения чужих агентов в своих рядах.</li>
-                    <li><code>BonusForEspionageEnemy-&lt;Операция&gt;</code> — <strong>защитные</strong> бонусы:
-                        в шансе <code>Sabotage</code> и <code>Foray</code> вычитается бонус территории
-                        (тип местности + владелец территории + постройки на ней); в ежеходном событии
-                        <code>AgentExposure</code> вычитается у фракции-владельца агента. Для остальных
-                        операций эти поля читаются движком, но в шансе не участвуют.</li>
-                    <li>У <strong>постройки</strong> работает только <code>BonusForEspionageEnemy-*</code>
-                        (и только для <code>Sabotage</code> и <code>Foray</code>);
-                        <code>BonusForEspionage-*</code> у постройки в игре не применяется.</li>
+                        складываются из идеологии, правил 1–4, активных заместителя и лидера; для всех
+                        операций, кроме <code>AgentExposure</code>, сюда же входит сумма улучшений
+                        <code>UpChanceCountForReconnaissance</code>. В шансе операции прибавляются
+                        у атакующей фракции. В событии <code>AgentExposure</code> прибавляются к шансу
+                        раскрытия агентов у фракции, которой эти агенты принадлежат (положительное
+                        значение повышает риск их разоблачения).</li>
+                    <li><code>BonusForEspionageEnemy-&lt;Операция&gt;</code> — <strong>бонусы вражеским
+                        операциям</strong>: складываются из идеологии, правил 1–4, активных заместителя
+                        и лидера (улучшения не учитываются). В шансе операции прибавляются у
+                        фракции-цели: положительное значение облегчает вражескую операцию против вас,
+                        отрицательное — защищает. Для <code>Sabotage</code> и <code>Foray</code>
+                        дополнительно вычитается сумма <code>BonusForEspionageEnemy-&lt;Операция&gt;</code>
+                        типа местности и всех построек на выбранной территории (там положительное значение
+                        защищает). В событии <code>AgentExposure</code> прибавляются у фракции, на чьей
+                        территории ищут агентов: положительное значение повышает шанс разоблачения
+                        чужих агентов.</li>
                 </ul>
-                <p><strong>Где какие бонусы видны:</strong> в подсказках заместителя, лидера, идеологии,
-                правила и постройки показываются все ненулевые <code>BonusForEspionage-&lt;Операция&gt;</code>
-                (ключи <code>[Common_Strings].EspionageBonus-&lt;Операция&gt;</code>), а из вражеских —
-                только <code>BonusForEspionageEnemy-AgentExposure</code>
-                (ключ <code>[Common_Strings].EspionageBonusEnemy-AgentExposure</code>).
+                <p>Итог для операции: <code>&lt;Операция&gt;-BaseBonus</code> + <code>BonusForEspionage</code>
+                атакующего + <code>BonusForEspionageEnemy</code> цели + вклад агентов; для
+                <code>Sabotage</code>/<code>Foray</code> ещё минус бонус типа местности и построек на
+                выбранной территории. Итог для <code>AgentExposure</code>:
+                <code>BonusForEspionageEnemy-AgentExposure</code> фракции-хозяина территории +
+                <code>EspionageAgentChance-N</code> + <code>BonusForEspionage-AgentExposure</code>
+                фракции-владельца агентов.</p>
+                <p><strong>Где какие бонусы видны:</strong> в подсказках заместителя, лидера, идеологии
+                и правила показываются все ненулевые <code>BonusForEspionage-&lt;Операция&gt;</code>
+                (ключи <code>[Common_Strings].EspionageBonus-&lt;Операция&gt;</code>) и
+                <code>BonusForEspionageEnemy-&lt;Операция&gt;</code>
+                (ключи <code>[Common_Strings].EspionageBonusEnemy-&lt;Операция&gt;</code>).
+                Подсказка постройки так же показывает её ненулевые <code>BonusForEspionageEnemy-*</code>.
                 В окне «Дополнительная информация» строка о разоблачении использует
-                <code>[Common_Strings].StatsHint2</code> и <code>GetBonusForEspionageEnemy(eeAgentExposure)</code>.
+                <code>[Common_Strings].StatsHint2</code> (в текущих файлах локализации этот ключ отсутствует).
                 Подсказка типа местности показывает все ненулевые <code>BonusForEspionageEnemy-*</code>
-                (ключи <code>[Form_ZonaMenu].ZonaTypeLandEspionageBonus-&lt;Операция&gt;</code>).</p>
-            </div>
-            <div class="callout callout-info">
-                <div class="callout-title">📌 Старые поля</div>
-                <code>BonusForSpy</code>, <code>BonusForEnemySpy</code> и <code>BonusForCostCPSpy</code>
-                в текущей версии движком не читаются — используйте <code>BonusForEspionage-*</code> и
-                <code>BonusForEspionageEnemy-*</code>. Стоимость операций по КР и деньгам теперь задаётся
-                в <a href="settings.html#Settings">Settings.ini</a> (<code>*-CommandCost</code>, <code>*-MoneyCost</code>),
-                а скидка по КР — улучшением <code>DownCountCRForReconnaissance</code>.
+                (ключи <code>[Form_ZonaMenu].ZonaTypeLandEspionageBonus-&lt;Операция&gt;</code>; в текущих
+                файлах локализации они также отсутствуют).</p>
             </div>
 
             <h3>⚔ Боевые бонусы</h3>
@@ -222,9 +225,9 @@
                     <tbody>
                         <tr><td><code>BootyParts</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
                         <tr><td><code>BootyCash</code></td><td>🌍</td><td>📍</td><td>🌍</td><td>🌍</td><td>🌍</td><td>📍</td></tr>
-                        <tr><td><code>BonusForCostCPAdvisor</code></td><td>🌍</td><td>⚠️</td><td>🌍</td><td>🌍</td><td>🌍</td><td>⚠️</td></tr>
-                        <tr><td><code>BonusForCostCPMainBase</code></td><td>🌍</td><td>⚠️</td><td>🌍</td><td>🌍</td><td>🌍</td><td>⚠️</td></tr>
-                        <tr><td><code>BonusPercentLostResources</code></td><td>🌍</td><td>⚠️</td><td>🌍</td><td>🌍</td><td>🌍</td><td>⚠️</td></tr>
+                        <tr><td><code>BonusForCostCPAdvisor</code></td><td>🌍</td><td>—</td><td>🌍</td><td>🌍</td><td>🌍</td><td>—</td></tr>
+                        <tr><td><code>BonusForCostCPMainBase</code></td><td>🌍</td><td>—</td><td>🌍</td><td>🌍</td><td>🌍</td><td>—</td></tr>
+                        <tr><td><code>BonusPercentLostResources</code></td><td>🌍</td><td>—</td><td>🌍</td><td>🌍</td><td>🌍</td><td>—</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -235,17 +238,6 @@
                 Например, <code>BootyCash=50</code> — это +50 к деньгам, а не множитель 1.5.
                 Это отмечено и в <a href="buildings.html#Buildings">справочнике Buildings</a>.
             </div>
-            <div class="callout callout-warning">
-                <div class="callout-title">⚠️ <code>BonusForCostCPAdvisor</code>, <code>BonusForCostCPMainBase</code> и <code>BonusPercentLostResources</code> у построек и типа местности не работают</div>
-                Эти поля есть в конфигах постройки и типа местности и загружаются движком,
-                но в текущих расчётах они не применяются: стоимость назначения заместителя,
-                стоимость смены главной базы и процент потери ресурсов при потере главной базы
-                суммируют только идеологию, правила, активного заместителя и лидера.
-                В коде свойства <code>BonusForCostCPAdvisor</code> у постройки и типа местности помечены как «пока не активен».
-                У постройки такие поля могут отображаться в подсказке, но на игру это не влияет.
-                См. <a href="dont-touch.html">Рудименты и «не трогать»</a>.
-            </div>
-
             <h3>🏗 Полный разбор построек</h3>
             <p>Единственный источник со смешанной областью действия — сводка одной таблицей:</p>
             <div class="table-wrapper">
@@ -262,18 +254,11 @@
                             <td>📍 <strong>Территориальные</strong></td>
                             <td><code>Recruit-Novice/Skilled/Veteran/Master</code>,
                                 <code>BootyParts</code>, <code>BootyCash</code>,
-                                <code>BonusForEspionageEnemy-&lt;Операция&gt;</code> (только <code>Sabotage</code> и <code>Foray</code>),
+                                <code>BonusForEspionageEnemy-&lt;Операция&gt;</code>,
                                 <code>BonusSearchArts</code>,
                                 <code>BonusDamagePVPForAtackers/Defenders</code>,
                                 <code>BonusDamagePVMForAtackers/Defenders</code>,
                                 <code>BonusRangeForAtackers/Defenders</code></td>
-                        </tr>
-                        <tr>
-                            <td>⚠️ <strong>Не работает</strong></td>
-                            <td><code>BonusForEspionage-&lt;Операция&gt;</code> (у постройки не применяется),
-                                <code>BonusForCostCPAdvisor</code>,
-                                <code>BonusForCostCPMainBase</code>, <code>BonusPercentLostResources</code>
-                                (есть в конфиге и загружаются, но в расчётах не участвуют)</td>
                         </tr>
                     </tbody>
                 </table>
@@ -285,7 +270,7 @@
                 <table>
                     <thead><tr><th>Параметр</th><th>Область</th></tr></thead>
                     <tbody>
-                        <tr><td><code>BonusForEspionageEnemy-&lt;Операция&gt;</code> (только <code>Sabotage</code> и <code>Foray</code>)</td><td>📍</td></tr>
+                        <tr><td><code>BonusForEspionageEnemy-&lt;Операция&gt;</code></td><td>📍</td></tr>
                         <tr><td><code>BonusSearchArts</code></td><td>📍</td></tr>
                         <tr><td><code>BonusDamagePVPForAtackers</code></td><td>📍</td></tr>
                         <tr><td><code>BonusDamagePVPForDefenders</code></td><td>📍</td></tr>
@@ -299,17 +284,8 @@
                         <tr><td><code>LimitComands</code></td><td>🌍</td></tr>
                         <tr><td><code>BootyParts</code></td><td>📍</td></tr>
                         <tr><td><code>BootyCash</code></td><td>📍</td></tr>
-                        <tr><td><code>BonusForCostCPAdvisor</code></td><td>⚠️</td></tr>
-                        <tr><td><code>BonusForCostCPMainBase</code></td><td>⚠️</td></tr>
-                        <tr><td><code>BonusPercentLostResources</code></td><td>⚠️</td></tr>
                     </tbody>
                 </table>
-            </div>
-            <div class="callout callout-warning">
-                <div class="callout-title">⚠️ Экономические поля типа местности не работают</div>
-                <code>BonusForCostCPAdvisor</code>, <code>BonusForCostCPMainBase</code> и
-                <code>BonusPercentLostResources</code> есть в конфиге типа местности и загружаются,
-                но в текущих расчётах не применяются — см. предупреждение в разделе «Экономика и трофеи» выше.
             </div>
             <div class="callout callout-warning">
                 <div class="callout-title">⚠️ <code>CountBuildings</code> — не бонус</div>
@@ -322,8 +298,8 @@
             <h3>🧮 Цепочка сложения на практике</h3>
             <p>Многие боевые и экономические значения считаются от <strong>базы в <code>Settings.ini</code></strong>,
                к которой уже прибавляются бонусы. В справке это прямо оговорено для нескольких параметров.
-               Для трёх экономических параметров ниже бонусы построек и типов местности в расчёте не участвуют —
-               складываются только идеология, правила, активные заместитель и лидер:</p>
+               Для экономических параметров ниже бонусы складываются из идеологии, правил,
+               активного заместителя и лидера:</p>
             <div class="table-wrapper">
                 <table>
                     <thead>
