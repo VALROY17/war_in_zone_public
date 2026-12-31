@@ -383,6 +383,16 @@
 [Form_ZonaMenu].BTNHint10;Построить или разрушить какие-либо сооружения
 [Form_ZonaMenu].BTNHint11;Покинуть территорию и потерять над ней контроль
 [Form_ZonaMenu].BTNHint12;Перенести главную базу группировки на другую территорию
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-AgentInfiltration;Бонус к операции "Внедрение" противнику: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-AgentExposure;Увеличение шанса разоблачения: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-TakeMap;Бонус к операции "Получить карту" противнику: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-TakeFullInfo;Бонус к операции "Сбор инфы" противнику: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-Sabotage;Бонус к операции "Саботаж" противнику: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-Diversion;Бонус к операции "Диверсия" противнику: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-Foray;Бонус к операции "Рейд" противнику: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-Propaganda;Бонус к операции "Пропаганда" противнику: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-KillAdvisor;Бонус к операции "Убить зама" противнику: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-KillLeader;Бонус к операции "Убить лидера" противнику: %d%%
 [Form_Rearm].TitleText;Перевооружение группировки
 [Form_Rearm].Text1;Выберите тип бойцов:
 [Form_Rearm].Text2;Стоимость перевооружения всех бойцов данного типа

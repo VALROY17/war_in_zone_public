@@ -364,7 +364,6 @@
 [Form_ZonaMenu].LHint1;Due to the selected group management rule, this territory has the following restrictions: %s. Some of these restrictions can be removed by changing the management rule!
 [Form_ZonaMenu].ZonaTypeLandHint0;Terrain type: %s
 [Form_ZonaMenu].ZonaTypeLandHint1;Number of places for construction: %d
-[Form_ZonaMenu].ZonaTypeLandHint2;Bonus to enemy recons: %d%%
 [Form_ZonaMenu].ZonaTypeLandHint3;Artifact search bonus: %d%%
 [Form_ZonaMenu].ZonaTypeLandHint4;PVP damage bonus to attackers: %d%%
 [Form_ZonaMenu].ZonaTypeLandHint5;PVP damage bonus to defenders: %d%%
@@ -384,6 +383,16 @@
 [Form_ZonaMenu].BTNHint10;Build or destroy any structures
 [Form_ZonaMenu].BTNHint11;Leave the territory and lose control over it
 [Form_ZonaMenu].BTNHint12;Move the faction's main base to another territory
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-AgentInfiltration;Bonus to enemy "Infiltration" operation: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-AgentExposure;Increase in exposure chance: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-TakeMap;Bonus to enemy "Steal a map" operation: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-TakeFullInfo;Bonus to enemy "Information" operation: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-Sabotage;Bonus to enemy "Sabotage" operation: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-Diversion;Bonus to enemy "Diversion" operation: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-Foray;Enemy bonus for "Raid" operation: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-Propaganda;Enemy bonus for "Propaganda" operation: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-KillAdvisor;Enemy bonus for "Kill Advisor" operation: %d%%
+[Form_ZonaMenu].ZonaTypeLandEspionageBonus-KillLeader;Enemy bonus for "Kill Leader" operation: %d%%
 [Form_Rearm].TitleText;Rearmament of the faction
 [Form_Rearm].Text1;Select soldier type:
 [Form_Rearm].Text2;The cost of rearming all soldiers of a given type
