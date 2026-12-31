@@ -691,6 +691,7 @@
 [Common_Strings].Status2;Turned off
 [Common_Strings].Status3;Redeployment only
 [Common_Strings].Status4;Redeployment and attack
+[Common_Strings].NotEnoughthAgents;Not enough agents embedded in this faction
 [Common_Strings].EspionageBonus-AgentInfiltration;Bonus to "Infiltration" operation: %d%%
 [Common_Strings].EspionageBonus-AgentExposure;Increase in enemy exposure chance: %d%%
 [Common_Strings].EspionageBonus-TakeMap;Bonus to "Steal a map" operation: %d%%

@@ -690,6 +690,7 @@
 [Common_Strings].Status2;Выключены
 [Common_Strings].Status3;Только передислокация
 [Common_Strings].Status4;Передислокация и атака
+[Common_Strings].NotEnoughthAgents;Не хватает внедренных агентов в эту группировку
 [Common_Strings].EspionageBonus-AgentInfiltration;Бонус к операции "Внедрение": %d%%
 [Common_Strings].EspionageBonus-AgentExposure;Увеличение шанса разоблачения противника: %d%%
 [Common_Strings].EspionageBonus-TakeMap;Бонус к операции "Получить карту": %d%%
